@@ -8,7 +8,8 @@
  * Filter:
  * - hgt_designs: Liste der Designs (Stilvariationen) mit aktivem Design.
  * - hgt_design_anwenden: Design wählen ( $ergebnis, $slug, $kennung, $gespeicherte_farben = false ) → true|WP_Error.
- *   Mit $gespeicherte_farben werden die zuletzt für dieses Design angepassten Farben übernommen.
+ *   Mit $gespeicherte_farben werden die zuletzt für dieses Design angepassten Farben übernommen; gibt es keine
+ *   und hat das neue Design dieselbe Farbvorlage wie das bisherige, die aktuell angepassten Farben.
  * - hgt_gespeicherte_farben_wiederherstellen: Farbgedächtnis des aktiven Designs übernehmen ( $ergebnis, $kennung ).
  * - hgt_farben: wichtigste Farben mit aktuellem Wert, Vorlagenwert und Kennung.
  * - hgt_farben_speichern: Farben speichern ( $ergebnis, $farben, $kennung ) → true|WP_Error.
@@ -78,13 +79,17 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 		if ( ( $variation['settings']['custom']['design'] ?? '' ) !== $slug ) {
 			continue;
 		}
-		$daten             = Globale_Stile::daten();
-		$eigenes_css       = hgt_eigenes_css( (array) ( $daten['styles'] ?? array() ) );
+		$daten       = Globale_Stile::daten();
+		$eigenes_css = hgt_eigenes_css( (array) ( $daten['styles'] ?? array() ) );
+		// Designs mit derselben Farbvorlage (z. B. Klar und Klar Panorama): angepasste Farben mitnehmen.
+		$bisher            = Farbgedaechtnis::design_von( $daten );
+		$gleiche_vorlage   = Farbgedaechtnis::vorlage( $bisher ) === Farbgedaechtnis::vorlage( (string) $slug );
+		$aktuelle_farben   = $gleiche_vorlage ? Farbgedaechtnis::abweichungen( $daten, $bisher ) : array();
 		$daten['title']    = (string) ( $variation['title'] ?? '' );
 		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
 		$daten['styles']   = array_replace_recursive( (array) ( $variation['styles'] ?? array() ), $eigenes_css );
-		if ( $gespeicherte_farben ) {
-			Farbgedaechtnis::eintragen( $daten, (string) $slug );
+		if ( $gespeicherte_farben && ! Farbgedaechtnis::eintragen( $daten, (string) $slug ) && $aktuelle_farben ) {
+			Farbgedaechtnis::eintragen( $daten, (string) $slug, $aktuelle_farben );
 		}
 		return Globale_Stile::speichern( $daten, (string) $kennung );
 	}

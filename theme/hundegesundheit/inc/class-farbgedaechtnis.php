@@ -127,12 +127,13 @@ final class Farbgedaechtnis {
 	/**
 	 * Gespeicherte Farben in Daten eintragen, die bereits auf das Design gesetzt sind.
 	 *
-	 * @param array<string, mixed> $daten  Daten (wird verändert).
-	 * @param string               $design Design.
+	 * @param array<string, mixed>       $daten  Daten (wird verändert).
+	 * @param string                     $design Design.
+	 * @param array<string, string>|null $farben Statt des Schnappschusses diese Farben eintragen.
 	 * @return bool Ob etwas eingetragen wurde.
 	 */
-	public static function eintragen( array &$daten, string $design ): bool {
-		$gespeichert = self::gespeichert( $design );
+	public static function eintragen( array &$daten, string $design, ?array $farben = null ): bool {
+		$gespeichert = null === $farben ? self::gespeichert( $design ) : $farben;
 		if ( ! $gespeichert ) {
 			return false;
 		}

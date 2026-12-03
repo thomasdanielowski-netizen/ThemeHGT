@@ -5,7 +5,7 @@ Seniorenfitness, Physiotherapie und Kurse.
 
 | Paket | Inhalt |
 |---|---|
-| [`theme/hundegesundheit`](theme/hundegesundheit) | Block-Theme mit drei Designs (Klar, Hell, Warm), Abschnittsmustern und der Seite „Design & Farben“ |
+| [`theme/hundegesundheit`](theme/hundegesundheit) | Block-Theme mit vier Designs (Klar, Klar Panorama, Hell, Warm), Abschnittsmustern und der Seite „Design & Farben“ |
 | [`plugin/hundegesundheit-praxis`](plugin/hundegesundheit-praxis) | Angebote, Kurse, Galerien, Anfrageformular mit Verwaltung, Einrichtungsassistent und Beispielinhalte |
 
 - **Installieren:** `npm run zip` erzeugt `dist/hundegesundheit.zip` und `dist/hundegesundheit-praxis.zip`.

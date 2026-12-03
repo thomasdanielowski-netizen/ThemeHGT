@@ -15,7 +15,7 @@ design() {
 	$WP eval "\$r = apply_filters( 'hgt_design_anwenden', null, '$1', \\Hundegesundheit\\Theme\\Globale_Stile::kennung() ); echo is_wp_error( \$r ) ? \$r->get_error_message() : 'ok';" >/dev/null
 }
 
-for d in klar hell warm; do
+for d in klar klar-panorama hell warm; do
 	design "$d"
 	for seite in /:start /angebote/gesundheitstraining/:angebot /galerie/:galerie; do
 		pfad="${seite%%:*}"; name="${seite##*:}"

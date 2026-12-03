@@ -22,7 +22,7 @@ test.afterAll( () => {
 	design( 'klar' );
 } );
 
-for ( const slug of [ 'klar', 'hell', 'warm' ] ) {
+for ( const slug of [ 'klar', 'klar-panorama', 'hell', 'warm' ] ) {
 	test( `${ slug }: kein waagerechtes Scrollen bei 320 px, lange Titel und fehlende Bilder sauber`, async ( { page } ) => {
 		design( slug );
 		await page.setViewportSize( { width: 320, height: 640 } );

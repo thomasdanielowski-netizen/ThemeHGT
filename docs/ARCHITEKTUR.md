@@ -15,11 +15,12 @@ den der Website-Editor bearbeitet. Außerhalb des Website-Editors schreibt nur d
 ## Designs (Stilvariationen)
 
 Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. Jede setzt
-`settings.custom.design` (`klar`, `hell`, `warm`); Klar ist zugleich das Grunddesign aus `theme.json`.
+`settings.custom.design` (`klar`, `klar-panorama`, `hell`, `warm`); Klar ist zugleich das Grunddesign aus `theme.json`.
 
 | Design | Schriften | Einstieg (Desktop) | Formen |
 |---|---|---|---|
 | Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
+| Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
 | Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
 
@@ -45,6 +46,8 @@ Farben“, den Assistenten oder den Website-Editor.
   „Design & Farben“ (z. B. nach einem Wechsel im Website-Editor).
 - „Vorlagenfarben wiederherstellen“ setzt die Palette auf die Werte des **aktiven** Designs zurück.
 - Ein Wechsel ohne angepasste Farben überschreibt einen vorhandenen Schnappschuss nicht.
+- Haben zwei Designs dieselbe Farbvorlage (Klar und Klar Panorama) und gibt es für das Ziel keinen Schnappschuss,
+  übernimmt der Haken die aktuell angepassten Farben direkt.
 
 ### Textkarte im Einstieg
 

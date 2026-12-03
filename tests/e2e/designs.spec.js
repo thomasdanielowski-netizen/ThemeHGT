@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { BASIS, anmelden, wpPhp } from './hilfen.js';
 
-const DESIGNS = [ 'klar', 'hell', 'warm' ];
+const DESIGNS = [ 'klar', 'klar-panorama', 'hell', 'warm' ];
 const SEITEN = [ '/', '/angebote/', '/ueber-mich/', '/kontakt/', '/galerie/' ];
 
 function designSetzen( slug ) {
@@ -118,6 +118,38 @@ for ( const design of DESIGNS ) {
 		} );
 	} );
 }
+
+test( 'Klar Panorama: Karte überlappt das Foto, transparenter Text nie', async ( { page } ) => {
+	designSetzen( 'klar-panorama' );
+	const textkarte = ( variante ) => wpPhp( `
+		$d = \\Hundegesundheit\\Theme\\Globale_Stile::daten();
+		\\Hundegesundheit\\Theme\\Textkarte::eintragen( $d, '${ variante }' );
+		$r = \\Hundegesundheit\\Theme\\Globale_Stile::speichern( $d, \\Hundegesundheit\\Theme\\Globale_Stile::kennung() );
+		echo is_wp_error( $r ) ? $r->get_error_message() : 'ok';
+	` );
+	const messen = () => page.evaluate( () => {
+		const b = document.querySelector( '.hgt-hero__bild' ).getBoundingClientRect();
+		const t = document.querySelector( '.hgt-hero__text' ).getBoundingClientRect();
+		return { bildBreite: b.width, fenster: document.documentElement.clientWidth, ueberlappt: t.top < b.bottom - 1 && t.bottom > b.top + 1 };
+	} );
+	try {
+		for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+			await page.setViewportSize( viewport );
+			await page.goto( BASIS + '/' );
+			const w = await messen();
+			expect( w.bildBreite, 'Foto über die volle Breite' ).toBeGreaterThanOrEqual( w.fenster - 1 );
+			expect( w.ueberlappt, 'weiße Karte überlappt das Foto' ).toBe( true );
+		}
+		expect( textkarte( 'transparent' ) ).toBe( 'ok' );
+		for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+			await page.setViewportSize( viewport );
+			await page.goto( BASIS + '/' );
+			expect( ( await messen() ).ueberlappt, `Text liegt bei ${ viewport.width }px auf dem Foto` ).toBe( false );
+		}
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
 
 test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
 	designSetzen( 'klar' );

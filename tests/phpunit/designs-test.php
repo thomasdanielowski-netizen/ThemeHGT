@@ -47,7 +47,9 @@ class Designs_Test extends WP_UnitTestCase {
 
 	public function test_drei_designs_vorhanden() {
 		$designs = array_column( apply_filters( 'hgt_designs', array() ), 'titel', 'slug' );
-		$this->assertSame( array( 'hell', 'klar', 'warm' ), array_keys( $designs ) );
+		$slugs   = array_keys( $designs );
+		sort( $slugs );
+		$this->assertSame( array( 'hell', 'klar', 'klar-panorama', 'warm' ), $slugs );
 	}
 
 	public function test_wechsel_aendert_keine_inhalte() {
@@ -160,10 +162,39 @@ class Designs_Test extends WP_UnitTestCase {
 		$this->assertSame( array( 'flaeche' => '#eeddcc' ), Farbgedaechtnis::gespeichert( 'warm' ) );
 	}
 
+	public function test_klar_panorama_hat_farben_und_schriften_von_klar() {
+		$this->wechseln( 'klar-panorama' );
+		$this->assertSame( '#1D6A72', strtoupper( Globale_Stile::farbe( 'primaer' ) ) );
+		$css = wp_get_global_stylesheet( array( 'variables' ) );
+		$this->assertStringContainsString( '--wp--custom--layout--hero--bild-bis-rand-links: 1', $css );
+		$this->assertStringContainsString( 'Inter', $css );
+		$this->assertSame( Farbgedaechtnis::vorlage( 'klar' ), Farbgedaechtnis::vorlage( 'klar-panorama' ) );
+	}
+
+	public function test_farben_wandern_zwischen_designs_mit_gleicher_vorlage() {
+		$this->assertTrue( apply_filters( 'hgt_farben_speichern', null, array( 'primaer' => '#0f5560' ), Globale_Stile::kennung() ) );
+
+		// Mit Haken: eigene Klar-Farben auch in Klar Panorama.
+		$this->wechseln( 'klar-panorama', true );
+		$this->assertSame( '#0f5560', Globale_Stile::farbe( 'primaer' ) );
+
+		// Ohne Haken: Vorlagenfarben.
+		$this->wechseln( 'klar' );
+		$this->wechseln( 'klar-panorama' );
+		$this->assertSame( '#1D6A72', strtoupper( Globale_Stile::farbe( 'primaer' ) ) );
+
+		// Andere Vorlage (Warm): Klar-Farben werden nicht übertragen.
+		$this->wechseln( 'klar' );
+		delete_option( Farbgedaechtnis::OPTION );
+		$this->assertTrue( apply_filters( 'hgt_farben_speichern', null, array( 'primaer' => '#0f5560' ), Globale_Stile::kennung() ) );
+		$this->wechseln( 'warm', true );
+		$this->assertSame( '#5B6E4F', strtoupper( Globale_Stile::farbe( 'primaer' ) ) );
+	}
+
 	public function test_alle_paletten_vollstaendig() {
 		$slugs = array_keys( Farbgedaechtnis::vorlage( 'klar' ) );
 		sort( $slugs );
-		foreach ( array( 'hell', 'warm' ) as $design ) {
+		foreach ( array( 'hell', 'warm', 'klar-panorama' ) as $design ) {
 			$andere = array_keys( Farbgedaechtnis::vorlage( $design ) );
 			sort( $andere );
 			$this->assertSame( $slugs, $andere, $design );

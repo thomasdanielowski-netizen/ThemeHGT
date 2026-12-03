@@ -336,7 +336,8 @@
           "bild-bis-rand-links": "0",
           "text-abstand-oben": "0px",
           "text-max-breite": "none",
-          "mobil-bild-bis-rand": "1"
+          "mobil-bild-bis-rand": "1",
+          "text-ueberlappung-oben": "0px"
         },
         "merkmale": {
           "flaeche": "var(--wp--preset--color--hintergrund)",

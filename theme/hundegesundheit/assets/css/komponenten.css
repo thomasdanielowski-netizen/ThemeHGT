@@ -432,7 +432,8 @@ main.wp-block-group {
 		grid-column: var(--wp--custom--layout--hero--text-spalte);
 		grid-row: var(--wp--custom--layout--hero--text-zeile);
 		max-width: var(--wp--custom--layout--hero--text-max-breite, none);
-		margin-block-start: var(--wp--custom--layout--hero--text-abstand-oben, 0px) !important;
+		/* Vertikale Überlappung des Fotos nur mit deckender Karte – Text liegt nie auf dem Foto. */
+		margin-block-start: calc(var(--wp--custom--layout--hero--text-abstand-oben, 0px) - var(--hgt-deckend) * var(--wp--custom--layout--hero--text-ueberlappung-oben, 0px)) !important;
 		margin-inline-end: calc(-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--ueberlappung));
 	}
 }
