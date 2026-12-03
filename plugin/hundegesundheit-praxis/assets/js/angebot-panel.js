@@ -61,6 +61,9 @@
 		return el(
 			Panel,
 			{ name: 'hgp-angebot-felder', title: __( 'Angebotsdetails', 'hundegesundheit-praxis' ), className: 'hgp-angebot-felder' },
+			el(
+				'div',
+				{ style: { display: 'grid', gap: '20px' } },
 			el( c.TextControl, {
 				__next40pxDefaultSize: true,
 				__nextHasNoMarginBottom: true,
@@ -182,6 +185,7 @@
 					value: meta.hgp_anfrage_text || '',
 					onChange: setze( 'hgp_anfrage_text' ),
 				} )
+			)
 		);
 	}
 

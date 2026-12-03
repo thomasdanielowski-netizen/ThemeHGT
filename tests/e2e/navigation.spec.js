@@ -15,7 +15,7 @@ test( 'Menü öffnet und schließt per Tastatur, Fokus kehrt zurück', async ( {
 	await expect( dialog ).toBeVisible();
 	await expect( dialog.getByRole( 'link', { name: 'Über mich' } ) ).toBeVisible();
 	// Fokus liegt im geöffneten Menü.
-	expect( await page.evaluate( () => !! document.activeElement.closest( '.is-menu-open' ) ) ).toBe( true );
+	await expect.poll( () => page.evaluate( () => !! document.activeElement?.closest( '.is-menu-open' ) ) ).toBe( true );
 	await page.keyboard.press( 'Escape' );
 	await expect( dialog ).toHaveCount( 0 );
 	await expect( oeffnen ).toBeFocused();
