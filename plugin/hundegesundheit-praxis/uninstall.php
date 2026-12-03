@@ -42,7 +42,7 @@ if ( ! function_exists( 'hgp_deinstallieren' ) ) {
 				array(
 					'post_type'      => $typen,
 					'post_status'    => array_keys( get_post_stati() ),
-					'posts_per_page' => 200,
+					'posts_per_page' => 100,
 					'fields'         => 'ids',
 				)
 			);
@@ -84,8 +84,8 @@ if ( ! function_exists( 'hgp_deinstallieren' ) ) {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $website ) {
-		switch_to_blog( (int) $website );
+	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $hgp_website ) {
+		switch_to_blog( (int) $hgp_website );
 		hgp_deinstallieren();
 		restore_current_blog();
 	}
