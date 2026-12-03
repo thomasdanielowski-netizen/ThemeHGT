@@ -16,3 +16,9 @@ require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/bindings.php';
 require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/render-schutz.php';
+require_once __DIR__ . '/inc/class-globale-stile.php';
+require_once __DIR__ . '/inc/class-textkarte.php';
+
+if ( is_admin() ) {
+	require_once __DIR__ . '/inc/design-seite.php';
+}

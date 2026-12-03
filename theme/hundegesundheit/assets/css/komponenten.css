@@ -303,17 +303,55 @@ main.wp-block-group {
 	overflow: hidden;
 }
 
+/*
+ * Textkarte: Varianten „Weiß“, „Farbig“ und „Transparent“ entstehen nur über Tokens.
+ * --hgt-deckend (1 oder 0) schaltet Fläche, Schatten, Innenabstand und Überlappung gemeinsam:
+ * Ohne Fläche darf der Text nie über dem Foto liegen.
+ */
 .hgt-hero__text {
+	--hgt-deckend: var(--wp--custom--layout--hero--textkarte-deckend, 1);
 	grid-column: 1;
 	grid-row: 2;
 	position: relative;
 	z-index: 1;
-	margin-block-start: calc(-1 * var(--wp--custom--layout--hero--mobil-ueberlappung)) !important;
-	padding: var(--wp--custom--layout--hero--text-innenabstand);
+	margin-block-start: calc(
+		-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--mobil-ueberlappung)
+		+ (1 - var(--hgt-deckend)) * var(--wp--preset--spacing--50)
+	) !important;
+	padding: calc(var(--hgt-deckend) * var(--wp--custom--layout--hero--text-innenabstand));
 	border-radius: var(--wp--custom--layout--hero--text-radius);
+	color: var(--wp--custom--layout--hero--text-fliesstext);
+	text-align: var(--wp--custom--layout--hero--text-ausrichtung);
+}
+
+.hgt-hero__text::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-radius: inherit;
 	background: var(--wp--custom--layout--hero--text-hintergrund);
 	box-shadow: var(--wp--custom--layout--hero--text-schatten);
-	text-align: var(--wp--custom--layout--hero--text-ausrichtung);
+	opacity: var(--hgt-deckend);
+}
+
+.hgt-hero__text h1 {
+	color: var(--wp--custom--layout--hero--text-ueberschrift);
+}
+
+.hgt-hero__text .hgt-dachzeile {
+	color: var(--wp--custom--layout--hero--text-akzent);
+}
+
+.hgt-hero__text .is-style-outline .wp-block-button__link {
+	color: var(--wp--custom--layout--hero--text-akzent);
+	border-color: var(--wp--custom--layout--hero--text-akzent);
+}
+
+.hgt-hero__text .is-style-outline .wp-block-button__link:hover {
+	background: var(--wp--custom--layout--hero--text-akzent);
+	color: var(--wp--preset--color--schaltflaeche-text);
 }
 
 /* Ohne Bild: Textkarte ohne Überlappung. */
@@ -335,7 +373,7 @@ main.wp-block-group {
 }
 
 .hgt-hero__text .hgt-einleitung {
-	color: var(--wp--preset--color--text);
+	color: inherit;
 }
 
 .hgt-hero__text .wp-block-buttons {
@@ -349,6 +387,8 @@ main.wp-block-group {
 
 	.hgt-hero__raster {
 		grid-template-columns: var(--wp--custom--layout--hero--spalten);
+		/* Ohne Kartenfläche: Abstand statt Überlappung. */
+		column-gap: calc((1 - var(--wp--custom--layout--hero--textkarte-deckend, 1)) * var(--wp--preset--spacing--70));
 	}
 
 	.wp-block-cover.hgt-hero__bild {
@@ -363,7 +403,7 @@ main.wp-block-group {
 		grid-column: var(--wp--custom--layout--hero--text-spalte);
 		grid-row: var(--wp--custom--layout--hero--text-zeile);
 		margin-block-start: 0 !important;
-		margin-inline-end: calc(-1 * var(--wp--custom--layout--hero--ueberlappung));
+		margin-inline-end: calc(-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--ueberlappung));
 	}
 }
 
