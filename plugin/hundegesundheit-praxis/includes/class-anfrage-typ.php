@@ -215,7 +215,8 @@ final class Anfrage_Typ {
 		if ( get_posts(
 			array(
 				'post_type'      => self::TYP,
-				'post_status'    => 'any',
+				// Ausdrücklich alle eigenen Status: „any“ schließt interne Status aus.
+				'post_status'    => array_merge( array_keys( self::status_namen() ), array( 'trash' ) ),
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
 			)
@@ -241,10 +242,27 @@ final class Anfrage_Typ {
 		);
 		$standard = array( (int) get_option( 'wp_page_for_privacy_policy' ) );
 		foreach ( $eigene as $id ) {
-			if ( ! in_array( (int) $id, $standard, true ) && 'beispiel-seite' !== get_post_field( 'post_name', $id ) && 'sample-page' !== get_post_field( 'post_name', $id ) ) {
+			if ( ! in_array( (int) $id, $standard, true ) && ! in_array( get_post_field( 'post_name', $id ), self::standard_slugs( 'sample-page' ), true ) ) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Mögliche Titelformen eines WordPress-Standardinhalts („sample-page“, „hello-world“): englisch,
+	 * in der Sprache der Website (wie bei der Installation übersetzt) und bekannte deutsche Formen.
+	 *
+	 * @param string $slug Englische Titelform.
+	 * @return string[]
+	 */
+	public static function standard_slugs( string $slug ): array {
+		$bekannt = array(
+			'sample-page' => array( 'beispielseite', 'beispiel-seite' ),
+			'hello-world' => array( 'hallo-welt' ),
+		);
+		// phpcs:ignore WordPress.WP.I18n -- bewusst die Übersetzung von WordPress selbst, wie bei der Installation.
+		$uebersetzt = translate( $slug, 'default' );
+		return array_values( array_unique( array_merge( array( $slug, sanitize_title( $uebersetzt ) ), $bekannt[ $slug ] ?? array() ) ) );
 	}
 }

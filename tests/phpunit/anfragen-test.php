@@ -285,4 +285,34 @@ class Anfragen_Test extends WP_UnitTestCase {
 		);
 		$this->assertFalse( Anfrage_Typ::ist_frische_installation() );
 	}
+
+	public function test_standardseite_zaehlt_nicht_als_eigene_seite() {
+		delete_option( Einstellungen::OPTION );
+		foreach ( array( 'sample-page', 'beispielseite', 'beispiel-seite' ) as $slug ) {
+			$id = self::factory()->post->create(
+				array(
+					'post_type'   => 'page',
+					'post_status' => 'publish',
+					'post_name'   => $slug,
+				)
+			);
+			$this->assertTrue( Anfrage_Typ::ist_frische_installation(), $slug );
+			wp_delete_post( $id, true );
+		}
+	}
+
+	public function test_vorhandene_anfrage_beendet_frische_installation() {
+		delete_option( Einstellungen::OPTION );
+		$this->assertTrue( Anfrage_Typ::ist_frische_installation() );
+		foreach ( array_keys( Anfrage_Typ::status_namen() ) as $status ) {
+			$id = self::factory()->post->create(
+				array(
+					'post_type'   => Anfrage_Typ::TYP,
+					'post_status' => $status,
+				)
+			);
+			$this->assertFalse( Anfrage_Typ::ist_frische_installation(), $status );
+			wp_delete_post( $id, true );
+		}
+	}
 }

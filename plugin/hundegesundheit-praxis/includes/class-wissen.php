@@ -95,7 +95,7 @@ final class Wissen {
 	 */
 	public static function standardbeitraege(): array {
 		$post = get_post( 1 );
-		return ( $post && 'post' === $post->post_type && in_array( $post->post_name, array( 'hallo-welt', 'hello-world' ), true ) ) ? array( 1 ) : array();
+		return ( $post && 'post' === $post->post_type && in_array( $post->post_name, Anfrage_Typ::standard_slugs( 'hello-world' ), true ) ) ? array( 1 ) : array();
 	}
 
 	/**

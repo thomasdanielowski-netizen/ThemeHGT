@@ -1,0 +1,142 @@
+# Anleitung: Theme „Hundegesundheit“ und Plugin „Hundegesundheit Praxis“
+
+Diese Anleitung richtet sich an alle, die eine Website mit Theme und Plugin einrichten und pflegen.
+Technische Hintergründe stehen in [ARCHITEKTUR.md](ARCHITEKTUR.md). Was geprüft wurde, steht in
+[PRUEFPROTOKOLL.md](PRUEFPROTOKOLL.md).
+
+## 1. Anforderungen
+
+| Bereich | Anforderung |
+|---|---|
+| WordPress | 6.8 oder neuer (getestet mit 6.8.13 und 7.1.5) |
+| PHP | 8.1 oder neuer (getestet mit 8.1 und 8.3); Erweiterungen wie für WordPress üblich, empfohlen `intl` und `gd` oder `imagick` |
+| Datenbank | MySQL 8 oder MariaDB 10.5 oder neuer |
+| Speicherplatz | etwa 1 MB Theme, 5 MB Plugin (davon 4,7 MB Beispielbilder) und etwa 12 MB in der Mediathek für die importierten Beispielbilder samt Bildgrößen |
+| Benutzerrechte | Einrichtung durch eine Person mit Administratorrechten; für „Design & Farben“ ist zusätzlich das Recht `unfiltered_html` nötig, das Administratoren einer Einzel-Website standardmäßig haben |
+| E-Mail | WordPress verschickt Mails mit `wp_mail()`. **Empfohlen ist ein SMTP-Plugin**, sonst landen Anfragen leicht im Spam. Jede Anfrage wird vor dem Versand gespeichert, es geht nichts verloren. |
+| Zeitgesteuerte Aufgaben | Die automatische Löschung von Anfragen läuft über WP-Cron, das nur bei Seitenaufrufen startet. Für genaue Fristen einen Server-Cron einrichten, der `wp-cron.php` regelmäßig aufruft. |
+| Seiten-Cache | Das Anfrageformular funktioniert mit jedem Seiten-Cache, es sind keine Ausnahmen nötig. |
+
+## 2. Installation
+
+1. **Theme:** Design → Themes → Theme hinzufügen → Theme hochladen → `hundegesundheit.zip` → Aktivieren.
+2. **Plugin:** Plugins → Installieren → Plugin hochladen → `hundegesundheit-praxis.zip` → Aktivieren.
+3. Im Dashboard erscheint der Hinweis **„Einrichtung starten“**. Er führt zum Assistenten unter **Praxis → Einrichtung**.
+
+Das Theme funktioniert auch ohne Plugin. Bereiche, die Angebote, Kurse, Galerien oder das Formular brauchen,
+werden dann ausgeblendet. Umgekehrt funktioniert das Plugin auch mit anderen Block-Themes.
+
+## 3. Einrichtung mit dem Assistenten
+
+Jeder Schritt lässt sich überspringen und später unter **Praxis → Einrichtung** wiederholen.
+
+1. **Design:** Klar, Hell oder Warm. Inhalte bleiben beim Wechsel unverändert.
+2. **Name, Logo und Farben:** Name und Untertitel der Website, Logo (optional) und die fünf wichtigsten Farben.
+   Bei zu wenig Kontrast warnt der Assistent und bleibt auf dem Schritt.
+3. **Kontakt und Arbeitsweise:** Telefon, öffentliche E-Mail-Adresse und Arbeitsweise. Voreingestellt ist
+   „Noch offen“: Dann erscheinen weder Praxisadresse noch Einsatzgebiet oder Fahrtkosten, auch wenn die Felder gefüllt sind.
+4. **Anfragen und Testmodus:** Empfängeradresse und Testmodus, siehe Abschnitt 6.
+5. **Beispielinhalte:** optional, siehe Abschnitt 9.
+
+## 4. Inhalte pflegen
+
+### Seiten
+Seiten bestehen aus fertig gestalteten Abschnitten. Texte, Bilder, Links und Listen sind direkt bearbeitbar;
+Layout und Abstände sind geschützt. Weitere Abschnitte fügen Sie über **+ → Vorlagen → „Hundegesundheit – Abschnitte“** ein.
+Ganze Abschnitte lassen sich verschieben oder entfernen.
+
+### Angebote (Menü „Angebote“)
+- Titel, Beitragsbild und Text wie bei einer Seite. In der Seitenleiste unter „Angebot“: Kurzbeschreibung,
+  Zielgruppe, Dauer, Preis (fest, ab, auf Anfrage oder keine Angabe), Ablauf, Leistungsumfang, Ort und Anfrage-Schaltfläche.
+- **Aktiv** heißt veröffentlicht. In der Liste schaltet „Aktivieren/Deaktivieren“ um, ohne das Angebot zu öffnen.
+- **Reihenfolge:** Ziehen in der Liste oder die Pfeil-Schaltflächen. Die Reihenfolge gilt überall auf der Website.
+- **Bereiche** gruppieren Angebote, zum Beispiel für eine gefilterte Liste.
+
+### Kurse (Menü „Kurse“)
+- Termine mit Beginn, Ende, Ort, Verfügbarkeit, freien Plätzen und Stand-Datum. Vergangene Termine verschwinden automatisch.
+- „Zu diesem Termin anfragen“ öffnet das Formular mit vorausgewähltem Kurs und Termin. Besucher sehen den Hinweis,
+  dass eine Anfrage noch keine verbindliche Anmeldung ist.
+
+### Galerien (Menü „Galerien“)
+- Bilder in der Seitenleiste hinzufügen, sortieren, mit Bildunterschrift versehen und Kategorien zuordnen.
+  Bilder ohne Alternativtext werden markiert. Den Alternativtext bitte in der Mediathek ergänzen.
+- **Fokuspunkt:** legt fest, welcher Bildteil bei beschnittenen Layouts sichtbar bleibt.
+- Auf Seiten erscheint eine Galerie über den Block **„Galerie“**, wahlweise in den Layouts natürlich, Raster, Reihe, Hauptbild oder Mosaik.
+
+### Wissen (Beiträge)
+- Artikel sind normale Beiträge. Unter „Passende Angebote“ verknüpfen Sie sie mit Angeboten; die Angebotsseite zeigt sie dann an.
+- **Solange kein eigener Artikel veröffentlicht ist,** bleibt die Wissensseite für Besucher verborgen, ebenso ihre
+  Menüeinträge und Hinweise auf der Startseite. Angemeldete Redakteure sehen die Seite mit einem Hinweis.
+  Beispielartikel und „Hallo Welt!“ zählen nicht.
+
+### Anfragen (Menü „Praxis → Anfragen“)
+- Liste mit Datum, Name, Bezug, Status und Versand. Filter: offen, erledigt, Spamverdacht, Test.
+- Aktionen: erledigt, wieder öffnen, endgültig löschen; bei Spamverdacht „Kein Spam – zustellen“; bei
+  fehlgeschlagenem Versand „Erneut senden“.
+- Die Zahl am Menü zeigt offene Anfragen. Die Rolle **„Praxisteam“** darf Anfragen und Inhalte bearbeiten,
+  aber keine Einstellungen ändern.
+
+## 5. Design & Farben (Menü „Design → Design & Farben“)
+
+- **Design wählen:** Klar, Hell oder Warm. Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
+  Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
+- **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.
+- **Vorlagenfarben wiederherstellen:** setzt die Farben auf die Werte des aktiven Designs zurück.
+- **Gespeicherte Farben wiederherstellen:** erscheint, wenn für das aktive Design früher angepasste Farben gespeichert sind,
+  zum Beispiel nach einem Designwechsel im Website-Editor.
+- **Textkarte im Einstieg:** Weiß, Farbig oder Transparent.
+- Alle Werte liegen an derselben Stelle wie im **Website-Editor** (Design → Editor → Stile). Hat dort jemand
+  zwischenzeitlich gespeichert, wird nichts überschrieben. Stattdessen sehen Sie Ihre Eingabe und den aktuellen Stand nebeneinander.
+
+## 6. Testmodus
+
+- Im Testmodus werden Anfragen gespeichert (Status „Test“, Löschung nach 7 Tagen), aber **nicht** gemailt.
+- Besucher sehen über dem Formular: *„Testbetrieb: Ihre Eingaben werden zu Testzwecken gespeichert, aber nicht per
+  E-Mail versendet. Für eine echte Anfrage nutzen Sie bitte Telefon oder E-Mail.“*
+- Bei einer **frischen Installation** schlägt der Assistent den Testmodus vor. Auf einer bestehenden Website ist er
+  nicht vorausgewählt. Ein Demoimport schaltet ihn nie ein.
+- Ausschalten: **Praxis → Einstellungen → Anfragen**. Danach am besten eine Probe-Anfrage senden und den Eingang prüfen.
+
+## 7. Rechtliches und Datenschutz
+
+- Impressum und Datenschutzerklärung aus den Beispielinhalten sind **Platzhalter, keine geprüften Rechtstexte**.
+  Ein Hinweis im Dashboard bleibt, bis die Platzhalter ersetzt sind.
+- Das Formular speichert Name, E-Mail, optional Telefon, Bezug und Nachricht, aber **keine IP-Adresse**.
+  Für die Ratenbegrenzung wird kurzzeitig nur ein gesalzener Hashwert verwendet.
+- **Löschfristen** (Praxis → Einstellungen → Anfragen): erledigte Anfragen standardmäßig nach 180 Tagen,
+  Spamverdacht nach 30 Tagen, Testanfragen nach 7 Tagen.
+- **Auskunft und Löschung:** Werkzeuge → Personenbezogene Daten exportieren bzw. löschen (Suche nach E-Mail-Adresse).
+- Einstellungen → Datenschutz → Leitfaden enthält einen **Textvorschlag** für die Datenschutzerklärung.
+
+## 8. Themewechsel, Plugin deaktivieren, Plugin löschen
+
+- **Themewechsel:** Angebote, Kurse, Galerien und Anfragen bleiben erhalten. Das Plugin bringt eigene Vorlagen für
+  Angebote und Kurse mit, die in jedem Block-Theme funktionieren.
+- **Plugin deaktivieren:** löscht nichts. Die Website bleibt erreichbar; Bereiche mit Plugin-Daten werden ausgeblendet.
+- **Plugin löschen:** Daten werden **nur** entfernt, wenn unter **Praxis → Einstellungen → Beim Löschen des Plugins**
+  der Haken gesetzt ist. Seiten, Beiträge und Bilder bleiben in jedem Fall erhalten.
+
+## 9. Beispielinhalte
+
+- Import im Assistenten oder unter **Praxis → Beispielinhalte**. Bereits vorhandene Elemente werden übersprungen;
+  eine eigene Seite mit gleichem Namen bleibt unverändert und wird gemeldet.
+- Die Liste zeigt je Element „unverändert“ oder „bearbeitet“. **Entfernen** verschiebt in den Papierkorb.
+  Bearbeitete Elemente werden nur mit Zusatzbestätigung entfernt, Bilder nur, wenn sie nirgends mehr verwendet werden.
+- Alle Beispielbilder sind gemeinfrei (CC0); Nachweis in [BILDNACHWEIS.md](BILDNACHWEIS.md).
+  Für den Live-Betrieb werden eigene Fotos empfohlen.
+
+## 10. Häufige Fragen
+
+**Es kommen keine Anfragen per E-Mail an.**
+Prüfen Sie zuerst, ob der Testmodus aus ist. Unter Praxis → Anfragen zeigt die Spalte „Versand“, ob WordPress die
+Mail angenommen hat. „Angenommen“ heißt nicht „zugestellt“; ein SMTP-Plugin schafft hier Klarheit.
+
+**Eine Farbe lässt sich nicht speichern („Nicht gespeichert“).**
+Die Gestaltung wurde zwischenzeitlich anderswo geändert, etwa im Website-Editor. Prüfen Sie die Gegenüberstellung und speichern Sie erneut.
+
+**Nach dem Designwechsel sind meine Farben weg.**
+Unter Design & Farben „Gespeicherte Farben wiederherstellen“ wählen oder beim Wechsel den Haken für gespeicherte Farben setzen.
+
+**Ich habe eine Vorlage im Website-Editor angepasst; der Designwechsel ändert sie nicht vollständig.**
+Selbst gespeicherte Vorlagen behalten ihre Struktur, übernehmen aber Farben und Schriften. Im Website-Editor
+lässt sich eine angepasste Vorlage über ihr Aktionsmenü („Zurücksetzen“) auf die Theme-Fassung zurückführen.
