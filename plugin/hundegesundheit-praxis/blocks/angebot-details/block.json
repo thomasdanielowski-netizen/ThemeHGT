@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/angebot-details",
+  "title": "Angebotsdetails",
+  "category": "widgets",
+  "icon": "list-view",
+  "description": "Dauer, Preis, Ort, Zielgruppe, Ablauf und Leistungsumfang des Angebots sowie die Schaltfläche „Anfrage stellen“. Die Angaben pflegen Sie in der Seitenleiste des Angebots.",
+  "keywords": [ "Preis", "Dauer", "Ablauf" ],
+  "textdomain": "hundegesundheit-praxis",
+  "usesContext": [ "postId", "postType" ],
+  "attributes": {
+    "ueberschriftEbene": { "type": "integer", "default": 2, "enum": [ 2, 3, 4 ] },
+    "anfrageZeigen": { "type": "boolean", "default": true }
+  },
+  "supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "render": "file:./render.php"
+}

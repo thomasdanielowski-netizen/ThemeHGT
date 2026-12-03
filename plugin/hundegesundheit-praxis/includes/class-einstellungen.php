@@ -2,7 +2,7 @@
 /**
  * Zentrale Einstellungen (Kontakt, Arbeitsweise, Seitenzuordnung).
  *
- * Die Verwaltungsoberfläche folgt in Phase 2. Die Datenstruktur ist bereits endgültig.
+ * Verwaltungsoberfläche: Praxis → Einstellungen (Admin_Einstellungen).
  *
  * @package Hundegesundheit\Praxis
  */
@@ -107,15 +107,15 @@ final class Einstellungen {
 
 		foreach ( array( 'telefon', 'einsatzgebiet', 'fahrtkosten' ) as $feld ) {
 			if ( isset( $eingabe[ $feld ] ) ) {
-				$werte[ $feld ] = sanitize_text_field( wp_unslash( $eingabe[ $feld ] ) );
+				$werte[ $feld ] = sanitize_text_field( (string) $eingabe[ $feld ] );
 			}
 		}
 		if ( isset( $eingabe['praxis_adresse'] ) ) {
-			$werte['praxis_adresse'] = sanitize_textarea_field( wp_unslash( $eingabe['praxis_adresse'] ) );
+			$werte['praxis_adresse'] = sanitize_textarea_field( (string) $eingabe['praxis_adresse'] );
 		}
 		foreach ( array( 'email', 'empfaenger' ) as $feld ) {
 			if ( isset( $eingabe[ $feld ] ) ) {
-				$werte[ $feld ] = sanitize_email( wp_unslash( $eingabe[ $feld ] ) );
+				$werte[ $feld ] = sanitize_email( (string) $eingabe[ $feld ] );
 			}
 		}
 		if ( isset( $eingabe['arbeitsweise'] ) && in_array( $eingabe['arbeitsweise'], self::ARBEITSWEISEN, true ) ) {

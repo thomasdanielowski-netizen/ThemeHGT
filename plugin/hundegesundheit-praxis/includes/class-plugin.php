@@ -23,9 +23,16 @@ final class Plugin {
 		add_action( 'init', array( Einstellungen::class, 'registrieren' ) );
 		add_action( 'init', array( Bindings::class, 'registrieren' ) );
 		add_action( 'init', array( Bloecke::class, 'registrieren' ) );
+		Vorlagen::registrieren();
+
+		if ( is_admin() ) {
+			Admin_Einstellungen::registrieren();
+			Angebot_Liste::registrieren();
+		}
 
 		add_filter( 'render_block', array( Bindings::class, 'leere_bloecke_entfernen' ), 9, 3 );
 		add_action( 'enqueue_block_editor_assets', array( Bindings::class, 'editor_skript' ) );
+		add_action( 'enqueue_block_editor_assets', array( Angebot_Typ::class, 'editor_skript' ) );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'hgp demo', Cli_Demo::class );

@@ -187,6 +187,52 @@ final class Angebot_Typ {
 	}
 
 	/**
+	 * Feld-Panel im Editor eines Angebots.
+	 */
+	public static function editor_skript(): void {
+		$bildschirm = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $bildschirm || self::TYP !== $bildschirm->post_type ) {
+			return;
+		}
+		$asset = include HGP_PFAD . 'assets/js/angebot-panel.asset.php';
+		wp_enqueue_script( 'hgp-angebot-panel', HGP_URL . 'assets/js/angebot-panel.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'hgp-angebot-panel', 'hundegesundheit-praxis' );
+
+		$orte = array();
+		if ( Einstellungen::hat_praxis() ) {
+			$orte[] = array(
+				'value' => 'praxis',
+				'label' => __( 'In der Praxis', 'hundegesundheit-praxis' ),
+			);
+		}
+		if ( Einstellungen::hat_hausbesuche() ) {
+			$orte[] = array(
+				'value' => 'hausbesuch',
+				'label' => __( 'Als Hausbesuch', 'hundegesundheit-praxis' ),
+			);
+		}
+		if ( Einstellungen::hat_praxis() && Einstellungen::hat_hausbesuche() ) {
+			$orte[] = array(
+				'value' => 'beides',
+				'label' => __( 'Praxis oder Hausbesuch', 'hundegesundheit-praxis' ),
+			);
+		}
+		$kontakt = (int) Einstellungen::wert( 'kontaktseite' );
+		wp_add_inline_script(
+			'hgp-angebot-panel',
+			'window.hgpAngebot = ' . wp_json_encode(
+				array(
+					'ortOffen'         => ! $orte,
+					'orte'             => $orte,
+					'kontaktseite'     => $kontakt && 'publish' === get_post_status( $kontakt ),
+					'einstellungenUrl' => admin_url( 'admin.php?page=hgp-praxis' ),
+				)
+			) . ';',
+			'before'
+		);
+	}
+
+	/**
 	 * Berechtigung für Metafelder.
 	 *
 	 * @param bool   $erlaubt    Vorgabe.
@@ -249,11 +295,107 @@ final class Angebot_Typ {
 	}
 
 	/**
-	 * Betrag in Cent als Euro-Text mit geschütztem Leerzeichen.
+	 * Wirksamer Ort eines Angebots: der Angebotswert, aber nur innerhalb der global erlaubten Orte.
+	 * Leer bedeutet: kein Ort wird genannt (z. B. Arbeitsweise „noch offen“).
+	 *
+	 * @param int $post_id Angebot.
+	 * @return string '' | 'praxis' | 'hausbesuch' | 'beides'
+	 */
+	public static function ort_wert( int $post_id ): string {
+		$praxis = Einstellungen::hat_praxis();
+		$haus   = Einstellungen::hat_hausbesuche();
+		if ( ! $praxis && ! $haus ) {
+			return '';
+		}
+		$global = $praxis && $haus ? 'beides' : ( $praxis ? 'praxis' : 'hausbesuch' );
+		$eigen  = (string) get_post_meta( $post_id, 'hgp_ort', true );
+		switch ( $eigen ) {
+			case 'praxis':
+				return $praxis ? 'praxis' : $global;
+			case 'hausbesuch':
+				return $haus ? 'hausbesuch' : $global;
+			default:
+				return $global;
+		}
+	}
+
+	/**
+	 * Widerspricht der Ort des Angebots der globalen Arbeitsweise? (Hinweis im Editor.)
+	 *
+	 * @param int $post_id Angebot.
+	 */
+	public static function ort_widerspruch( int $post_id ): bool {
+		$eigen = (string) get_post_meta( $post_id, 'hgp_ort', true );
+		if ( in_array( $eigen, array( '', 'global' ), true ) ) {
+			return false;
+		}
+		$wirksam = self::ort_wert( $post_id );
+		return '' === $wirksam || ( 'beides' === $eigen ? 'beides' !== $wirksam : $eigen !== $wirksam );
+	}
+
+	/**
+	 * Ort als Text, z. B. „In der Praxis“. Leer bei Arbeitsweise „noch offen“.
+	 *
+	 * @param int $post_id Angebot.
+	 */
+	public static function ort_text( int $post_id ): string {
+		$texte   = array(
+			'praxis'     => __( 'In der Praxis', 'hundegesundheit-praxis' ),
+			'hausbesuch' => __( 'Als Hausbesuch', 'hundegesundheit-praxis' ),
+			'beides'     => __( 'In der Praxis oder als Hausbesuch', 'hundegesundheit-praxis' ),
+		);
+		$text    = $texte[ self::ort_wert( $post_id ) ] ?? '';
+		$hinweis = trim( (string) get_post_meta( $post_id, 'hgp_ortshinweis', true ) );
+		if ( '' === $text ) {
+			return '';
+		}
+		return '' === $hinweis ? $text : $text . ' – ' . $hinweis;
+	}
+
+	/**
+	 * Mehrzeiliges Feld als Liste (leere Zeilen entfallen).
+	 *
+	 * @param int    $post_id Angebot.
+	 * @param string $feld    Metafeld.
+	 * @return string[]
+	 */
+	public static function zeilen( int $post_id, string $feld ): array {
+		$teile = preg_split( '/\R/', (string) get_post_meta( $post_id, $feld, true ) );
+		return array_values( array_filter( array_map( 'trim', is_array( $teile ) ? $teile : array() ), 'strlen' ) );
+	}
+
+	/**
+	 * Soll die Schaltfläche „Anfrage stellen“ erscheinen? (Gespeichertes false steht als leerer Wert.)
+	 *
+	 * @param int $post_id Angebot.
+	 */
+	public static function anfrage_anzeigen( int $post_id ): bool {
+		if ( ! metadata_exists( 'post', $post_id, 'hgp_anfrage_anzeigen' ) ) {
+			return true;
+		}
+		return rest_sanitize_boolean( get_post_meta( $post_id, 'hgp_anfrage_anzeigen', true ) );
+	}
+
+	/**
+	 * Link zur Anfrage für dieses Angebot (leer, wenn keine Kontaktseite veröffentlicht ist).
+	 *
+	 * @param int $post_id Angebot.
+	 */
+	public static function anfrage_url( int $post_id ): string {
+		$seite = (int) Einstellungen::wert( 'kontaktseite' );
+		if ( ! $seite || 'publish' !== get_post_status( $seite ) ) {
+			return '';
+		}
+		return (string) add_query_arg( 'angebot', $post_id, get_permalink( $seite ) ) . '#anfrage';
+	}
+
+	/**
+	 * Betrag in Cent als Euro-Text mit geschütztem Leerzeichen, z. B. „1.250,00 €“.
 	 *
 	 * @param int $cent Betrag in Cent.
 	 */
 	public static function betrag_formatieren( int $cent ): string {
-		return number_format_i18n( $cent / 100, 2 ) . "\u{00A0}€";
+		// Euro-Beträge immer in deutscher Schreibweise, unabhängig von der Sprache der Website.
+		return number_format( $cent / 100, 2, ',', '.' ) . "\u{00A0}€";
 	}
 }

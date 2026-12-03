@@ -2,12 +2,48 @@
   "version": 1,
   "hinweis": "Beispielinhalte. Keine erfundenen Qualifikationen, Bewertungen, Heilversprechen oder Arbeitsorte. Preise sind bewusst „auf Anfrage“.",
   "seiten": [
-    { "id": "seite-startseite", "titel": "Startseite", "slug": "startseite", "datei": "startseite.html", "vorlage": "page-ohne-titel" },
-    { "id": "seite-ueber-mich", "titel": "Über mich", "slug": "ueber-mich", "datei": "ueber-mich.html", "vorlage": "page-ohne-titel" },
-    { "id": "seite-galerie", "titel": "Galerie", "slug": "galerie", "datei": "galerie.html", "vorlage": "page-ohne-titel" },
-    { "id": "seite-kontakt", "titel": "Kontakt", "slug": "kontakt", "datei": "kontakt.html", "vorlage": "page-ohne-titel" },
-    { "id": "seite-impressum", "titel": "Impressum", "slug": "impressum", "datei": "impressum.html", "vorlage": "page-ohne-titel" },
-    { "id": "seite-datenschutz", "titel": "Datenschutzerklärung", "slug": "datenschutz", "datei": "datenschutz.html", "vorlage": "page-ohne-titel" }
+    {
+      "id": "seite-startseite",
+      "titel": "Startseite",
+      "slug": "startseite",
+      "datei": "startseite.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
+      "id": "seite-ueber-mich",
+      "titel": "Über mich",
+      "slug": "ueber-mich",
+      "datei": "ueber-mich.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
+      "id": "seite-galerie",
+      "titel": "Galerie",
+      "slug": "galerie",
+      "datei": "galerie.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
+      "id": "seite-kontakt",
+      "titel": "Kontakt",
+      "slug": "kontakt",
+      "datei": "kontakt.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
+      "id": "seite-impressum",
+      "titel": "Impressum",
+      "slug": "impressum",
+      "datei": "impressum.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
+      "id": "seite-datenschutz",
+      "titel": "Datenschutzerklärung",
+      "slug": "datenschutz",
+      "datei": "datenschutz.html",
+      "vorlage": "page-ohne-titel"
+    }
   ],
   "angebote": [
     {
@@ -18,7 +54,13 @@
       "bild": "angebot-gesundheitstraining.jpg",
       "auszug": "Gezielte Übungen für Kraft, Koordination und Beweglichkeit – abgestimmt auf Ihren Hund und Ihren Alltag.",
       "inhalt": "Im Gesundheitstraining arbeiten wir mit kleinen, gut dosierten Übungen. Sie stärken Muskulatur und Körpergefühl und lassen sich leicht in Spaziergänge und den Alltag einbauen.",
-      "meta": { "hgp_dauer": "60 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Hunde jeden Alters, die beweglich und ausgeglichen bleiben sollen." }
+      "meta": {
+        "hgp_dauer": "60 Minuten",
+        "hgp_preisart": "anfrage",
+        "hgp_zielgruppe": "Hunde jeden Alters, die beweglich und ausgeglichen bleiben sollen.",
+        "hgp_ablauf": "Kennenlernen: Wir sprechen über Ihren Hund, seinen Alltag und Ihre Ziele.\nBewegung ansehen: Ich beobachte Gangbild, Haltung und Beweglichkeit in ruhiger Umgebung.\nÜbungen auswählen: Sie erhalten wenige, passende Übungen und probieren sie direkt aus.\nAlltag einbauen: Wir besprechen, wann und wie oft die Übungen sinnvoll sind.",
+        "hgp_leistungsumfang": "Ausführliches Vorgespräch\nGemeinsames Ausprobieren der Übungen\nSchriftliche Übersicht Ihrer Übungen\nRückfragen per E-Mail innerhalb von zwei Wochen"
+      }
     },
     {
       "id": "angebot-ernaehrung",
@@ -28,7 +70,13 @@
       "bild": "angebot-ernaehrung.jpg",
       "auszug": "Eine ausgewogene Fütterung, die zu Alter, Aktivität und Vorlieben Ihres Hundes passt – verständlich und praxisnah.",
       "inhalt": "Gemeinsam schauen wir auf die aktuelle Fütterung, Gewohnheiten und Vorlieben Ihres Hundes. Sie erhalten Empfehlungen, die sich im Alltag gut umsetzen lassen.",
-      "meta": { "hgp_dauer": "75 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Halterinnen und Halter, die die Fütterung ihres Hundes überprüfen oder umstellen möchten." }
+      "meta": {
+        "hgp_dauer": "75 Minuten",
+        "hgp_preisart": "anfrage",
+        "hgp_zielgruppe": "Halterinnen und Halter, die die Fütterung ihres Hundes überprüfen oder umstellen möchten.",
+        "hgp_ablauf": "Fragebogen: Sie beschreiben die aktuelle Fütterung und Gewohnheiten Ihres Hundes.\nGespräch: Wir gehen Ihre Angaben gemeinsam durch und klären offene Fragen.\nEmpfehlung: Sie erhalten konkrete, alltagstaugliche Vorschläge.",
+        "hgp_leistungsumfang": "Auswertung Ihres Fragebogens\nPersönliches Beratungsgespräch\nSchriftliche Zusammenfassung der Empfehlungen"
+      }
     },
     {
       "id": "angebot-senioren",
@@ -38,7 +86,13 @@
       "bild": "angebot-senioren.jpg",
       "auszug": "Sanfte Bewegung und Beschäftigung, damit ältere Hunde aktiv und ausgeglichen bleiben.",
       "inhalt": "Mit zunehmendem Alter verändern sich Bewegung und Bedürfnisse. Ruhige, abwechslungsreiche Übungen helfen, Freude an Bewegung und Beschäftigung zu erhalten.",
-      "meta": { "hgp_dauer": "45 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Ältere Hunde und ihre Menschen." }
+      "meta": {
+        "hgp_dauer": "45 Minuten",
+        "hgp_preisart": "anfrage",
+        "hgp_zielgruppe": "Ältere Hunde und ihre Menschen.",
+        "hgp_ablauf": "Kennenlernen: Wir sprechen über Bewegung, Vorlieben und Grenzen Ihres Hundes.\nRuhige Übungen: Wir probieren sanfte Bewegungs- und Beschäftigungsideen aus.\nAusblick: Sie erhalten Anregungen für die kommenden Wochen.",
+        "hgp_leistungsumfang": "Gespräch und Beobachtung\nSanfte Übungen zum Mitnehmen\nIdeen für ruhige Beschäftigung zu Hause"
+      }
     },
     {
       "id": "angebot-physiotherapie",
@@ -48,7 +102,9 @@
       "bild": "angebot-physiotherapie.jpg",
       "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
       "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Nennen Sie nur zutreffende Qualifikationen.",
-      "meta": { "hgp_preisart": "keine" }
+      "meta": {
+        "hgp_preisart": "keine"
+      }
     },
     {
       "id": "angebot-tierheilpraktik",
@@ -58,7 +114,9 @@
       "bild": "angebot-tierheilpraktik.jpg",
       "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
       "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Vermeiden Sie Heilversprechen und nennen Sie nur zutreffende Qualifikationen.",
-      "meta": { "hgp_preisart": "keine" }
+      "meta": {
+        "hgp_preisart": "keine"
+      }
     }
   ],
   "menues": [
@@ -67,10 +125,22 @@
       "slug": "hauptmenue",
       "titel": "Hauptmenü",
       "eintraege": [
-        { "label": "Angebote", "archiv": "hgp_angebot" },
-        { "label": "Über mich", "seite": "seite-ueber-mich" },
-        { "label": "Galerie", "seite": "seite-galerie" },
-        { "label": "Kontakt", "seite": "seite-kontakt" }
+        {
+          "label": "Angebote",
+          "archiv": "hgp_angebot"
+        },
+        {
+          "label": "Über mich",
+          "seite": "seite-ueber-mich"
+        },
+        {
+          "label": "Galerie",
+          "seite": "seite-galerie"
+        },
+        {
+          "label": "Kontakt",
+          "seite": "seite-kontakt"
+        }
       ]
     },
     {
@@ -78,8 +148,14 @@
       "slug": "rechtliches",
       "titel": "Rechtliches",
       "eintraege": [
-        { "label": "Impressum", "seite": "seite-impressum" },
-        { "label": "Datenschutz", "seite": "seite-datenschutz" }
+        {
+          "label": "Impressum",
+          "seite": "seite-impressum"
+        },
+        {
+          "label": "Datenschutz",
+          "seite": "seite-datenschutz"
+        }
       ]
     }
   ],
