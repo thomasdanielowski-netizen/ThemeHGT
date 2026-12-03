@@ -38,15 +38,32 @@ async function seitenPruefen( request, { ohnePlugin = false } = {} ) {
 	}
 }
 
-test( 'Nach der Installation: Hinweis zur Einrichtung, Website erreichbar', async ( { page, request } ) => {
+test( 'Nach der Installation: Beispielinhalte werden angeboten und per Klick angelegt', async ( { page, request } ) => {
 	expect( ( await request.get( BASIS + '/' ) ).status() ).toBe( 200 );
 	await anmelden( page );
+	await page.goto( BASIS + '/wp-admin/plugins.php' );
+	const angebot = page.locator( '.hgp-beispiel-angebot' );
+	await expect( angebot ).toContainText( 'Willkommen bei Hundegesundheit Praxis' );
+	await expect( angebot.getByRole( 'link', { name: /Einrichtung starten/ } ) ).toBeVisible();
+	await expect( page.getByText( 'In wenigen Schritten zu Design' ) ).toHaveCount( 0 );
+	// Vor dem Klick ist nichts angelegt.
+	expect( wp( 'post list --post_type=hgp_angebot --post_status=any --format=count' ) ).toBe( '0' );
+
+	await expect( angebot.getByLabel( 'Beispiel-Startseite als Startseite festlegen' ) ).toBeChecked();
+	await angebot.getByRole( 'button', { name: 'Beispielinhalte anlegen' } ).click();
+	await expect( page.locator( '.hgp-assistent .notice-success' ) ).toContainText( 'Elemente angelegt', { timeout: 120000 } );
+	expect( Number( wp( 'post list --post_type=hgp_angebot --post_status=any --format=count' ) ) ).toBeGreaterThan( 0 );
+	expect( wp( 'option get show_on_front' ) ).toBe( 'page' );
+	expect( wp( 'option get hgp_beispiele_angebot' ) ).toBe( 'angenommen' );
+
+	// Das Angebot erscheint danach nicht mehr, der Hinweis zur Einrichtung schon.
 	await page.goto( BASIS + '/wp-admin/' );
-	await expect( page.getByRole( 'link', { name: /Einrichtung starten/ } ) ).toBeVisible();
+	await expect( page.locator( '.hgp-beispiel-angebot' ) ).toHaveCount( 0 );
+	await expect( page.getByRole( 'link', { name: 'Einrichtung starten' } ) ).toBeVisible();
 	expect( protokoll() ).toBe( '' );
 } );
 
-test( 'Assistent: Design, Name, Kontakt, Testmodus (vorausgewählt), Beispielinhalte', async ( { page } ) => {
+test( 'Assistent: Design, Name, Kontakt, Testmodus (vorausgewählt)', async ( { page } ) => {
 	await anmelden( page );
 	await page.goto( BASIS + '/wp-admin/admin.php?page=hgp-einrichtung' );
 
@@ -69,12 +86,12 @@ test( 'Assistent: Design, Name, Kontakt, Testmodus (vorausgewählt), Beispielinh
 	await expect( page.getByLabel( 'Anfragen nur speichern, nicht per E-Mail versenden' ) ).toBeChecked();
 	await page.getByRole( 'button', { name: 'Speichern und weiter' } ).click();
 
+	// Beispielinhalte wurden bereits über das Angebot nach der Aktivierung angelegt.
 	await expect( page.locator( '[aria-current="step"]' ) ).toHaveText( 'Beispielinhalte' );
-	await expect( page.getByLabel( 'Fehlende Beispielinhalte jetzt anlegen' ) ).toBeChecked();
-	await expect( page.getByLabel( 'Beispiel-Startseite als Startseite festlegen' ) ).toBeChecked();
+	await expect( page.getByText( 'Alle Beispielinhalte sind vorhanden.' ) ).toBeVisible();
 	await page.getByRole( 'button', { name: 'Speichern und weiter' } ).click();
 
-	await expect( page.locator( '[aria-current="step"]' ) ).toHaveText( 'Fertig', { timeout: 120000 } );
+	await expect( page.locator( '[aria-current="step"]' ) ).toHaveText( 'Fertig' );
 	expect( wp( 'option get blogname' ) ).toBe( 'Praxis Beispiel' );
 	expect( protokoll() ).toBe( '' );
 } );

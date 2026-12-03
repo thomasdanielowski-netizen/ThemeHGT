@@ -56,7 +56,8 @@ final class Assistent {
 	 */
 	public static function hinweis(): void {
 		$bildschirm = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! current_user_can( 'manage_options' ) || get_option( 'hgp_einrichtung_erledigt' ) || ! $bildschirm || ! in_array( $bildschirm->id, array( 'dashboard', 'plugins' ), true ) ) {
+		// Solange das Angebot der Beispielinhalte erscheint, verweist dieses bereits auf die Einrichtung.
+		if ( ! current_user_can( 'manage_options' ) || get_option( 'hgp_einrichtung_erledigt' ) || Beispiel_Angebot::offen() || ! $bildschirm || ! in_array( $bildschirm->id, array( 'dashboard', 'plugins' ), true ) ) {
 			return;
 		}
 		printf(

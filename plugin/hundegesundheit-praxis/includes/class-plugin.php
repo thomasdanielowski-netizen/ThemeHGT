@@ -42,6 +42,7 @@ final class Plugin {
 			Hinweise::registrieren();
 			Assistent::registrieren();
 			Demo_Verwaltung::registrieren();
+			Beispiel_Angebot::registrieren();
 		}
 
 		add_filter( 'render_block', array( Bindings::class, 'leere_bloecke_entfernen' ), 9, 3 );
@@ -84,6 +85,7 @@ final class Plugin {
 		Kurs_Typ::registrieren();
 		Anfrage_Typ::registrieren();
 		Anfrage_Typ::rollen_einrichten();
+		Beispiel_Angebot::bei_aktivierung();
 		flush_rewrite_rules();
 	}
 

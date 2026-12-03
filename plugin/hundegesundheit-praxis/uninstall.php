@@ -77,7 +77,7 @@ if ( ! function_exists( 'hgp_deinstallieren' ) ) {
 			delete_metadata( 'post', 0, $schluessel, '', true );
 		}
 
-		foreach ( array( 'hgp_einstellungen', 'hgp_db_version', 'hgp_einrichtung_erledigt', 'hgp_testmodus_entschieden' ) as $option ) {
+		foreach ( array( 'hgp_einstellungen', 'hgp_db_version', 'hgp_einrichtung_erledigt', 'hgp_testmodus_entschieden', 'hgp_beispiele_angebot' ) as $option ) {
 			delete_option( $option );
 		}
 	}

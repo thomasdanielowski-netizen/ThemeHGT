@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T19:33:48+00:00\n"
+"POT-Creation-Date: 2026-12-03T20:48:59+00:00\n"
 "Project-Id-Version: Hundegesundheit Praxis 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
 "X-Domain: hundegesundheit-praxis\n"
@@ -41,7 +41,7 @@ msgstr ""
 #: includes/class-admin-einstellungen.php:61
 #: includes/class-admin-einstellungen.php:239
 #: includes/class-anfrage-verwaltung.php:125
-#: includes/class-assistent.php:297
+#: includes/class-assistent.php:298
 #: includes/class-datenschutz.php:112
 msgid "Telefon"
 msgstr ""
@@ -394,7 +394,7 @@ msgid "Kontakt"
 msgstr ""
 
 #: includes/class-admin-einstellungen.php:65
-#: includes/class-assistent.php:301
+#: includes/class-assistent.php:302
 msgid "E-Mail-Adresse (öffentlich)"
 msgstr ""
 
@@ -404,7 +404,7 @@ msgstr ""
 
 #: includes/class-admin-einstellungen.php:73
 #: includes/class-admin-einstellungen.php:76
-#: includes/class-assistent.php:308
+#: includes/class-assistent.php:309
 msgid "Arbeitsweise"
 msgstr ""
 
@@ -414,7 +414,7 @@ msgstr ""
 
 #: includes/class-admin-einstellungen.php:88
 #: includes/class-admin-einstellungen.php:241
-#: includes/class-assistent.php:317
+#: includes/class-assistent.php:318
 msgid "Praxisadresse"
 msgstr ""
 
@@ -468,7 +468,7 @@ msgid "Anfragen"
 msgstr ""
 
 #: includes/class-admin-einstellungen.php:153
-#: includes/class-assistent.php:339
+#: includes/class-assistent.php:340
 msgid "Anfragen senden an"
 msgstr ""
 
@@ -477,12 +477,12 @@ msgid "Leer: an die Verwaltungs-E-Mail-Adresse der Website. Für zuverlässigen 
 msgstr ""
 
 #: includes/class-admin-einstellungen.php:160
-#: includes/class-assistent.php:344
+#: includes/class-assistent.php:345
 msgid "Testmodus"
 msgstr ""
 
 #: includes/class-admin-einstellungen.php:163
-#: includes/class-assistent.php:347
+#: includes/class-assistent.php:348
 msgid "Anfragen nur speichern, nicht per E-Mail versenden"
 msgstr ""
 
@@ -491,7 +491,7 @@ msgid "Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb. Test
 msgstr ""
 
 #: includes/class-admin-einstellungen.php:168
-#: includes/class-assistent.php:355
+#: includes/class-assistent.php:356
 msgid "Ihr Formular versendet derzeit echte Anfragen."
 msgstr ""
 
@@ -875,7 +875,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-anfrage-verwaltung.php:303
-#: includes/class-assistent.php:405
+#: includes/class-assistent.php:406
 msgid "Anfragen ansehen"
 msgstr ""
 
@@ -1079,264 +1079,296 @@ msgid "In der Praxis oder als Hausbesuch"
 msgstr ""
 
 #: includes/class-assistent.php:38
-#: includes/class-assistent.php:127
+#: includes/class-assistent.php:128
 msgid "Einrichtung"
 msgstr ""
 
-#: includes/class-assistent.php:64
+#: includes/class-assistent.php:65
 msgid "Hundegesundheit Praxis:"
 msgstr ""
 
-#: includes/class-assistent.php:65
+#: includes/class-assistent.php:66
 msgid "In wenigen Schritten zu Design, Kontaktdaten und Beispielinhalten."
 msgstr ""
 
-#: includes/class-assistent.php:67
+#: includes/class-assistent.php:68
 msgid "Einrichtung starten"
 msgstr ""
 
-#: includes/class-assistent.php:79
+#: includes/class-assistent.php:80
 msgid "Design"
 msgstr ""
 
-#: includes/class-assistent.php:81
+#: includes/class-assistent.php:82
 msgid "Name, Logo und Farben"
 msgstr ""
 
-#: includes/class-assistent.php:81
+#: includes/class-assistent.php:82
 msgid "Name und Logo"
 msgstr ""
 
-#: includes/class-assistent.php:82
+#: includes/class-assistent.php:83
 msgid "Kontakt und Arbeitsweise"
 msgstr ""
 
-#: includes/class-assistent.php:83
+#: includes/class-assistent.php:84
 msgid "Anfragen und Testmodus"
 msgstr ""
 
-#: includes/class-assistent.php:84
+#: includes/class-assistent.php:85
 #: includes/class-demo-verwaltung.php:31
 #: includes/class-demo-verwaltung.php:92
 msgid "Beispielinhalte"
 msgstr ""
 
-#: includes/class-assistent.php:85
+#: includes/class-assistent.php:86
 msgid "Fertig"
 msgstr ""
 
-#: includes/class-assistent.php:128
+#: includes/class-assistent.php:129
 msgid "Schritte der Einrichtung"
 msgstr ""
 
-#: includes/class-assistent.php:173
+#: includes/class-assistent.php:174
 msgid "Speichern und weiter"
 msgstr ""
 
-#: includes/class-assistent.php:174
+#: includes/class-assistent.php:175
 msgid "Überspringen"
 msgstr ""
 
-#: includes/class-assistent.php:197
+#: includes/class-assistent.php:198
 msgid "Das Design bestimmt Farben, Schriften und die Anordnung von Bildern und Text. Inhalte bleiben beim Wechsel unverändert."
 msgstr ""
 
-#: includes/class-assistent.php:200
+#: includes/class-assistent.php:201
 msgid "Design wählen"
 msgstr ""
 
-#: includes/class-assistent.php:207
+#: includes/class-assistent.php:208
 msgid "aktiv"
 msgstr ""
 
-#: includes/class-assistent.php:214
+#: includes/class-assistent.php:215
 msgid "Für dieses Design sind angepasste Farben gespeichert."
 msgstr ""
 
-#: includes/class-assistent.php:222
+#: includes/class-assistent.php:223
 msgid "Meine gespeicherten Farben für dieses Design verwenden"
 msgstr ""
 
-#: includes/class-assistent.php:224
+#: includes/class-assistent.php:225
 msgid "Beim Wechsel merkt sich das Theme Ihre angepassten Farben je Design. Ohne Haken gelten die Vorlagenfarben."
 msgstr ""
 
-#: includes/class-assistent.php:240
+#: includes/class-assistent.php:241
 msgid "Name der Website"
 msgstr ""
 
-#: includes/class-assistent.php:244
+#: includes/class-assistent.php:245
 msgid "Untertitel"
 msgstr ""
 
-#: includes/class-assistent.php:246
+#: includes/class-assistent.php:247
 msgid "Ein kurzer Satz, z. B. „Bewegung, Ernährung und Wohlbefinden für Ihren Hund“."
 msgstr ""
 
-#: includes/class-assistent.php:249
+#: includes/class-assistent.php:250
 msgid "Logo"
 msgstr ""
 
-#: includes/class-assistent.php:253
+#: includes/class-assistent.php:254
 msgid "Logo wählen"
 msgstr ""
 
-#: includes/class-assistent.php:254
+#: includes/class-assistent.php:255
 msgid "Logo entfernen"
 msgstr ""
 
-#: includes/class-assistent.php:255
+#: includes/class-assistent.php:256
 msgid "Ohne Logo erscheint der Name der Website."
 msgstr ""
 
-#: includes/class-assistent.php:260
+#: includes/class-assistent.php:261
 msgid "Farben"
 msgstr ""
 
-#: includes/class-assistent.php:261
+#: includes/class-assistent.php:262
 msgid "Die wichtigsten Farben des aktiven Designs. Alle Farben finden Sie auch im Website-Editor unter Stile → Farben."
 msgstr ""
 
 #. translators: %s: Farbwert
-#: includes/class-assistent.php:273
+#: includes/class-assistent.php:274
 #, php-format
 msgid "Vorlage: %s"
 msgstr ""
 
-#: includes/class-assistent.php:281
+#: includes/class-assistent.php:282
 msgid "Vorlagenfarben"
 msgstr ""
 
-#: includes/class-assistent.php:282
+#: includes/class-assistent.php:283
 msgid "Alle Farben auf die Vorlage des Designs zurücksetzen"
 msgstr ""
 
-#: includes/class-assistent.php:305
+#: includes/class-assistent.php:306
 msgid "Wo arbeiten Sie?"
 msgstr ""
 
-#: includes/class-assistent.php:312
+#: includes/class-assistent.php:313
 msgid "Solange „Noch offen“ gewählt ist, nennt die Website keine Orte."
 msgstr ""
 
-#: includes/class-assistent.php:319
+#: includes/class-assistent.php:320
 msgid "Nur sichtbar, wenn Sie in einer Praxis arbeiten."
 msgstr ""
 
-#: includes/class-assistent.php:322
+#: includes/class-assistent.php:323
 msgid "Einsatzgebiet für Hausbesuche"
 msgstr ""
 
-#: includes/class-assistent.php:324
+#: includes/class-assistent.php:325
 msgid "Nur sichtbar, wenn Sie Hausbesuche anbieten."
 msgstr ""
 
-#: includes/class-assistent.php:341
+#: includes/class-assistent.php:342
 msgid "Leer: an die Verwaltungs-E-Mail-Adresse der Website."
 msgstr ""
 
-#: includes/class-assistent.php:351
+#: includes/class-assistent.php:352
 msgid "Der Testmodus ist derzeit aktiv. Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb."
 msgstr ""
 
-#: includes/class-assistent.php:353
+#: includes/class-assistent.php:354
 msgid "Empfohlen, solange Ihre Website noch im Aufbau ist. Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb."
 msgstr ""
 
-#: includes/class-assistent.php:355
+#: includes/class-assistent.php:356
 msgid "Aktivieren Sie den Testmodus nur, wenn Sie das ausdrücklich möchten."
 msgstr ""
 
-#: includes/class-assistent.php:374
+#: includes/class-assistent.php:375
 msgid "Beispielinhalte zeigen, wie die Website gefüllt aussieht: Seiten, Angebote, Kurse, eine Galerie und Beispielartikel – mit gemeinfreien Fotos. Vorhandene Inhalte werden nie überschrieben."
 msgstr ""
 
 #. translators: 1: vorhandene, 2: gesamt
-#: includes/class-assistent.php:378
+#: includes/class-assistent.php:379
 #, php-format
 msgid "Vorhanden: %1$d von %2$d Beispielelementen."
 msgstr ""
 
-#: includes/class-assistent.php:380
+#: includes/class-assistent.php:381
 msgid "Einzeln ansehen"
 msgstr ""
 
-#: includes/class-assistent.php:383
+#: includes/class-assistent.php:384
 msgid "Fehlende Beispielinhalte jetzt anlegen"
 msgstr ""
 
-#: includes/class-assistent.php:385
+#: includes/class-assistent.php:386
+#: includes/class-beispiel-angebot.php:90
 msgid "Beispiel-Startseite als Startseite festlegen"
 msgstr ""
 
-#: includes/class-assistent.php:387
+#: includes/class-assistent.php:388
 msgid "Es ist bereits eine Startseite festgelegt – sie bleibt unverändert."
 msgstr ""
 
-#: includes/class-assistent.php:391
+#: includes/class-assistent.php:392
 msgid "Alle Beispielinhalte sind vorhanden."
 msgstr ""
 
-#: includes/class-assistent.php:393
+#: includes/class-assistent.php:394
 msgid "Der Import ändert den Testmodus nicht. Beispielangebote „Physiotherapie“ und „Tierheilpraktik“ sowie die Beispielartikel bleiben Entwürfe."
 msgstr ""
 
-#: includes/class-assistent.php:403
+#: includes/class-assistent.php:404
 msgid "Website ansehen"
 msgstr ""
 
-#: includes/class-assistent.php:404
+#: includes/class-assistent.php:405
 msgid "Angebote bearbeiten"
 msgstr ""
 
-#: includes/class-assistent.php:406
+#: includes/class-assistent.php:407
 msgid "Alle Einstellungen"
 msgstr ""
 
-#: includes/class-assistent.php:407
+#: includes/class-assistent.php:408
 msgid "Beispielinhalte verwalten"
 msgstr ""
 
-#: includes/class-assistent.php:410
+#: includes/class-assistent.php:411
 msgid "Design & Farben"
 msgstr ""
 
-#: includes/class-assistent.php:412
+#: includes/class-assistent.php:413
 msgid "Die Grundeinrichtung ist abgeschlossen. Sie können jeden Schritt jederzeit wiederholen."
 msgstr ""
 
-#: includes/class-assistent.php:418
+#: includes/class-assistent.php:419
 msgid "Bitte ersetzen Sie die Platzhalter in Impressum und Datenschutzerklärung durch geprüfte Texte, bevor Sie die Website veröffentlichen."
 msgstr ""
 
-#: includes/class-assistent.php:427
+#: includes/class-assistent.php:428
 msgid "Sie dürfen die Einrichtung nicht ändern."
 msgstr ""
 
-#: includes/class-assistent.php:444
+#: includes/class-assistent.php:445
 msgid "Design gespeichert."
 msgstr ""
 
-#: includes/class-assistent.php:465
+#: includes/class-assistent.php:466
 msgid "Name, Logo und Farben gespeichert."
 msgstr ""
 
-#: includes/class-assistent.php:469
+#: includes/class-assistent.php:470
 msgid "Bitte prüfen Sie die Lesbarkeit:"
 msgstr ""
 
-#: includes/class-assistent.php:481
+#: includes/class-assistent.php:482
 msgid "Gespeichert."
 msgstr ""
 
 #. translators: 1: erstellt, 2: übersprungen
-#: includes/class-assistent.php:488
+#: includes/class-assistent.php:489
 #, php-format
 msgid "Beispielinhalte: %1$d angelegt, %2$d bereits vorhanden."
 msgstr ""
 
-#: includes/class-assistent.php:520
+#: includes/class-assistent.php:521
 msgid "Ihre Eingabe wurde nicht gespeichert, damit nichts unbemerkt überschrieben wird. Prüfen Sie den aktuellen Stand und speichern Sie erneut."
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:87
+msgid "Willkommen bei Hundegesundheit Praxis"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:88
+msgid "Möchten Sie die Website gleich mit Beispielinhalten füllen? Angelegt werden Seiten (Startseite, Über mich, Galerie, Kontakt, Wissen, Impressum, Datenschutz), Angebote, Kurse mit Terminen, eine Galerie, Beispielartikel und das Hauptmenü – mit gemeinfreien Fotos. Alles lässt sich bearbeiten oder später unter „Praxis → Beispielinhalte“ wieder entfernen. Der Testmodus des Formulars wird dabei nicht verändert."
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:93
+msgid "Beispielinhalte anlegen"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:94
+msgid "Nein, danke"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:95
+msgid "Erst die Einrichtung starten"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:126
+#: includes/class-demo-verwaltung.php:154
+msgid "Keine Berechtigung."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-beispiel-angebot.php:140
+#, php-format
+msgid "Beispielinhalte: %d Elemente angelegt. Jetzt können Sie Design, Name und Kontaktdaten einrichten."
 msgstr ""
 
 #: includes/class-bindings.php:31
@@ -1473,10 +1505,6 @@ msgstr ""
 
 #: includes/class-demo-verwaltung.php:142
 msgid "Bestätigung (nur für bearbeitete Inhalte nötig)"
-msgstr ""
-
-#: includes/class-demo-verwaltung.php:154
-msgid "Keine Berechtigung."
 msgstr ""
 
 #. translators: %d: Anzahl
@@ -1732,11 +1760,11 @@ msgstr ""
 msgid "Derzeit sind keine Termine geplant."
 msgstr ""
 
-#: includes/class-wissen.php:234
+#: includes/class-wissen.php:233
 msgid "Noch nicht öffentlich:"
 msgstr ""
 
-#: includes/class-wissen.php:235
+#: includes/class-wissen.php:234
 msgid "Diese Seite erscheint für Besucher erst, sobald ein echter Artikel veröffentlicht ist. Beispielartikel zählen nicht."
 msgstr ""
 

@@ -11,7 +11,7 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (68 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (73 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Hell, Warm: alle Paare in Ordnung |
 | End-to-End (Playwright, axe; 84 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
@@ -68,7 +68,7 @@ Stile von WordPress selbst (globale Stile und Blockstile), die je nach Seite inl
 | Lange Texte | Angebotstitel mit sehr langen Wörtern (E2E) | kein Überlauf der Überschriften |
 | Fehlende Bilder | Angebot ohne Beitragsbild (E2E) | Karte und Detailseite ohne leeres Bildelement |
 | Leere Bereiche | Arbeitsweise „noch offen“, leere Kontaktdaten, keine Kurse, keine Artikel | Abschnitte und Links werden entfernt (E2E) |
-| Frische Installation | ZIPs installiert, Assistent durchlaufen, Testmodus vorausgewählt, Beispielinhalte importiert, Formular im Testbetrieb, Plugin deaktiviert, Plugin ohne Zustimmung gelöscht | bestanden auf WP 6.8.13 und 7.1.5 |
+| Frische Installation | ZIPs installiert, Angebot der Beispielinhalte nach der Aktivierung angenommen, Assistent durchlaufen, Testmodus vorausgewählt, Formular im Testbetrieb, Plugin deaktiviert, Plugin ohne Zustimmung gelöscht | bestanden auf WP 6.8.13 und 7.1.5 |
 | PHP-Meldungen | `debug.log` nach allen Abnahmeschritten | keine Meldungen aus Theme oder Plugin |
 | SMTP-Stichprobe | – | **nicht geprüft** (kein Mailserver im Container); Versand über `wp_mail()` ist mit Mailprotokoll und simulierten Fehlern getestet |
 

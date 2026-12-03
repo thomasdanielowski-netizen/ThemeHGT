@@ -21,7 +21,12 @@ Technische Hintergründe stehen in [ARCHITEKTUR.md](ARCHITEKTUR.md). Was geprüf
 
 1. **Theme:** Design → Themes → Theme hinzufügen → Theme hochladen → `hundegesundheit.zip` → Aktivieren.
 2. **Plugin:** Plugins → Installieren → Plugin hochladen → `hundegesundheit-praxis.zip` → Aktivieren.
-3. Im Dashboard erscheint der Hinweis **„Einrichtung starten“**. Er führt zum Assistenten unter **Praxis → Einrichtung**.
+3. Beim **ersten Aktivieren auf einer neuen Installation** erscheint der Hinweis „Willkommen bei Hundegesundheit
+   Praxis“ mit der Schaltfläche **„Beispielinhalte anlegen“**. Ein Klick füllt die Website mit Beispielseiten,
+   Angeboten, Kursen, Galerie und Menü und öffnet danach den Assistenten. „Nein, danke“ blendet das Angebot aus;
+   der Import bleibt unter **Praxis → Beispielinhalte** jederzeit möglich. Auf einer bestehenden Website und bei
+   späterem erneuten Aktivieren erscheint das Angebot nicht – ungefragt wird nie etwas angelegt.
+4. Danach führt der Hinweis **„Einrichtung starten“** zum Assistenten unter **Praxis → Einrichtung**.
 
 Das Theme funktioniert auch ohne Plugin. Bereiche, die Angebote, Kurse, Galerien oder das Formular brauchen,
 werden dann ausgeblendet. Umgekehrt funktioniert das Plugin auch mit anderen Block-Themes.
@@ -118,7 +123,7 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 
 ## 9. Beispielinhalte
 
-- Import im Assistenten oder unter **Praxis → Beispielinhalte**. Bereits vorhandene Elemente werden übersprungen;
+- Import über das Angebot nach dem ersten Aktivieren, im Assistenten oder unter **Praxis → Beispielinhalte**. Bereits vorhandene Elemente werden übersprungen;
   eine eigene Seite mit gleichem Namen bleibt unverändert und wird gemeldet.
 - Die Liste zeigt je Element „unverändert“ oder „bearbeitet“. **Entfernen** verschiebt in den Papierkorb.
   Bearbeitete Elemente werden nur mit Zusatzbestätigung entfernt, Bilder nur, wenn sie nirgends mehr verwendet werden.
