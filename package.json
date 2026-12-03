@@ -1,0 +1,17 @@
+{
+  "name": "hundegesundheit",
+  "private": true,
+  "description": "Entwicklungswerkzeuge für Theme und Plugin Hundegesundheit",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "farben": "node tools/farbwerte-pruefen.mjs",
+    "screenshots": "node tools/screenshots.mjs",
+    "test:e2e": "playwright test --trace off",
+    "zip": "bash tools/zip-bauen.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.63.0"
+  }
+}

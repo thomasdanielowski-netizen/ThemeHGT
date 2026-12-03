@@ -1,0 +1,4 @@
+# Wird von tools/zip-bauen.sh innerhalb von theme/ bzw. plugin/ beachtet
+.DS_Store
+*.map
+src/

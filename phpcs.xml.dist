@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<ruleset name="Hundegesundheit">
+	<description>WordPress Coding Standards für Theme und Plugin</description>
+
+	<file>theme/hundegesundheit</file>
+	<file>plugin/hundegesundheit-praxis</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*.js</exclude-pattern>
+	<exclude-pattern>*.css</exclude-pattern>
+	<!-- Von @wordpress/scripts erzeugte Abhängigkeitsdateien. -->
+	<exclude-pattern>*.asset.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="6.8"/>
+
+	<rule ref="WordPress">
+		<!-- Muster-Dateien sind Vorlagen mit Blockmarkup. -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="hundegesundheit"/>
+				<element value="hundegesundheit-praxis"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="hgt_"/>
+				<element value="hgp_"/>
+				<element value="Hundegesundheit"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
