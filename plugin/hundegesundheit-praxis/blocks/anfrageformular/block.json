@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/anfrageformular",
+  "version": "0.3.0",
+  "title": "Anfrageformular",
+  "category": "widgets",
+  "icon": "email-alt",
+  "description": "Formular für Anfragen. Funktioniert ohne JavaScript und mit Seiten-Cache. Anfragen finden Sie unter „Praxis → Anfragen“.",
+  "keywords": [
+    "Kontakt",
+    "Formular",
+    "Anfrage"
+  ],
+  "textdomain": "hundegesundheit-praxis",
+  "attributes": {
+    "schaltflaeche": {
+      "type": "string",
+      "default": ""
+    },
+    "bestaetigung": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

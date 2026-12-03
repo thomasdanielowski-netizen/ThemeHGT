@@ -22,8 +22,14 @@ final class Plugin {
 		add_action( 'init', array( Angebot_Typ::class, 'registrieren' ) );
 		add_action( 'init', array( Einstellungen::class, 'registrieren' ) );
 		add_action( 'init', array( Bindings::class, 'registrieren' ) );
+		add_action( 'init', array( Anfrage_Typ::class, 'registrieren' ) );
+		add_action( 'init', array( Anfrage_Typ::class, 'aktualisieren' ), 20 );
 		add_action( 'init', array( Bloecke::class, 'registrieren' ) );
 		Vorlagen::registrieren();
+		Anfrage_Formular::registrieren();
+		Anfrage_Aufraeumen::registrieren();
+		Datenschutz::registrieren();
+		Anfrage_Verwaltung::registrieren();
 
 		if ( is_admin() ) {
 			Admin_Einstellungen::registrieren();
@@ -51,6 +57,8 @@ final class Plugin {
 	 */
 	public static function aktivieren(): void {
 		Angebot_Typ::registrieren();
+		Anfrage_Typ::registrieren();
+		Anfrage_Typ::rollen_einrichten();
 		flush_rewrite_rules();
 	}
 
@@ -58,6 +66,7 @@ final class Plugin {
 	 * Deaktivierung: Permalinks bereinigen. Es werden keine Daten gelöscht.
 	 */
 	public static function deaktivieren(): void {
+		wp_clear_scheduled_hook( Anfrage_Aufraeumen::EREIGNIS );
 		flush_rewrite_rules();
 	}
 }

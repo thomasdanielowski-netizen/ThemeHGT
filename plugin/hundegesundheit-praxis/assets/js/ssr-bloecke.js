@@ -56,6 +56,29 @@
 			];
 		},
 		'hgp/einsatzgebiet': null,
+		'hgp/anfrageformular': function ( props ) {
+			return [
+				el( c.TextControl, {
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+					label: __( 'Beschriftung der Schaltfläche', 'hundegesundheit-praxis' ),
+					placeholder: __( 'Anfrage senden', 'hundegesundheit-praxis' ),
+					value: props.attributes.schaltflaeche,
+					onChange: function ( wert ) {
+						props.setAttributes( { schaltflaeche: wert } );
+					},
+				} ),
+				el( c.TextareaControl, {
+					__nextHasNoMarginBottom: true,
+					label: __( 'Bestätigung nach dem Absenden', 'hundegesundheit-praxis' ),
+					placeholder: __( 'Vielen Dank! Ihre Anfrage ist angekommen. Sie erhalten so bald wie möglich eine Antwort.', 'hundegesundheit-praxis' ),
+					value: props.attributes.bestaetigung,
+					onChange: function ( wert ) {
+						props.setAttributes( { bestaetigung: wert } );
+					},
+				} ),
+			];
+		},
 	};
 
 	Object.keys( einstellungen ).forEach( function ( name ) {
@@ -71,11 +94,16 @@
 							null,
 							el( c.PanelBody, { title: __( 'Einstellungen', 'hundegesundheit-praxis' ) }, felder )
 						),
-					el( ServerSideRender, {
-						block: name,
-						attributes: props.attributes,
-						urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {},
-					} )
+					// Vorschau ist nicht bedienbar – Eingaben gehören auf die Website, nicht in den Editor.
+					el(
+						c.Disabled,
+						null,
+						el( ServerSideRender, {
+							block: name,
+							attributes: props.attributes,
+							urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {},
+						} )
+					)
 				);
 			},
 			save: function () {

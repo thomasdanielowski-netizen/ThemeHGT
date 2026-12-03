@@ -1,5 +1,5 @@
-<!-- wp:group {"tagName":"section","metadata":{"name":"Kontakt"},"align":"full","className":"hgt-abschnitt","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull hgt-abschnitt"><!-- wp:group {"align":"wide","className":"hgt-kopf","layout":{"type":"default"}} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Kontakt – Einleitung"},"align":"full","className":"hgt-abschnitt hgt-seitenkopf-abschnitt","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull hgt-abschnitt hgt-seitenkopf-abschnitt"><!-- wp:group {"align":"wide","className":"hgt-kopf","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide hgt-kopf"><!-- wp:paragraph {"className":"hgt-dachzeile"} -->
 <p class="hgt-dachzeile">Kontakt</p>
 <!-- /wp:paragraph -->
@@ -8,18 +8,30 @@
 <h1 class="wp-block-heading">Erzählen Sie mir von Ihrem Hund</h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p>Rufen Sie an oder schreiben Sie eine E-Mail. Ich melde mich so bald wie möglich bei Ihnen.</p>
+<!-- wp:paragraph {"className":"hgt-einleitung"} -->
+<p class="hgt-einleitung">Schreiben Sie kurz, worum es geht. Ich melde mich so bald wie möglich bei Ihnen.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
 <!-- /wp:group -->
 
-<!-- wp:buttons {"align":"wide"} -->
-<div class="wp-block-buttons alignwide"><!-- wp:button {"metadata":{"bindings":{"url":{"source":"hgp/kontakt","args":{"key":"telefon_link"}},"text":{"source":"hgp/kontakt","args":{"key":"telefon"}}}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"></a></div>
-<!-- /wp:button -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Kontakt – Formular und Kontaktdaten"},"align":"full","className":"hgt-abschnitt","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull hgt-abschnitt"><!-- wp:group {"align":"wide","className":"hgt-kontakt","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide hgt-kontakt"><!-- wp:group {"className":"hgt-kontakt__formular hgt-braucht-praxis","layout":{"type":"default"}} -->
+<div class="wp-block-group hgt-kontakt__formular hgt-braucht-praxis"><!-- wp:heading -->
+<h2 class="wp-block-heading">Anfrage stellen</h2>
+<!-- /wp:heading -->
 
-<!-- wp:button {"className":"is-style-outline","metadata":{"bindings":{"url":{"source":"hgp/kontakt","args":{"key":"email_link"}},"text":{"source":"hgp/kontakt","args":{"key":"email"}}}}} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button"></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></section>
+<!-- wp:hgp/anfrageformular /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"aside","className":"hgt-kontakt__direkt hgt-braucht-praxis","layout":{"type":"default"}} -->
+<aside class="wp-block-group hgt-kontakt__direkt hgt-braucht-praxis"><!-- wp:heading -->
+<h2 class="wp-block-heading">Direkter Kontakt</h2>
+<!-- /wp:heading -->
+
+<!-- wp:hgp/kontaktdaten /-->
+
+<!-- wp:hgp/einsatzgebiet /--></aside>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
 <!-- /wp:group -->

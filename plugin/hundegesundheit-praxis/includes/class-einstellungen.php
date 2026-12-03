@@ -30,17 +30,19 @@ final class Einstellungen {
 	 */
 	public static function standardwerte(): array {
 		return array(
-			'telefon'            => '',
-			'email'              => '',
-			'arbeitsweise'       => self::ARBEITSWEISE_OFFEN,
-			'praxis_adresse'     => '',
-			'einsatzgebiet'      => '',
-			'fahrtkosten'        => '',
-			'kontaktseite'       => 0,
-			'empfaenger'         => '',
-			'testmodus'          => false,
-			'loeschfrist_tage'   => 180,
-			'loeschfrist_umfang' => 'erledigt',
+			'telefon'             => '',
+			'email'               => '',
+			'arbeitsweise'        => self::ARBEITSWEISE_OFFEN,
+			'praxis_adresse'      => '',
+			'einsatzgebiet'       => '',
+			'fahrtkosten'         => '',
+			'kontaktseite'        => 0,
+			'empfaenger'          => '',
+			'testmodus'           => false,
+			'loeschfrist_tage'    => 180,
+			'loeschfrist_umfang'  => 'erledigt',
+			'datenschutz_text'    => '',
+			'datenschutz_pflicht' => false,
 		);
 	}
 
@@ -124,8 +126,16 @@ final class Einstellungen {
 		if ( isset( $eingabe['kontaktseite'] ) ) {
 			$werte['kontaktseite'] = absint( $eingabe['kontaktseite'] );
 		}
-		if ( isset( $eingabe['testmodus'] ) ) {
-			$werte['testmodus'] = (bool) $eingabe['testmodus'];
+		// Kontrollkästchen: Formulare senden ein verstecktes Feld „…_gesendet“ mit.
+		foreach ( array( 'testmodus', 'datenschutz_pflicht' ) as $feld ) {
+			if ( isset( $eingabe[ $feld ] ) ) {
+				$werte[ $feld ] = rest_sanitize_boolean( $eingabe[ $feld ] );
+			} elseif ( isset( $eingabe[ $feld . '_gesendet' ] ) ) {
+				$werte[ $feld ] = false;
+			}
+		}
+		if ( isset( $eingabe['datenschutz_text'] ) ) {
+			$werte['datenschutz_text'] = sanitize_textarea_field( (string) $eingabe['datenschutz_text'] );
 		}
 		if ( isset( $eingabe['loeschfrist_tage'] ) ) {
 			$werte['loeschfrist_tage'] = min( 3650, absint( $eingabe['loeschfrist_tage'] ) );

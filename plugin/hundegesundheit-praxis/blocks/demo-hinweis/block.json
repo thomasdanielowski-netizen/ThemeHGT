@@ -2,15 +2,22 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "hgp/demo-hinweis",
+  "version": "0.3.0",
   "title": "Hinweis für die Redaktion",
   "category": "text",
   "icon": "info-outline",
   "description": "Ein Hinweis, den nur angemeldete Redakteurinnen und Redakteure sehen – z. B. „Hier Ihre Ausbildung ergänzen“. Besucher sehen ihn nie.",
   "textdomain": "hundegesundheit-praxis",
   "attributes": {
-    "text": { "type": "string", "default": "" }
+    "text": {
+      "type": "string",
+      "default": ""
+    }
   },
-  "supports": { "html": false, "reusable": false },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
   "editorScript": "file:./index.js",
   "render": "file:./render.php"
 }

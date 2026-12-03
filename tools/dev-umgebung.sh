@@ -53,6 +53,8 @@ PHP
 		fi
 		ln -sfn "$REPO/theme/hundegesundheit" "$pfad/wp-content/themes/hundegesundheit"
 		ln -sfn "$REPO/plugin/hundegesundheit-praxis" "$pfad/wp-content/plugins/hundegesundheit-praxis"
+		mkdir -p "$pfad/wp-content/mu-plugins"
+		ln -sfn "$REPO/tools/mu-plugins/hgt-mailprotokoll.php" "$pfad/wp-content/mu-plugins/hgt-mailprotokoll.php"
 		$WP --path="$pfad" rewrite structure '/%postname%/' >/dev/null
 		$WP --path="$pfad" theme activate hundegesundheit
 		$WP --path="$pfad" plugin activate hundegesundheit-praxis

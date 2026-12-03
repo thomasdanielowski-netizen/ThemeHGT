@@ -2,13 +2,23 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "hgp/einsatzgebiet",
+  "version": "0.3.0",
   "title": "Einsatzgebiet",
   "category": "widgets",
   "icon": "location",
   "description": "Einsatzgebiet und Fahrtkosten für Hausbesuche. Wird nur angezeigt, wenn die Arbeitsweise Hausbesuche umfasst.",
-  "keywords": [ "Hausbesuch", "Region", "Fahrtkosten" ],
+  "keywords": [
+    "Hausbesuch",
+    "Region",
+    "Fahrtkosten"
+  ],
   "textdomain": "hundegesundheit-praxis",
-  "supports": { "html": false, "spacing": { "margin": true } },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true
+    }
+  },
   "editorScript": "hgp-ssr-bloecke",
   "style": "hgp-bloecke",
   "render": "file:./render.php"

@@ -28,3 +28,35 @@ export async function ungueltigeBloecke( seite, markup ) {
 		return fehler;
 	}, markup );
 }
+
+import { execSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+// WordPress-Installation passend zur Basis-URL (Port 8071 → wp71, 8068 → wp68).
+export const WP_PFAD = process.env.HGT_WP_PFAD ?? ( BASIS.includes( ':8068' ) ? '/home/user/wp-dev/wp68' : '/home/user/wp-dev/wp71' );
+const WP_CLI = process.env.HGT_WP_CLI ?? '/home/user/wp-dev/bin/wp';
+
+/** WP-CLI-Befehl in der passenden Installation ausführen. */
+export function wp( argumente ) {
+	return execSync( `${ WP_CLI } --allow-root --path=${ WP_PFAD } ${ argumente }`, { encoding: 'utf8' } ).trim();
+}
+
+/** PHP in WordPress ausführen (über eine temporäre Datei, damit Anführungszeichen kein Problem sind). */
+export function wpPhp( code ) {
+	const datei = `/tmp/hgt-e2e-${ process.pid }.php`;
+	writeFileSync( datei, '<?php ' + code );
+	return wp( `eval-file ${ datei }` );
+}
+
+/** Protokollierte E-Mails (Entwicklungs-MU-Plugin hgt-mailprotokoll). */
+export function mails() {
+	const datei = `${ WP_PFAD }/wp-content/hgt-mails.log`;
+	if ( ! existsSync( datei ) ) {
+		return [];
+	}
+	return readFileSync( datei, 'utf8' ).split( '\n' ).filter( Boolean ).map( ( z ) => JSON.parse( z ) );
+}
+
+export function mailsLeeren() {
+	writeFileSync( `${ WP_PFAD }/wp-content/hgt-mails.log`, '' );
+}

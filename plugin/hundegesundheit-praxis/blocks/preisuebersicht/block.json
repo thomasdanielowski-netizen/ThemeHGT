@@ -2,16 +2,32 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "hgp/preisuebersicht",
+  "version": "0.3.0",
   "title": "Preisübersicht",
   "category": "widgets",
   "icon": "editor-table",
   "description": "Tabelle der aktiven Angebote mit Dauer und Preis.",
-  "keywords": [ "Preise", "Tabelle", "Kosten" ],
+  "keywords": [
+    "Preise",
+    "Tabelle",
+    "Kosten"
+  ],
   "textdomain": "hundegesundheit-praxis",
   "attributes": {
-    "beschriftung": { "type": "string", "default": "" }
+    "beschriftung": {
+      "type": "string",
+      "default": ""
+    }
   },
-  "supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
   "editorScript": "hgp-ssr-bloecke",
   "style": "hgp-bloecke",
   "render": "file:./render.php"

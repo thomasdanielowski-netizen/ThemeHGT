@@ -24,20 +24,11 @@ final class Admin_Einstellungen {
 	}
 
 	/**
-	 * Hauptmenü „Praxis“ mit Unterseite „Einstellungen“.
+	 * Unterseite „Einstellungen“ im Menü „Praxis“ (das Menü legt die Anfrageverwaltung an).
 	 */
 	public static function menue(): void {
-		add_menu_page(
-			__( 'Praxis', 'hundegesundheit-praxis' ),
-			__( 'Praxis', 'hundegesundheit-praxis' ),
-			'manage_options',
-			self::MENUE,
-			array( self::class, 'seite' ),
-			'dashicons-pets',
-			22
-		);
 		add_submenu_page(
-			self::MENUE,
+			Anfrage_Verwaltung::SEITE,
 			__( 'Einstellungen', 'hundegesundheit-praxis' ),
 			__( 'Einstellungen', 'hundegesundheit-praxis' ),
 			'manage_options',
@@ -132,6 +123,53 @@ final class Admin_Einstellungen {
 							);
 							?>
 							<p class="description"><?php esc_html_e( 'Ziel aller Schaltflächen „Anfrage stellen“. Ohne Kontaktseite werden diese Schaltflächen ausgeblendet.', 'hundegesundheit-praxis' ); ?></p>
+						</td>
+					</tr>
+				</table>
+
+				<h2 id="hgp-anfragen-einstellungen"><?php esc_html_e( 'Anfragen', 'hundegesundheit-praxis' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="hgp-empfaenger"><?php esc_html_e( 'Anfragen senden an', 'hundegesundheit-praxis' ); ?></label></th>
+						<td>
+							<input type="email" class="regular-text" id="hgp-empfaenger" name="<?php echo esc_attr( $name ); ?>[empfaenger]" value="<?php echo esc_attr( $e['empfaenger'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" aria-describedby="hgp-empfaenger-hinweis">
+							<p class="description" id="hgp-empfaenger-hinweis"><?php esc_html_e( 'Leer: an die Verwaltungs-E-Mail-Adresse der Website. Für zuverlässigen Versand empfiehlt sich ein SMTP-Plugin.', 'hundegesundheit-praxis' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Testmodus', 'hundegesundheit-praxis' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[testmodus_gesendet]" value="1">
+							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[testmodus]" value="1" <?php checked( (bool) $e['testmodus'] ); ?> aria-describedby="hgp-testmodus-hinweis"> <?php esc_html_e( 'Anfragen nur speichern, nicht per E-Mail versenden', 'hundegesundheit-praxis' ); ?></label>
+							<p class="description" id="hgp-testmodus-hinweis">
+								<?php
+								echo $e['testmodus']
+									? esc_html__( 'Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb. Testanfragen werden nach 7 Tagen gelöscht.', 'hundegesundheit-praxis' )
+									: esc_html__( 'Ihr Formular versendet derzeit echte Anfragen.', 'hundegesundheit-praxis' );
+								?>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="hgp-loeschfrist"><?php esc_html_e( 'Automatisch löschen', 'hundegesundheit-praxis' ); ?></label></th>
+						<td>
+							<select name="<?php echo esc_attr( $name ); ?>[loeschfrist_umfang]" aria-label="<?php esc_attr_e( 'Welche Anfragen', 'hundegesundheit-praxis' ); ?>">
+								<option value="erledigt" <?php selected( $e['loeschfrist_umfang'], 'erledigt' ); ?>><?php esc_html_e( 'Erledigte Anfragen', 'hundegesundheit-praxis' ); ?></option>
+								<option value="alle" <?php selected( $e['loeschfrist_umfang'], 'alle' ); ?>><?php esc_html_e( 'Alle Anfragen', 'hundegesundheit-praxis' ); ?></option>
+							</select>
+							<?php esc_html_e( 'nach', 'hundegesundheit-praxis' ); ?>
+							<input type="number" min="0" max="3650" class="small-text" id="hgp-loeschfrist" name="<?php echo esc_attr( $name ); ?>[loeschfrist_tage]" value="<?php echo esc_attr( (string) $e['loeschfrist_tage'] ); ?>" aria-describedby="hgp-loeschfrist-hinweis">
+							<?php esc_html_e( 'Tagen', 'hundegesundheit-praxis' ); ?>
+							<p class="description" id="hgp-loeschfrist-hinweis"><?php esc_html_e( '0 = nicht automatisch löschen. Erledigte Anfragen zählen ab dem Tag, an dem sie als erledigt markiert wurden. Spamverdacht wird nach 30 Tagen gelöscht.', 'hundegesundheit-praxis' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="hgp-datenschutz-text"><?php esc_html_e( 'Datenschutzhinweis im Formular', 'hundegesundheit-praxis' ); ?></label></th>
+						<td>
+							<textarea class="large-text" rows="2" id="hgp-datenschutz-text" name="<?php echo esc_attr( $name ); ?>[datenschutz_text]" placeholder="<?php esc_attr_e( 'Ihre Angaben werden nur verwendet, um Ihre Anfrage zu beantworten.', 'hundegesundheit-praxis' ); ?>"><?php echo esc_textarea( $e['datenschutz_text'] ); ?></textarea>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[datenschutz_pflicht_gesendet]" value="1">
+							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[datenschutz_pflicht]" value="1" <?php checked( (bool) $e['datenschutz_pflicht'] ); ?>> <?php esc_html_e( 'Als Pflicht-Kontrollkästchen anzeigen', 'hundegesundheit-praxis' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Ein Link zur Datenschutzerklärung wird automatisch ergänzt, wenn unter Einstellungen → Datenschutz eine Seite festgelegt ist.', 'hundegesundheit-praxis' ); ?></p>
 						</td>
 					</tr>
 				</table>
