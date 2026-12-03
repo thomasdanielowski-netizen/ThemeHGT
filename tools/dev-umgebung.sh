@@ -45,6 +45,7 @@ define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 define( 'SCRIPT_DEBUG', false );
 define( 'WP_ENVIRONMENT_TYPE', 'local' );
+define( 'WP_DEVELOPMENT_MODE', 'all' );
 PHP
 		fi
 		if ! $WP core is-installed --path="$pfad" 2>/dev/null; then

@@ -36,7 +36,25 @@
 
 	var einstellungen = {
 		'hgp/angebot-details': function ( props ) {
-			return [ ebene( props ), schalter( props, 'anfrageZeigen', __( 'Schaltfläche „Anfrage stellen“ anzeigen', 'hundegesundheit-praxis' ) ) ];
+			return [
+				el( c.SelectControl, {
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+					label: __( 'Was anzeigen?', 'hundegesundheit-praxis' ),
+					value: props.attributes.teil,
+					options: [
+						{ label: __( 'Alles', 'hundegesundheit-praxis' ), value: 'alle' },
+						{ label: __( 'Nur Fakten (Dauer, Preis, Ort, Zielgruppe)', 'hundegesundheit-praxis' ), value: 'fakten' },
+						{ label: __( 'Nur Ablauf und Leistungsumfang', 'hundegesundheit-praxis' ), value: 'inhalt' },
+						{ label: __( 'Nur Schaltfläche „Anfrage stellen“', 'hundegesundheit-praxis' ), value: 'anfrage' },
+					],
+					onChange: function ( wert ) {
+						props.setAttributes( { teil: wert } );
+					},
+				} ),
+				ebene( props ),
+				schalter( props, 'anfrageZeigen', __( 'Schaltfläche „Anfrage stellen“ anzeigen', 'hundegesundheit-praxis' ) ),
+			];
 		},
 		'hgp/kontaktdaten': function ( props ) {
 			return [ schalter( props, 'adresseZeigen', __( 'Praxisadresse anzeigen (falls vorhanden)', 'hundegesundheit-praxis' ) ) ];

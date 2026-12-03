@@ -40,6 +40,27 @@ final class Cli_Demo {
 	}
 
 	/**
+	 * Bringt unveränderte Beispielseiten auf den aktuellen Stand. Bearbeitete Inhalte bleiben unverändert.
+	 *
+	 * @param array<int, string>   $argumente Positionsargumente.
+	 * @param array<string, mixed> $optionen  Optionen.
+	 */
+	public function aktualisieren( array $argumente, array $optionen ): void {
+		unset( $argumente, $optionen );
+		$bericht = ( new Demo_Import() )->aktualisieren();
+		foreach ( $bericht['erstellt'] as $zeile ) {
+			\WP_CLI::log( '~ ' . $zeile );
+		}
+		foreach ( $bericht['uebersprungen'] as $zeile ) {
+			\WP_CLI::log( '= ' . $zeile );
+		}
+		foreach ( $bericht['fehler'] as $zeile ) {
+			\WP_CLI::warning( $zeile );
+		}
+		\WP_CLI::success( sprintf( '%d aktualisiert, %d unverändert gelassen.', count( $bericht['erstellt'] ), count( $bericht['uebersprungen'] ) ) );
+	}
+
+	/**
 	 * Entfernt importierte Beispielinhalte.
 	 *
 	 * ## OPTIONS

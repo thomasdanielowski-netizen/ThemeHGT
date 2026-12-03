@@ -80,8 +80,8 @@ test( 'Konfliktschutz: Änderung im Website-Editor wird nicht überschrieben', a
 	expect( await globaleStileAendern( page, "settings.custom.hgtTestmarke = 'website-editor';" ) ).toBe( true );
 	await page.check( 'input[name="variante"][value="transparent"]' );
 	await page.click( '#submit' );
-	await expect( page.locator( '.notice-warning' ) ).toContainText( 'Nicht gespeichert' );
-	await expect( page.locator( '.notice-warning table' ) ).toContainText( 'Transparent' );
+	await expect( page.locator( '.notice-warning', { hasText: 'Nicht gespeichert' } ) ).toBeVisible();
+	await expect( page.locator( '.notice-warning table' ).first() ).toContainText( 'Transparent' );
 
 	// Die Website-Editor-Änderung ist erhalten, die Variante unverändert.
 	await page.goto( BASIS + '/' );

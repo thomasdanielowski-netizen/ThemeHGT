@@ -19,6 +19,7 @@ if ( ! $hgp_id || Angebot_Typ::TYP !== get_post_type( $hgp_id ) ) {
 	return;
 }
 
+$hgp_teil         = in_array( $attributes['teil'] ?? 'alle', array( 'alle', 'fakten', 'inhalt', 'anfrage' ), true ) ? (string) $attributes['teil'] : 'alle';
 $hgp_ebene        = in_array( (int) ( $attributes['ueberschriftEbene'] ?? 2 ), array( 2, 3, 4 ), true ) ? (int) $attributes['ueberschriftEbene'] : 2;
 $hgp_fakten       = array_filter(
 	array(
@@ -37,12 +38,26 @@ if ( '' === $hgp_beschriftung ) {
 	$hgp_beschriftung = __( 'Anfrage stellen', 'hundegesundheit-praxis' );
 }
 
+// Nur den gewünschten Teil ausgeben (z. B. Fakten im Kopf, Ablauf weiter unten).
+if ( 'alle' !== $hgp_teil ) {
+	if ( 'fakten' !== $hgp_teil ) {
+		$hgp_fakten = array();
+	}
+	if ( 'inhalt' !== $hgp_teil ) {
+		$hgp_ablauf = array();
+		$hgp_umfang = array();
+	}
+	if ( 'anfrage' !== $hgp_teil ) {
+		$hgp_anfrage = '';
+	}
+}
+
 if ( ! $hgp_fakten && ! $hgp_ablauf && ! $hgp_umfang && '' === $hgp_anfrage ) {
 	Bloecke::redaktionshinweis( __( 'Für dieses Angebot sind noch keine Details hinterlegt. Ergänzen Sie sie in der Seitenleiste unter „Angebotsdetails“.', 'hundegesundheit-praxis' ) );
 	return;
 }
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'hgp-angebot-details hgp-ausgabe' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress escaped. ?>>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'hgp-angebot-details hgp-ausgabe hgp-angebot-details--' . $hgp_teil ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress escaped. ?>>
 	<?php if ( $hgp_fakten ) : ?>
 		<dl class="hgp-fakten">
 			<?php foreach ( $hgp_fakten as $hgp_titel => $hgp_wert ) : ?>

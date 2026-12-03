@@ -80,6 +80,83 @@ final class Demo_Import {
 	}
 
 	/**
+	 * Bringt unveränderte Beispielinhalte auf den Stand dieser Plugin-Version.
+	 * Nach dem Import bearbeitete Elemente bleiben unangetastet; fehlende werden nicht angelegt.
+	 *
+	 * @return array{erstellt: string[], uebersprungen: string[], fehler: string[]}
+	 */
+	public function aktualisieren(): array {
+		$daten = self::daten();
+		if ( ! $daten ) {
+			$this->bericht['fehler'][] = __( 'Die Beispieldaten konnten nicht gelesen werden.', 'hundegesundheit-praxis' );
+			return $this->bericht;
+		}
+		// Zuordnungen für Platzhalter (Bilder, Seiten, Angebote) aus dem Bestand.
+		$nachweise = json_decode( (string) file_get_contents( HGP_PFAD . 'demo/bilder/nachweis.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei.
+		foreach ( is_array( $nachweise ) ? $nachweise : array() as $bild ) {
+			$id = self::finden( 'bild-' . $bild['datei'] );
+			if ( $id ) {
+				$this->ids[ 'bild-' . $bild['datei'] ] = $id;
+			}
+		}
+		foreach ( array_merge( $daten['seiten'], $daten['angebote'] ) as $eintrag ) {
+			$id = self::finden( $eintrag['id'] );
+			if ( $id ) {
+				$this->ids[ $eintrag['id'] ] = $id;
+			}
+		}
+
+		foreach ( $daten['seiten'] as $seite ) {
+			$id   = $this->ids[ $seite['id'] ] ?? 0;
+			$post = $id ? get_post( $id ) : null;
+			if ( ! $post ) {
+				continue;
+			}
+			if ( self::wurde_bearbeitet( $post ) ) {
+				$this->bericht['uebersprungen'][] = sprintf( 'Seite „%s“ (nach dem Import bearbeitet)', $post->post_title );
+				continue;
+			}
+			$roh    = (string) file_get_contents( HGP_PFAD . 'demo/seiten/' . basename( $seite['datei'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei.
+			$inhalt = $this->platzhalter_ersetzen( $roh );
+			if ( $inhalt === $post->post_content && ( $seite['vorlage'] ?? '' ) === get_post_meta( $id, '_wp_page_template', true ) ) {
+				continue;
+			}
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $id,
+						'post_content' => $inhalt,
+					)
+				)
+			);
+			if ( ! empty( $seite['vorlage'] ) ) {
+				update_post_meta( $id, '_wp_page_template', sanitize_key( $seite['vorlage'] ) );
+			}
+			$post = get_post( $id );
+			update_post_meta( $id, self::HASH, self::inhalts_hash( $post->post_title, $post->post_content ) );
+			$this->bericht['erstellt'][] = sprintf( 'Seite „%s“ aktualisiert', $post->post_title );
+		}
+
+		foreach ( $daten['angebote'] as $angebot ) {
+			$id   = $this->ids[ $angebot['id'] ] ?? 0;
+			$post = $id ? get_post( $id ) : null;
+			if ( ! $post ) {
+				continue;
+			}
+			if ( self::wurde_bearbeitet( $post ) ) {
+				$this->bericht['uebersprungen'][] = sprintf( 'Angebot „%s“ (nach dem Import bearbeitet)', $post->post_title );
+				continue;
+			}
+			foreach ( (array) ( $angebot['meta'] ?? array() ) as $schluessel => $wert ) {
+				if ( '' === (string) get_post_meta( $id, $schluessel, true ) || ! metadata_exists( 'post', $id, $schluessel ) ) {
+					update_post_meta( $id, $schluessel, $wert );
+				}
+			}
+		}
+		return $this->bericht;
+	}
+
+	/**
 	 * Entfernt importierte Beispielinhalte (in den Papierkorb, Bilder endgültig, wenn unbenutzt).
 	 *
 	 * @param bool $auch_bearbeitete Auch Elemente entfernen, die nach dem Import bearbeitet wurden.
@@ -316,7 +393,8 @@ final class Demo_Import {
 			wp_slash(
 				array(
 					'post_type'   => 'page',
-					'post_status' => 'draft',
+					// Sofort veröffentlicht, damit Verweise zwischen Seiten saubere Adressen erhalten.
+					'post_status' => 'publish',
 					'post_title'  => $seite['titel'],
 					'post_name'   => $seite['slug'],
 				)

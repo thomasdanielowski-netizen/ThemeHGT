@@ -19,26 +19,111 @@
       "duotone": [],
       "gradients": [],
       "palette": [
-        { "slug": "hintergrund", "name": "Hintergrund", "color": "#FFFFFF" },
-        { "slug": "flaeche", "name": "Abschnittsfläche", "color": "#F1F5F4" },
-        { "slug": "flaeche-akzent", "name": "Akzentfläche (Salbei)", "color": "#A4BDA1" },
-        { "slug": "flaeche-kontrast", "name": "Kontrastfläche", "color": "#173D42" },
-        { "slug": "ueberschrift", "name": "Überschriften", "color": "#1B2A30" },
-        { "slug": "text", "name": "Fließtext", "color": "#3B4B52" },
-        { "slug": "text-gedaempft", "name": "Gedämpfter Text", "color": "#566870" },
-        { "slug": "text-kontrast", "name": "Text auf Kontrastfläche", "color": "#FFFFFF" },
-        { "slug": "primaer", "name": "Hauptfarbe (Schaltflächen, Links)", "color": "#1D6A72" },
-        { "slug": "primaer-hover", "name": "Hauptfarbe bei Berührung", "color": "#13535A" },
-        { "slug": "akzent", "name": "Akzentfarbe", "color": "#5F8A66" },
-        { "slug": "schaltflaeche-text", "name": "Schrift auf Schaltflächen", "color": "#FFFFFF" },
-        { "slug": "karte", "name": "Kartenhintergrund", "color": "#F5F8F7" },
-        { "slug": "textkarte", "name": "Textkarte im Einstieg (Variante „Farbig“)", "color": "#C8DFDB" },
-        { "slug": "rahmen", "name": "Rahmen und Linien", "color": "#D5E0DD" },
-        { "slug": "kopf-hintergrund", "name": "Kopfbereich Hintergrund", "color": "#FBFCFC" },
-        { "slug": "kopf-text", "name": "Kopfbereich Text", "color": "#1B2A30" },
-        { "slug": "fuss-hintergrund", "name": "Fußbereich Hintergrund", "color": "#F1F5F4" },
-        { "slug": "fuss-text", "name": "Fußbereich Text", "color": "#3B4B52" },
-        { "slug": "fokus", "name": "Fokusrahmen", "color": "#0C474D" }
+        {
+          "slug": "hintergrund",
+          "name": "Hintergrund",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "flaeche",
+          "name": "Abschnittsfläche",
+          "color": "#F1F5F4"
+        },
+        {
+          "slug": "flaeche-akzent",
+          "name": "Akzentfläche (Salbei)",
+          "color": "#A4BDA1"
+        },
+        {
+          "slug": "flaeche-kontrast",
+          "name": "Kontrastfläche",
+          "color": "#173D42"
+        },
+        {
+          "slug": "ueberschrift",
+          "name": "Überschriften",
+          "color": "#1B2A30"
+        },
+        {
+          "slug": "text",
+          "name": "Fließtext",
+          "color": "#3B4B52"
+        },
+        {
+          "slug": "text-gedaempft",
+          "name": "Gedämpfter Text",
+          "color": "#566870"
+        },
+        {
+          "slug": "text-kontrast",
+          "name": "Text auf Kontrastfläche",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "primaer",
+          "name": "Hauptfarbe (Schaltflächen, Links)",
+          "color": "#1D6A72"
+        },
+        {
+          "slug": "primaer-hover",
+          "name": "Hauptfarbe bei Berührung",
+          "color": "#13535A"
+        },
+        {
+          "slug": "akzent",
+          "name": "Akzentfarbe",
+          "color": "#5F8A66"
+        },
+        {
+          "slug": "schaltflaeche-text",
+          "name": "Schrift auf Schaltflächen",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "karte",
+          "name": "Kartenhintergrund",
+          "color": "#F5F8F7"
+        },
+        {
+          "slug": "textkarte",
+          "name": "Textkarte im Einstieg (Variante „Farbig“)",
+          "color": "#C8DFDB"
+        },
+        {
+          "slug": "rahmen",
+          "name": "Rahmen und Linien",
+          "color": "#D5E0DD"
+        },
+        {
+          "slug": "kopf-hintergrund",
+          "name": "Kopfbereich Hintergrund",
+          "color": "#FBFCFC"
+        },
+        {
+          "slug": "kopf-text",
+          "name": "Kopfbereich Text",
+          "color": "#1B2A30"
+        },
+        {
+          "slug": "fuss-hintergrund",
+          "name": "Fußbereich Hintergrund",
+          "color": "#F1F5F4"
+        },
+        {
+          "slug": "fuss-text",
+          "name": "Fußbereich Text",
+          "color": "#3B4B52"
+        },
+        {
+          "slug": "fokus",
+          "name": "Fokusrahmen",
+          "color": "#0C474D"
+        },
+        {
+          "slug": "warnung",
+          "name": "Warnung und Fehler",
+          "color": "#A0321F"
+        }
       ]
     },
     "typography": {
@@ -52,8 +137,24 @@
           "name": "Fließtext (Inter)",
           "fontFamily": "Inter, \"Segoe UI\", system-ui, -apple-system, sans-serif",
           "fontFace": [
-            { "fontFamily": "Inter", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter/inter-latin-wght-normal.woff2" ] },
-            { "fontFamily": "Inter", "fontStyle": "italic", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter/inter-latin-wght-italic.woff2" ] }
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/inter/inter-latin-wght-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "italic",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/inter/inter-latin-wght-italic.woff2"
+              ]
+            }
           ]
         },
         {
@@ -63,34 +164,120 @@
         }
       ],
       "fontSizes": [
-        { "slug": "klein", "name": "Klein", "size": "0.875rem", "fluid": false },
-        { "slug": "normal", "name": "Normal", "size": "1.0625rem", "fluid": false },
-        { "slug": "mittel", "name": "Mittel", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
-        { "slug": "gross", "name": "Groß", "size": "1.625rem", "fluid": { "min": "1.375rem", "max": "1.625rem" } },
-        { "slug": "sehr-gross", "name": "Sehr groß", "size": "2.5rem", "fluid": { "min": "1.875rem", "max": "2.5rem" } },
-        { "slug": "riesig", "name": "Riesig", "size": "3.75rem", "fluid": { "min": "2.375rem", "max": "3.75rem" } }
+        {
+          "slug": "klein",
+          "name": "Klein",
+          "size": "0.875rem",
+          "fluid": false
+        },
+        {
+          "slug": "normal",
+          "name": "Normal",
+          "size": "1.0625rem",
+          "fluid": false
+        },
+        {
+          "slug": "mittel",
+          "name": "Mittel",
+          "size": "1.25rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.25rem"
+          }
+        },
+        {
+          "slug": "gross",
+          "name": "Groß",
+          "size": "1.625rem",
+          "fluid": {
+            "min": "1.375rem",
+            "max": "1.625rem"
+          }
+        },
+        {
+          "slug": "sehr-gross",
+          "name": "Sehr groß",
+          "size": "2.5rem",
+          "fluid": {
+            "min": "1.875rem",
+            "max": "2.5rem"
+          }
+        },
+        {
+          "slug": "riesig",
+          "name": "Riesig",
+          "size": "3.75rem",
+          "fluid": {
+            "min": "2.375rem",
+            "max": "3.75rem"
+          }
+        }
       ]
     },
     "spacing": {
       "customSpacingSize": false,
       "defaultSpacingSizes": false,
-      "units": [ "rem", "%", "vw" ],
+      "units": [
+        "rem",
+        "%",
+        "vw"
+      ],
       "spacingSizes": [
-        { "slug": "10", "name": "XXS", "size": "0.5rem" },
-        { "slug": "20", "name": "XS", "size": "0.75rem" },
-        { "slug": "30", "name": "S", "size": "1rem" },
-        { "slug": "40", "name": "M", "size": "clamp(1.25rem, 2vw, 1.5rem)" },
-        { "slug": "50", "name": "L", "size": "clamp(1.5rem, 3vw, 2.25rem)" },
-        { "slug": "60", "name": "XL", "size": "clamp(2rem, 4.5vw, 3.5rem)" },
-        { "slug": "70", "name": "XXL", "size": "clamp(3rem, 6.5vw, 5.5rem)" },
-        { "slug": "80", "name": "XXXL", "size": "clamp(4rem, 9vw, 8rem)" }
+        {
+          "slug": "10",
+          "name": "XXS",
+          "size": "0.5rem"
+        },
+        {
+          "slug": "20",
+          "name": "XS",
+          "size": "0.75rem"
+        },
+        {
+          "slug": "30",
+          "name": "S",
+          "size": "1rem"
+        },
+        {
+          "slug": "40",
+          "name": "M",
+          "size": "clamp(1.25rem, 2vw, 1.5rem)"
+        },
+        {
+          "slug": "50",
+          "name": "L",
+          "size": "clamp(1.5rem, 3vw, 2.25rem)"
+        },
+        {
+          "slug": "60",
+          "name": "XL",
+          "size": "clamp(2rem, 4.5vw, 3.5rem)"
+        },
+        {
+          "slug": "70",
+          "name": "XXL",
+          "size": "clamp(3rem, 6.5vw, 5.5rem)"
+        },
+        {
+          "slug": "80",
+          "name": "XXXL",
+          "size": "clamp(4rem, 9vw, 8rem)"
+        }
       ]
     },
     "shadow": {
       "defaultPresets": false,
       "presets": [
-        { "slug": "karte", "name": "Karte", "shadow": "0 1px 2px rgba(23, 42, 48, 0.06), 0 8px 24px -12px rgba(23, 42, 48, 0.18)" },
-        { "slug": "schwebend", "name": "Schwebend", "shadow": "0 2px 4px rgba(23, 42, 48, 0.05), 0 24px 48px -16px rgba(23, 42, 48, 0.28)" }
+        {
+          "slug": "karte",
+          "name": "Karte",
+          "shadow": "0 1px 2px rgba(23, 42, 48, 0.06), 0 8px 24px -12px rgba(23, 42, 48, 0.18)"
+        },
+        {
+          "slug": "schwebend",
+          "name": "Schwebend",
+          "shadow": "0 2px 4px rgba(23, 42, 48, 0.05), 0 24px 48px -16px rgba(23, 42, 48, 0.28)"
+        }
       ]
     },
     "custom": {
@@ -168,7 +355,8 @@
           "text-spalte": "2",
           "bild-verhaeltnis": "4 / 5",
           "bild-radius": "var(--wp--custom--radius--gross)",
-          "bild-deko": "1.25rem 1.25rem 0 0 var(--wp--preset--color--flaeche-akzent)"
+          "bild-deko": "1.25rem 1.25rem 0 0 var(--wp--preset--color--flaeche-akzent)",
+          "spalten-bild-rechts": "minmax(0, 6fr) minmax(0, 5fr)"
         },
         "schritte": {
           "nummer-farbe": "var(--wp--preset--color--primaer)",
@@ -188,12 +376,34 @@
         "cta": {
           "radius": "0",
           "deko": "radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 28%, transparent) 0 18rem, transparent 18.05rem)"
+        },
+        "seitenkopf": {
+          "flaeche": "var(--wp--preset--color--flaeche)",
+          "abstand-oben": "var(--wp--preset--spacing--70)",
+          "abstand-unten": "var(--wp--preset--spacing--60)"
+        },
+        "formular": {
+          "feld-hintergrund": "var(--wp--preset--color--hintergrund)",
+          "feld-rahmen": "var(--wp--preset--color--text-gedaempft)",
+          "feld-radius": "var(--wp--custom--radius--klein)"
+        },
+        "kontakt": {
+          "spalten": "minmax(0, 7fr) minmax(0, 4fr)",
+          "seite-hintergrund": "var(--wp--preset--color--karte)"
+        },
+        "angebot": {
+          "kopf-flaeche": "var(--wp--preset--color--flaeche)",
+          "kopf-spalten": "minmax(0, 6fr) minmax(0, 5fr)",
+          "bild-radius": "var(--wp--custom--radius--gross)",
+          "inhalt-spalten": "minmax(0, 6fr) minmax(0, 5fr)"
         }
       }
     },
     "blocks": {
       "core/button": {
-        "border": { "radius": false }
+        "border": {
+          "radius": false
+        }
       }
     }
   },
@@ -216,7 +426,9 @@
     },
     "elements": {
       "heading": {
-        "color": { "text": "var:preset|color|ueberschrift" },
+        "color": {
+          "text": "var:preset|color|ueberschrift"
+        },
         "typography": {
           "fontFamily": "var:preset|font-family|ueberschrift",
           "fontWeight": "var(--wp--custom--schrift--ueberschrift-gewicht)",
@@ -224,95 +436,251 @@
           "lineHeight": "var(--wp--custom--schrift--zeilenhoehe-ueberschrift)"
         }
       },
-      "h1": { "typography": { "fontSize": "var:preset|font-size|riesig" } },
-      "h2": { "typography": { "fontSize": "var:preset|font-size|sehr-gross" } },
-      "h3": { "typography": { "fontSize": "var:preset|font-size|mittel", "fontWeight": "600", "letterSpacing": "-0.01em" } },
-      "h4": { "typography": { "fontSize": "var:preset|font-size|normal", "fontWeight": "600" } },
+      "h1": {
+        "typography": {
+          "fontSize": "var:preset|font-size|riesig"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var:preset|font-size|sehr-gross"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var:preset|font-size|mittel",
+          "fontWeight": "600",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontSize": "var:preset|font-size|normal",
+          "fontWeight": "600"
+        }
+      },
       "link": {
-        "color": { "text": "var:preset|color|primaer" },
-        "typography": { "textDecoration": "underline" },
-        ":hover": { "color": { "text": "var:preset|color|primaer-hover" } },
-        ":focus": { "color": { "text": "var:preset|color|primaer-hover" } }
+        "color": {
+          "text": "var:preset|color|primaer"
+        },
+        "typography": {
+          "textDecoration": "underline"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|primaer-hover"
+          }
+        },
+        ":focus": {
+          "color": {
+            "text": "var:preset|color|primaer-hover"
+          }
+        }
       },
       "button": {
         "color": {
           "background": "var:preset|color|primaer",
           "text": "var:preset|color|schaltflaeche-text"
         },
-        "border": { "radius": "var(--wp--custom--radius--rund)", "width": "2px", "style": "solid", "color": "var:preset|color|primaer" },
-        "spacing": { "padding": { "top": "0.8em", "bottom": "0.8em", "left": "1.5em", "right": "1.5em" } },
-        "typography": { "fontSize": "var:preset|font-size|normal", "fontWeight": "600", "lineHeight": "1.25" },
+        "border": {
+          "radius": "var(--wp--custom--radius--rund)",
+          "width": "2px",
+          "style": "solid",
+          "color": "var:preset|color|primaer"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.8em",
+            "bottom": "0.8em",
+            "left": "1.5em",
+            "right": "1.5em"
+          }
+        },
+        "typography": {
+          "fontSize": "var:preset|font-size|normal",
+          "fontWeight": "600",
+          "lineHeight": "1.25"
+        },
         ":hover": {
-          "color": { "background": "var:preset|color|primaer-hover", "text": "var:preset|color|schaltflaeche-text" },
-          "border": { "color": "var:preset|color|primaer-hover" }
+          "color": {
+            "background": "var:preset|color|primaer-hover",
+            "text": "var:preset|color|schaltflaeche-text"
+          },
+          "border": {
+            "color": "var:preset|color|primaer-hover"
+          }
         },
         ":focus": {
-          "color": { "background": "var:preset|color|primaer-hover", "text": "var:preset|color|schaltflaeche-text" }
+          "color": {
+            "background": "var:preset|color|primaer-hover",
+            "text": "var:preset|color|schaltflaeche-text"
+          }
         },
         ":active": {
-          "color": { "background": "var:preset|color|primaer-hover", "text": "var:preset|color|schaltflaeche-text" }
+          "color": {
+            "background": "var:preset|color|primaer-hover",
+            "text": "var:preset|color|schaltflaeche-text"
+          }
         }
       },
       "caption": {
-        "color": { "text": "var:preset|color|text-gedaempft" },
-        "typography": { "fontSize": "var:preset|font-size|klein" }
+        "color": {
+          "text": "var:preset|color|text-gedaempft"
+        },
+        "typography": {
+          "fontSize": "var:preset|font-size|klein"
+        }
       }
     },
     "blocks": {
       "core/site-title": {
-        "color": { "text": "var:preset|color|primaer" },
-        "typography": { "fontFamily": "var:preset|font-family|ueberschrift", "fontSize": "var:preset|font-size|mittel", "fontWeight": "650", "letterSpacing": "-0.01em" },
-        "elements": { "link": { "color": { "text": "var:preset|color|primaer" }, "typography": { "textDecoration": "none" } } }
+        "color": {
+          "text": "var:preset|color|primaer"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|ueberschrift",
+          "fontSize": "var:preset|font-size|mittel",
+          "fontWeight": "650",
+          "letterSpacing": "-0.01em"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|primaer"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
       },
       "core/site-tagline": {
-        "color": { "text": "var:preset|color|text-gedaempft" },
-        "typography": { "fontSize": "var:preset|font-size|klein" }
+        "color": {
+          "text": "var:preset|color|text-gedaempft"
+        },
+        "typography": {
+          "fontSize": "var:preset|font-size|klein"
+        }
       },
       "core/navigation": {
-        "typography": { "fontSize": "var:preset|font-size|normal", "fontWeight": "500" },
-        "elements": { "link": { "typography": { "textDecoration": "none" } } }
+        "typography": {
+          "fontSize": "var:preset|font-size|normal",
+          "fontWeight": "500"
+        },
+        "elements": {
+          "link": {
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
       },
       "core/button": {
         "variations": {
           "outline": {
-            "color": { "background": "transparent", "text": "var:preset|color|primaer" },
-            "border": { "color": "var:preset|color|primaer", "width": "2px", "style": "solid" },
-            ":hover": { "color": { "background": "var:preset|color|primaer", "text": "var:preset|color|schaltflaeche-text" } }
+            "color": {
+              "background": "transparent",
+              "text": "var:preset|color|primaer"
+            },
+            "border": {
+              "color": "var:preset|color|primaer",
+              "width": "2px",
+              "style": "solid"
+            },
+            ":hover": {
+              "color": {
+                "background": "var:preset|color|primaer",
+                "text": "var:preset|color|schaltflaeche-text"
+              }
+            }
           }
         }
       },
       "core/group": {
         "variations": {
           "flaeche": {
-            "color": { "background": "var:preset|color|flaeche", "text": "var:preset|color|text" }
+            "color": {
+              "background": "var:preset|color|flaeche",
+              "text": "var:preset|color|text"
+            }
           },
           "akzent": {
-            "color": { "background": "var:preset|color|flaeche-akzent", "text": "var:preset|color|ueberschrift" }
+            "color": {
+              "background": "var:preset|color|flaeche-akzent",
+              "text": "var:preset|color|ueberschrift"
+            }
           },
           "kontrast": {
-            "color": { "background": "var:preset|color|flaeche-kontrast", "text": "var:preset|color|text-kontrast" },
+            "color": {
+              "background": "var:preset|color|flaeche-kontrast",
+              "text": "var:preset|color|text-kontrast"
+            },
             "elements": {
-              "heading": { "color": { "text": "var:preset|color|text-kontrast" } },
-              "link": { "color": { "text": "var:preset|color|text-kontrast" } },
+              "heading": {
+                "color": {
+                  "text": "var:preset|color|text-kontrast"
+                }
+              },
+              "link": {
+                "color": {
+                  "text": "var:preset|color|text-kontrast"
+                }
+              },
               "button": {
-                "color": { "background": "var:preset|color|text-kontrast", "text": "var:preset|color|flaeche-kontrast" },
-                "border": { "color": "var:preset|color|text-kontrast" },
-                ":hover": { "color": { "background": "var:preset|color|flaeche", "text": "var:preset|color|flaeche-kontrast" }, "border": { "color": "var:preset|color|flaeche" } }
+                "color": {
+                  "background": "var:preset|color|text-kontrast",
+                  "text": "var:preset|color|flaeche-kontrast"
+                },
+                "border": {
+                  "color": "var:preset|color|text-kontrast"
+                },
+                ":hover": {
+                  "color": {
+                    "background": "var:preset|color|flaeche",
+                    "text": "var:preset|color|flaeche-kontrast"
+                  },
+                  "border": {
+                    "color": "var:preset|color|flaeche"
+                  }
+                }
               }
             }
           }
         }
       },
       "core/separator": {
-        "color": { "text": "var:preset|color|rahmen" }
+        "color": {
+          "text": "var:preset|color|rahmen"
+        }
       }
     }
   },
   "templateParts": [
-    { "name": "header", "title": "Kopfbereich", "area": "header" },
-    { "name": "footer", "title": "Fußbereich", "area": "footer" }
+    {
+      "name": "header",
+      "title": "Kopfbereich",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Fußbereich",
+      "area": "footer"
+    }
   ],
   "customTemplates": [
-    { "name": "page-ohne-titel", "title": "Volle Breite ohne Seitentitel", "postTypes": [ "page" ] }
+    {
+      "name": "page-ohne-titel",
+      "title": "Volle Breite ohne Seitentitel",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "page-rechtliches",
+      "title": "Rechtlicher Text (schmale Spalte)",
+      "postTypes": [
+        "page"
+      ]
+    }
   ]
 }

@@ -5,6 +5,7 @@
  * @package Hundegesundheit\Praxis
  *
  * @var array<string, mixed> $attributes Blockattribute.
+ * @var WP_Block             $block      Blockinstanz.
  */
 
 use Hundegesundheit\Praxis\Angebot_Typ;
@@ -33,6 +34,12 @@ if ( ! empty( $attributes['bereich'] ) ) {
 			'terms'    => array( (int) $attributes['bereich'] ),
 		),
 	);
+}
+if ( ! empty( $attributes['ohneAktuelles'] ) ) {
+	$hgp_aktuell = (int) ( $block->context['postId'] ?? get_the_ID() );
+	if ( $hgp_aktuell ) {
+		$hgp_abfrage['post__not_in'] = array( $hgp_aktuell ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- ein einzelner Eintrag.
+	}
 }
 $hgp_angebote = get_posts( $hgp_abfrage );
 

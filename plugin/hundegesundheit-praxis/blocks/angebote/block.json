@@ -34,6 +34,10 @@
     "bilderZeigen": {
       "type": "boolean",
       "default": true
+    },
+    "ohneAktuelles": {
+      "type": "boolean",
+      "default": false
     }
   },
   "supports": {
@@ -48,5 +52,8 @@
   },
   "editorScript": "file:./index.js",
   "style": "file:./style.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "usesContext": [
+    "postId"
+  ]
 }

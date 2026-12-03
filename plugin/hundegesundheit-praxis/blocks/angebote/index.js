@@ -32,6 +32,13 @@
 							},
 						} ),
 						el( c.ToggleControl, {
+							label: __( 'Aktuelles Angebot auslassen (für „Weitere Angebote“)', 'hundegesundheit-praxis' ),
+							checked: a.ohneAktuelles,
+							onChange: function ( wert ) {
+								props.setAttributes( { ohneAktuelles: wert } );
+							},
+						} ),
+						el( c.ToggleControl, {
 							label: __( 'Bilder anzeigen', 'hundegesundheit-praxis' ),
 							checked: a.bilderZeigen,
 							onChange: function ( wert ) {

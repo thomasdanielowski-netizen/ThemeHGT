@@ -34,6 +34,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			Admin_Einstellungen::registrieren();
 			Angebot_Liste::registrieren();
+			Hinweise::registrieren();
 		}
 
 		add_filter( 'render_block', array( Bindings::class, 'leere_bloecke_entfernen' ), 9, 3 );

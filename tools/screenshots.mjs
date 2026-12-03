@@ -9,8 +9,9 @@ import { resolve } from 'node:path';
 
 const argumente = Object.fromEntries(
 	process.argv.slice( 2 ).map( ( a ) => {
-		const [ k, v = '1' ] = a.replace( /^--/, '' ).split( '=' );
-		return [ k, v ];
+		const text = a.replace( /^--/, '' );
+		const stelle = text.indexOf( '=' );
+		return stelle < 0 ? [ text, '1' ] : [ text.slice( 0, stelle ), text.slice( stelle + 1 ) ];
 	} )
 );
 const basis = argumente.basis ?? 'http://localhost:8071';
@@ -29,7 +30,7 @@ mkdirSync( ziel, { recursive: true } );
 const browser = await chromium.launch();
 
 function dateiname( pfad, ansicht ) {
-	const teil = pfad === '/' ? 'start' : pfad.replace( /^\/|\/$/g, '' ).replace( /\//g, '-' );
+	const teil = pfad === '/' ? 'start' : pfad.replace( /^\/|\/$/g, '' ).replace( /[\/?=&]+/g, '-' ).replace( /^-|-$/g, '' );
 	return `${ ziel }/${ praefix }-${ teil }-${ ansicht }.png`;
 }
 

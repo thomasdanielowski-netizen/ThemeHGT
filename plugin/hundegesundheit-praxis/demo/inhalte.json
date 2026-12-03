@@ -35,14 +35,14 @@
       "titel": "Impressum",
       "slug": "impressum",
       "datei": "impressum.html",
-      "vorlage": "page-ohne-titel"
+      "vorlage": "page-rechtliches"
     },
     {
       "id": "seite-datenschutz",
       "titel": "Datenschutzerklärung",
       "slug": "datenschutz",
       "datei": "datenschutz.html",
-      "vorlage": "page-ohne-titel"
+      "vorlage": "page-rechtliches"
     }
   ],
   "angebote": [

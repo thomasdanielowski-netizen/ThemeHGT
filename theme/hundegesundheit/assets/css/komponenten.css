@@ -425,6 +425,10 @@ main.wp-block-group {
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 
+.hgt-merkmale > * {
+	margin-block: 0;
+}
+
 .hgt-merkmal {
 	padding-block-start: var(--wp--preset--spacing--30);
 	border-block-start: 1px solid var(--wp--preset--color--rahmen);
@@ -622,6 +626,26 @@ main.wp-block-group {
 		grid-column: var(--wp--custom--layout--ueber--text-spalte);
 		grid-row: 1;
 	}
+}
+
+/* Variante „Bild rechts“: Bild bleibt im DOM zuerst (nicht interaktiv), steht optisch rechts. */
+@media (min-width: 782px) {
+	.hgt-ueber--bild-rechts {
+		grid-template-columns: var(--wp--custom--layout--ueber--spalten-bild-rechts);
+	}
+
+	.hgt-ueber--bild-rechts > .wp-block-cover.hgt-ueber__bild {
+		grid-column: 2;
+		margin-inline: 1.25rem 0;
+	}
+
+	.hgt-ueber--bild-rechts > .hgt-ueber__text {
+		grid-column: 1;
+	}
+}
+
+h3.hgt-merkmal__titel {
+	margin-block: 0;
 }
 
 /* ---------------------------------------------------------------
@@ -840,6 +864,669 @@ main.wp-block-group {
 	border-block-start: 1px solid var(--wp--preset--color--rahmen);
 	color: var(--wp--preset--color--text-gedaempft);
 	font-size: var(--wp--preset--font-size--klein);
+}
+
+/* ---------------------------------------------------------------
+ * Seitenkopf (Unterseiten, Übersichten, Suche)
+ * ------------------------------------------------------------- */
+.hgt-seitenkopf-abschnitt,
+.hgt-seitenkopf {
+	background: var(--wp--custom--layout--seitenkopf--flaeche);
+	padding-block: var(--wp--custom--layout--seitenkopf--abstand-oben) var(--wp--custom--layout--seitenkopf--abstand-unten);
+}
+
+.hgt-seitenkopf-abschnitt .hgt-kopf {
+	margin-block-end: 0;
+}
+
+.hgt-seitenkopf-abschnitt h1,
+.hgt-seitenkopf h1 {
+	font-size: var(--wp--preset--font-size--riesig);
+	letter-spacing: -0.02em;
+	line-height: 1.08;
+	margin-block: 0;
+}
+
+.hgt-seitenkopf-abschnitt .hgt-einleitung {
+	max-width: 40rem;
+}
+
+/* Nach Bereichen mit eigener Fläche beginnt der nächste Abschnitt mit vollem Abstand. */
+.hgt-abschnitt:is(.hgt-seitenkopf-abschnitt, .hgt-angebot-kopf) + .hgt-abschnitt:not([class*="is-style-"]) {
+	padding-block-start: var(--wp--custom--layout--abschnitt--abstand);
+}
+
+/* Leere Einleitung aus der Begriffsbeschreibung nicht anzeigen. */
+.hgt-kopf .wp-block-term-description:empty {
+	display: none;
+}
+
+/* ---------------------------------------------------------------
+ * Angebot: Einzelseite
+ * DOM: Text (Dachzeile, Titel, Einleitung, Fakten, Anfrage), dann Bild.
+ * ------------------------------------------------------------- */
+.hgt-angebot-kopf {
+	background: var(--wp--custom--layout--angebot--kopf-flaeche);
+	padding-block: var(--wp--custom--layout--seitenkopf--abstand-oben) var(--wp--custom--layout--abschnitt--abstand);
+}
+
+.hgt-angebot-kopf__raster {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--60);
+	align-items: center;
+}
+
+.hgt-angebot-kopf__raster > *,
+.hgt-angebot-kopf__text > * {
+	margin-block: 0;
+}
+
+.hgt-angebot-kopf__text > * + * {
+	margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.hgt-angebot-kopf__text h1 {
+	font-size: var(--wp--preset--font-size--riesig);
+	letter-spacing: -0.02em;
+	line-height: 1.08;
+}
+
+.hgt-angebot-kopf__text .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.hgt-angebot-kopf__fakten {
+	margin-block-start: var(--wp--preset--spacing--50) !important;
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+}
+
+.hgt-angebot-kopf__anfrage {
+	margin-block-start: var(--wp--preset--spacing--50) !important;
+}
+
+.hgt-angebot-kopf__bild {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--wp--custom--layout--angebot--bild-radius);
+	box-shadow: var(--wp--preset--shadow--schwebend);
+}
+
+.hgt-angebot-kopf__bild img {
+	display: block;
+}
+
+.hgt-angebot-inhalt {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--60);
+}
+
+.hgt-angebot-inhalt > * {
+	margin-block: 0;
+}
+
+.hgt-angebot-inhalt__text {
+	font-size: var(--wp--preset--font-size--mittel);
+	line-height: 1.65;
+}
+
+.hgt-angebot-inhalt__text > :first-child {
+	margin-block-start: 0;
+}
+
+/* Ohne Ablauf und Leistungsumfang: Text in angenehmer Lesebreite. */
+.hgt-angebot-inhalt:not(:has(.hgt-angebot-inhalt__details)) .hgt-angebot-inhalt__text {
+	max-width: 46rem;
+}
+
+@media (min-width: 900px) {
+	.hgt-angebot-kopf__raster {
+		grid-template-columns: var(--wp--custom--layout--angebot--kopf-spalten);
+		gap: var(--wp--preset--spacing--70);
+	}
+
+	.hgt-angebot-inhalt {
+		grid-template-columns: var(--wp--custom--layout--angebot--inhalt-spalten);
+		gap: var(--wp--preset--spacing--70);
+	}
+}
+
+/* Fakten (Dauer, Preis, Ort, Zielgruppe) – auch in Kontaktdaten und Einsatzgebiet. */
+.hgp-fakten {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+.hgp-fakten dt {
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 1;
+}
+
+.hgp-fakten dd {
+	color: var(--wp--preset--color--ueberschrift);
+	font-weight: 600;
+	margin-block-start: 0.2rem;
+}
+
+/* Ablauf und Leistungsumfang */
+.hgp-angebot-details__abschnitt {
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--custom--layout--karte--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+}
+
+.hgp-angebot-details__abschnitt + .hgp-angebot-details__abschnitt {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.hgp-angebot-details__abschnitt > :is(h2, h3, h4) {
+	font-size: var(--wp--preset--font-size--gross);
+	margin-block: 0 var(--wp--preset--spacing--30);
+}
+
+.hgp-schrittliste,
+.hgp-hakenliste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.hgp-schrittliste {
+	counter-reset: hgt-ablauf;
+}
+
+.hgp-schrittliste li,
+.hgp-hakenliste li {
+	position: relative;
+	padding-inline-start: 2.5rem;
+	min-height: 1.75rem;
+}
+
+.hgp-schrittliste li + li,
+.hgp-hakenliste li + li {
+	margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.hgp-schrittliste li::before {
+	counter-increment: hgt-ablauf;
+	content: counter(hgt-ablauf);
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--primaer);
+	color: var(--wp--preset--color--schaltflaeche-text);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 700;
+}
+
+.hgp-hakenliste li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0.35rem;
+	top: 0.3em;
+	width: 0.55rem;
+	height: 0.95rem;
+	border: solid var(--wp--preset--color--akzent);
+	border-width: 0 3px 3px 0;
+	transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------
+ * Preise
+ * ------------------------------------------------------------- */
+.hgt-preise-raster {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--50);
+}
+
+.hgt-preise-raster > * {
+	margin-block: 0;
+}
+
+@media (min-width: 900px) {
+	.hgt-preise-raster {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: var(--wp--preset--spacing--70);
+		align-items: start;
+	}
+}
+
+.hgp-preisuebersicht {
+	background: var(--wp--preset--color--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+}
+
+.hgp-preise th,
+.hgp-preise td {
+	border-color: var(--wp--preset--color--rahmen);
+	padding-block: var(--wp--preset--spacing--40);
+}
+
+.hgp-preise thead th {
+	color: var(--wp--preset--color--text-gedaempft);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding-block: var(--wp--preset--spacing--30);
+}
+
+.hgp-preise tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.hgp-preise tbody th a {
+	color: var(--wp--preset--color--ueberschrift);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.hgp-preise tbody th a:hover {
+	text-decoration: underline;
+}
+
+.hgp-preise td:last-child {
+	color: var(--wp--preset--color--ueberschrift);
+	font-weight: 600;
+}
+
+/* Schmale Bildschirme: Tabelle bleibt Tabelle, Inhalte dürfen umbrechen. */
+@media (max-width: 599px) {
+	.hgp-preisuebersicht {
+		padding-inline: var(--wp--preset--spacing--30);
+	}
+
+	.hgp-preise th,
+	.hgp-preise td {
+		padding-inline-end: var(--wp--preset--spacing--20);
+		font-size: var(--wp--preset--font-size--klein);
+		hyphens: auto;
+	}
+
+	.hgp-preise td:last-child,
+	.hgp-preise th:last-child {
+		white-space: normal;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Kontakt: Formular und direkte Kontaktwege
+ * DOM: Formular, dann Kontaktwege.
+ * ------------------------------------------------------------- */
+.hgt-kontakt {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--60);
+	align-items: start;
+}
+
+.hgt-kontakt > *,
+.hgt-kontakt__formular > *,
+.hgt-kontakt__direkt > * {
+	margin-block: 0;
+}
+
+.hgt-kontakt__formular > * + *,
+.hgt-kontakt__direkt > * + * {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.hgt-kontakt h2 {
+	font-size: var(--wp--preset--font-size--gross);
+}
+
+.hgt-kontakt__direkt {
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--custom--layout--kontakt--seite-hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+}
+
+.hgt-kontakt__direkt .hgp-fakten {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.hgt-kontakt__direkt .hgp-fakten a {
+	color: var(--wp--preset--color--primaer);
+	text-underline-offset: 0.2em;
+}
+
+.hgt-kontakt__direkt .hgp-einsatzgebiet {
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+}
+
+@media (min-width: 900px) {
+	.hgt-kontakt {
+		grid-template-columns: var(--wp--custom--layout--kontakt--spalten);
+		gap: var(--wp--preset--spacing--70);
+	}
+}
+
+/* Formularfelder (Ausgabe des Plugin-Blocks hgp/anfrageformular) */
+.hgp-formular {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+.hgp-feld label {
+	color: var(--wp--preset--color--ueberschrift);
+	font-size: var(--wp--preset--font-size--normal);
+}
+
+.hgp-feld__pflicht,
+.hgp-feld__optional,
+.hgp-feld__hinweis {
+	color: var(--wp--preset--color--text-gedaempft);
+}
+
+/* Rahmen mit mindestens 3:1 Kontrast (WCAG 1.4.11). */
+.hgp-feld input:not([type="checkbox"]),
+.hgp-feld select,
+.hgp-feld textarea {
+	background: var(--wp--custom--layout--formular--feld-hintergrund);
+	color: var(--wp--preset--color--ueberschrift);
+	border: 1px solid var(--wp--custom--layout--formular--feld-rahmen);
+	border-radius: var(--wp--custom--layout--formular--feld-radius);
+	min-height: 3rem;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hgp-feld textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+
+.hgp-feld input:not([type="checkbox"]):hover,
+.hgp-feld select:hover,
+.hgp-feld textarea:hover {
+	border-color: var(--wp--preset--color--ueberschrift);
+}
+
+.hgp-feld input:not([type="checkbox"]):focus-visible,
+.hgp-feld select:focus-visible,
+.hgp-feld textarea:focus-visible {
+	outline: 3px solid var(--hgt-fokus);
+	outline-offset: 1px;
+	border-color: var(--wp--preset--color--fokus);
+}
+
+.hgp-feld input[type="checkbox"] {
+	accent-color: var(--wp--preset--color--primaer);
+}
+
+.hgp-feld [aria-invalid="true"] {
+	border-color: var(--wp--preset--color--warnung) !important;
+	border-width: 2px;
+}
+
+.hgp-feld__fehler {
+	color: var(--wp--preset--color--warnung);
+}
+
+.hgp-feld__hinweis a,
+.hgt-kontakt .hgp-feld--datenschutz a {
+	color: var(--wp--preset--color--primaer);
+}
+
+.hgp-fehlerliste {
+	background: var(--wp--preset--color--hintergrund);
+	border: 2px solid var(--wp--preset--color--warnung);
+	border-inline-start-width: 6px;
+	border-radius: var(--wp--custom--radius--klein);
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+.hgp-fehlerliste a {
+	color: var(--wp--preset--color--warnung);
+}
+
+.hgp-testhinweis,
+.hgp-formular-bestaetigung {
+	background: var(--wp--preset--color--flaeche);
+	border: 0;
+	border-inline-start: 6px solid var(--wp--preset--color--primaer);
+	border-radius: var(--wp--custom--radius--klein);
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+.hgp-testhinweis {
+	border-inline-start-color: var(--wp--preset--color--warnung);
+	font-weight: 500;
+}
+
+.hgp-testhinweis a,
+.hgp-formular-bestaetigung a {
+	color: var(--wp--preset--color--primaer);
+	font-weight: 600;
+}
+
+.hgp-formular-bestaetigung {
+	font-size: var(--wp--preset--font-size--mittel);
+	padding: var(--wp--preset--spacing--50);
+}
+
+.hgp-formular__absenden {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+/* ---------------------------------------------------------------
+ * Häufige Fragen (core/details)
+ * ------------------------------------------------------------- */
+.hgt-faq {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--50);
+}
+
+.hgt-faq > * {
+	margin-block: 0;
+}
+
+@media (min-width: 900px) {
+	.hgt-faq {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: var(--wp--preset--spacing--70);
+	}
+}
+
+.hgt-faq__liste {
+	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+}
+
+.hgt-faq__liste > .wp-block-details {
+	margin: 0;
+	border-block-end: 1px solid var(--wp--preset--color--rahmen);
+}
+
+.hgt-faq__liste summary {
+	position: relative;
+	display: block;
+	padding: var(--wp--preset--spacing--40) 3rem var(--wp--preset--spacing--40) 0;
+	color: var(--wp--preset--color--ueberschrift);
+	font-size: var(--wp--preset--font-size--mittel);
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.hgt-faq__liste summary::-webkit-details-marker {
+	display: none;
+}
+
+.hgt-faq__liste summary::after {
+	content: "";
+	position: absolute;
+	inset-inline-end: 0.5rem;
+	top: 50%;
+	width: 0.65rem;
+	height: 0.65rem;
+	border: solid var(--wp--preset--color--primaer);
+	border-width: 0 2px 2px 0;
+	transform: translateY(-70%) rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.hgt-faq__liste details[open] > summary::after {
+	transform: translateY(-30%) rotate(-135deg);
+}
+
+.hgt-faq__liste details > :not(summary) {
+	margin-block: 0 var(--wp--preset--spacing--40);
+	max-width: 42rem;
+}
+
+/* ---------------------------------------------------------------
+ * Leitsatz
+ * ------------------------------------------------------------- */
+.hgt-zitat.wp-block-quote {
+	max-width: 52rem;
+	margin-inline: auto !important;
+	padding: 0;
+	border: 0;
+	text-align: center;
+}
+
+.hgt-zitat p {
+	color: var(--wp--preset--color--ueberschrift);
+	font-family: var(--wp--preset--font-family--ueberschrift);
+	font-size: var(--wp--preset--font-size--sehr-gross);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	text-wrap: balance;
+}
+
+.hgt-zitat p::before {
+	content: "„";
+}
+
+.hgt-zitat p::after {
+	content: "“";
+}
+
+.hgt-zitat cite {
+	display: block;
+	margin-block-start: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--ueberschrift);
+	font-style: normal;
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+ * Rechtliche Texte
+ * ------------------------------------------------------------- */
+.hgt-rechtliches {
+	padding-block-start: var(--wp--custom--layout--seitenkopf--abstand-oben);
+}
+
+.hgt-rechtliches h1 {
+	font-size: var(--wp--preset--font-size--sehr-gross);
+	margin-block-end: var(--wp--preset--spacing--50);
+}
+
+.hgt-rechtliches h2 {
+	font-size: var(--wp--preset--font-size--gross);
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.hgt-rechtlicher-platzhalter {
+	padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--flaeche);
+	border: 2px dashed var(--wp--preset--color--warnung);
+	border-radius: var(--wp--custom--radius--klein);
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+/* ---------------------------------------------------------------
+ * Suche und Trefferlisten
+ * ------------------------------------------------------------- */
+.hgt-suche {
+	margin-block-start: var(--wp--preset--spacing--50) !important;
+	max-width: 36rem;
+}
+
+.wp-block-search__input {
+	min-height: 3rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--wp--custom--layout--formular--feld-rahmen);
+	border-radius: var(--wp--custom--layout--formular--feld-radius);
+	background: var(--wp--custom--layout--formular--feld-hintergrund);
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+.wp-block-search__label {
+	color: var(--wp--preset--color--ueberschrift);
+	font-weight: 600;
+}
+
+.hgt-treffer__liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-width: 52rem;
+}
+
+.hgt-treffer__liste > li {
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--50);
+	border-block-end: 1px solid var(--wp--preset--color--rahmen);
+}
+
+.hgt-treffer__liste > li:first-child {
+	padding-block-start: 0;
+}
+
+.hgt-treffer__eintrag > * {
+	margin-block: 0;
+}
+
+.hgt-treffer__eintrag > * + * {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+.hgt-treffer__typ {
+	color: var(--wp--preset--color--primaer);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 650;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.hgt-treffer__titel {
+	font-size: var(--wp--preset--font-size--gross);
+}
+
+.hgt-treffer__titel a {
+	color: var(--wp--preset--color--ueberschrift);
+	text-decoration: none;
+}
+
+.hgt-treffer__titel a:hover,
+.hgt-treffer__titel a:focus-visible {
+	color: var(--wp--preset--color--primaer);
+	text-decoration: underline;
+}
+
+.hgt-treffer__text {
+	color: var(--wp--preset--color--text);
+}
+
+.hgt-treffer .wp-block-query-pagination {
+	margin-block-start: var(--wp--preset--spacing--60);
+	gap: var(--wp--preset--spacing--30);
 }
 
 /* ---------------------------------------------------------------

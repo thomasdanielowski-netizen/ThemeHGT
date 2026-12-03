@@ -30,6 +30,16 @@
     "anfrageZeigen": {
       "type": "boolean",
       "default": true
+    },
+    "teil": {
+      "type": "string",
+      "default": "alle",
+      "enum": [
+        "alle",
+        "fakten",
+        "inhalt",
+        "anfrage"
+      ]
     }
   },
   "supports": {

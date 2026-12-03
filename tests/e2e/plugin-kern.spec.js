@@ -1,6 +1,8 @@
 // Plugin-Kern: Einstellungen, Angebotsliste, Feld-Panel im Editor, neue Blöcke.
 import { test, expect } from '@playwright/test';
-import { BASIS, anmelden, ungueltigeBloecke } from './hilfen.js';
+import { BASIS, anmelden, ungueltigeBloecke, wpPhp } from './hilfen.js';
+
+const SENIOREN_ZURUECKSETZEN = "$id = Hundegesundheit\\Praxis\\Demo_Import::finden( 'angebot-senioren' ); update_post_meta( $id, 'hgp_preisart', 'anfrage' ); update_post_meta( $id, 'hgp_preis_cent', 0 ); update_post_meta( $id, 'hgp_preis_einheit', '' );";
 
 test.describe.configure( { mode: 'serial' } );
 
@@ -54,6 +56,7 @@ test( 'Angebotsliste: Aktiv-Schalter und Reihenfolge ohne JavaScript bedienbar',
 } );
 
 test( 'Feld-Panel im Editor speichert Preis und Einheit', async ( { page } ) => {
+	wpPhp( SENIOREN_ZURUECKSETZEN );
 	await anmelden( page );
 	await page.goto( BASIS + '/wp-admin/edit.php?post_type=hgp_angebot' );
 	await page.locator( '#the-list .row-title', { hasText: 'Seniorenfitness' } ).click();
@@ -72,17 +75,12 @@ test( 'Feld-Panel im Editor speichert Preis und Einheit', async ( { page } ) => 
 	await page.getByRole( 'button', { name: 'Aktualisieren', exact: true } ).or( page.getByRole( 'button', { name: 'Speichern', exact: true } ) ).first().click();
 	await expect( page.locator( '.components-snackbar' ).first() ).toBeVisible();
 
-	await page.goto( BASIS + '/angebote/seniorenfitness/' );
-	await expect( page.locator( '.hgp-angebot-details' ) ).toContainText( 'ab 45,50 € je Termin' );
-
-	// Zurücksetzen auf die Demowerte.
-	const id = await page.evaluate( () => document.body.className.match( /postid-(\d+)/ )?.[ 1 ] );
-	await page.goto( `${ BASIS }/wp-admin/post.php?post=${ id }&action=edit` );
-	await page.waitForFunction( () => window.wp?.data?.select( 'core/editor' )?.getCurrentPostId() );
-	await page.evaluate( async () => {
-		window.wp.data.dispatch( 'core/editor' ).editPost( { meta: { hgp_preisart: 'anfrage', hgp_preis_cent: 0, hgp_preis_einheit: '' } } );
-		await window.wp.data.dispatch( 'core/editor' ).savePost();
-	} );
+	try {
+		await page.goto( BASIS + '/angebote/seniorenfitness/' );
+		await expect( page.locator( '.hgp-angebot-details--fakten' ) ).toContainText( 'ab 45,50 € je Termin' );
+	} finally {
+		wpPhp( SENIOREN_ZURUECKSETZEN );
+	}
 } );
 
 test( 'Neue Blöcke lassen sich einfügen und speichern gültiges Markup', async ( { page } ) => {
