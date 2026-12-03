@@ -138,7 +138,8 @@
 						null,
 						el( ServerSideRender, {
 							block: name,
-							attributes: props.attributes,
+							// Eigene CSS-Klassen trägt bereits der Editor-Rahmen – nicht doppelt anwenden.
+							attributes: Object.assign( {}, props.attributes, { className: undefined } ),
 							urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {},
 						} )
 					)

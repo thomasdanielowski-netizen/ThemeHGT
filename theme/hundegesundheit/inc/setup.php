@@ -96,7 +96,7 @@ add_action( 'init', 'hgt_registrieren' );
  */
 function hgt_editor_einstellungen( array $einstellungen, $kontext = null ): array {
 	// Seiten mit Kopf- und Fußbereich bearbeiten – so wie sie Besucher sehen (WP 6.8).
-	if ( $kontext instanceof WP_Block_Editor_Context && $kontext->post && in_array( $kontext->post->post_type, array( 'page', 'hgp_angebot' ), true ) ) {
+	if ( $kontext instanceof WP_Block_Editor_Context && $kontext->post && in_array( $kontext->post->post_type, array( 'page', 'hgp_angebot', 'hgp_kurs' ), true ) ) {
 		$einstellungen['defaultRenderingMode'] = 'template-locked';
 	}
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
@@ -113,8 +113,10 @@ add_filter( 'block_editor_settings_all', 'hgt_editor_einstellungen', 10, 2 );
  */
 function hgt_seiten_mit_vorlage(): void {
 	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
-	if ( post_type_exists( 'hgp_angebot' ) ) {
-		add_post_type_support( 'hgp_angebot', 'editor', array( 'default-mode' => 'template-locked' ) );
+	foreach ( array( 'hgp_angebot', 'hgp_kurs' ) as $typ ) {
+		if ( post_type_exists( $typ ) ) {
+			add_post_type_support( $typ, 'editor', array( 'default-mode' => 'template-locked' ) );
+		}
 	}
 }
 add_action( 'init', 'hgt_seiten_mit_vorlage', 20 );

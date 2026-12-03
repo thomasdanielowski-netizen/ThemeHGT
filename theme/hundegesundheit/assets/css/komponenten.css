@@ -936,6 +936,12 @@ h3.hgt-merkmal__titel {
 	margin: 0;
 }
 
+/* Kein „Weiterlesen“ im Kopf (auch nicht als Platzhalter im Editor). */
+.hgt-angebot-kopf__text .wp-block-post-excerpt__more-text,
+.hgt-angebot-kopf__text .wp-block-post-excerpt__more-link {
+	display: none;
+}
+
 .hgt-angebot-kopf__fakten {
 	margin-block-start: var(--wp--preset--spacing--50) !important;
 	padding-block-start: var(--wp--preset--spacing--40);
@@ -1748,6 +1754,10 @@ h3.hgt-merkmal__titel {
 .hgt-artikel-seite .hgt-dachzeile a {
 	color: inherit;
 	text-decoration: none;
+}
+
+.hgt-abschnitt.hgt-seitenkopf-abschnitt + .hgt-artikel-seite__inhalt {
+	padding-block-start: var(--wp--preset--spacing--60);
 }
 
 .hgt-artikel-seite__bild {
