@@ -96,9 +96,16 @@ final class Bindings {
 	 * @param array<string, mixed> $argumente Argumente der Bindung, Schlüssel „key“.
 	 */
 	public static function kontakt_wert( array $argumente ): ?string {
-		$werte = self::kontakt_werte();
-		$wert  = $werte[ $argumente['key'] ?? '' ] ?? null;
-		return null === $wert ? null : esc_html( $wert );
+		$werte      = self::kontakt_werte();
+		$schluessel = (string) ( $argumente['key'] ?? '' );
+		$wert       = $werte[ $schluessel ] ?? null;
+		if ( null === $wert ) {
+			return null;
+		}
+		// Mehrzeilige Angaben (Adresse, Einsatzgebiet) behalten ihre Zeilenumbrüche.
+		return in_array( $schluessel, array( 'adresse', 'einsatzgebiet', 'fahrtkosten' ), true )
+			? nl2br( esc_html( str_replace( "\r\n", "\n", $wert ) ), false )
+			: esc_html( $wert );
 	}
 
 	/**

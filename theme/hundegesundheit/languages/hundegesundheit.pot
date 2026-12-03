@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T19:34:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:30:02+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -280,69 +280,69 @@ msgstr ""
 msgid "Helle Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:90
+#: inc/schnittstelle.php:91
 msgid "Dieses Design gibt es nicht."
 msgstr ""
 
-#: inc/schnittstelle.php:104
+#: inc/schnittstelle.php:125
 msgid "Für dieses Design sind keine Farben gespeichert."
 msgstr ""
 
-#: inc/schnittstelle.php:194
+#: inc/schnittstelle.php:215
 msgid "Schrift auf Schaltflächen"
 msgstr ""
 
-#: inc/schnittstelle.php:195
+#: inc/schnittstelle.php:216
 msgid "Links auf hellem Hintergrund"
 msgstr ""
 
-#: inc/schnittstelle.php:196
+#: inc/schnittstelle.php:217
 msgid "Schaltflächen bei Berührung"
 msgstr ""
 
-#: inc/schnittstelle.php:197
+#: inc/schnittstelle.php:218
 msgid "Überschriften auf der Akzentfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:198
+#: inc/schnittstelle.php:219
 msgid "Text auf der Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:199
+#: inc/schnittstelle.php:220
 msgid "Akzentlinien und Haken"
 msgstr ""
 
 #. translators: 1: Bereich, 2: Kontrast, 3: Mindestwert
-#: inc/schnittstelle.php:206
+#: inc/schnittstelle.php:227
 #, php-format
 msgid "%1$s: Kontrast %2$s : 1 (mindestens %3$s : 1 empfohlen)."
 msgstr ""
 
-#: inc/setup.php:46
+#: inc/setup.php:95
 msgid "Hundegesundheit – Abschnitte"
 msgstr ""
 
-#: inc/setup.php:47
+#: inc/setup.php:96
 msgid "Fertig gestaltete Abschnitte. Texte und Bilder sind bearbeitbar, Layout und Abstände geschützt."
 msgstr ""
 
-#: inc/setup.php:53
+#: inc/setup.php:102
 msgid "Hundegesundheit – Ganze Seiten"
 msgstr ""
 
-#: inc/setup.php:62
+#: inc/setup.php:111
 msgid "Abschnittsfläche"
 msgstr ""
 
-#: inc/setup.php:69
+#: inc/setup.php:118
 msgid "Akzentfläche"
 msgstr ""
 
-#: inc/setup.php:76
+#: inc/setup.php:125
 msgid "Kontrastfläche"
 msgstr ""
 
-#: inc/setup.php:83
+#: inc/setup.php:132
 msgid "Textlink"
 msgstr ""
 

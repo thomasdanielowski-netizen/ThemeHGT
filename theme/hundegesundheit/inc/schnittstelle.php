@@ -79,9 +79,10 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 			continue;
 		}
 		$daten             = Globale_Stile::daten();
+		$eigenes_css       = hgt_eigenes_css( (array) ( $daten['styles'] ?? array() ) );
 		$daten['title']    = (string) ( $variation['title'] ?? '' );
 		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
-		$daten['styles']   = (array) ( $variation['styles'] ?? array() );
+		$daten['styles']   = array_replace_recursive( (array) ( $variation['styles'] ?? array() ), $eigenes_css );
 		if ( $gespeicherte_farben ) {
 			Farbgedaechtnis::eintragen( $daten, (string) $slug );
 		}
@@ -90,6 +91,26 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 	return new WP_Error( 'hgt_unbekanntes_design', __( 'Dieses Design gibt es nicht.', 'hundegesundheit' ) );
 }
 add_filter( 'hgt_design_anwenden', 'hgt_design_anwenden', 10, 4 );
+
+/**
+ * Eigenes CSS aus dem Website-Editor („Zusätzliches CSS“ global und je Blocktyp). Es gehört zur Website,
+ * nicht zum Design, und bleibt beim Designwechsel erhalten.
+ *
+ * @param array<string, mixed> $stile styles-Teil der globalen Stile.
+ * @return array<string, mixed> Nur die CSS-Angaben, in derselben Struktur.
+ */
+function hgt_eigenes_css( array $stile ): array {
+	$css = array();
+	if ( isset( $stile['css'] ) && '' !== trim( (string) $stile['css'] ) ) {
+		$css['css'] = (string) $stile['css'];
+	}
+	foreach ( (array) ( $stile['blocks'] ?? array() ) as $block => $angaben ) {
+		if ( is_array( $angaben ) && isset( $angaben['css'] ) && '' !== trim( (string) $angaben['css'] ) ) {
+			$css['blocks'][ $block ]['css'] = (string) $angaben['css'];
+		}
+	}
+	return $css;
+}
 
 /**
  * Gespeicherte Farben des aktiven Designs wiederherstellen.

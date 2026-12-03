@@ -13,11 +13,7 @@ use Hundegesundheit\Praxis\Einstellungen;
 
 defined( 'ABSPATH' ) || exit;
 
-$hgp_seite = get_queried_object();
-$hgp_ziel  = $hgp_seite instanceof WP_Post ? get_permalink( $hgp_seite ) : get_permalink();
-if ( ! $hgp_ziel ) {
-	$hgp_ziel = home_url( '/' );
-}
+$hgp_ziel    = Anfrage_Formular::ziel_url();
 $hgp_test    = (bool) Einstellungen::wert( 'testmodus' );
 $hgp_kontakt = Bindings::kontakt_werte();
 

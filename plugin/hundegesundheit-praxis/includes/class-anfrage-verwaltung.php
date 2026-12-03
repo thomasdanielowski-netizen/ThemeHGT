@@ -187,13 +187,17 @@ final class Anfrage_Verwaltung {
 			wp_die( esc_html__( 'Sie dürfen Anfragen nicht verwalten.', 'hundegesundheit-praxis' ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification -- Nonces werden unten je Fall geprüft.
-		if ( isset( $_POST['anfragen'] ) ) {
+		if ( isset( $_POST['anfragen'] ) || isset( $_POST['sammelaktion'] ) || isset( $_POST['sammelaktion2'] ) ) {
 			check_admin_referer( 'bulk-anfragen' ); // Nonce-Feld der Listentabelle.
 			$aktion = sanitize_key( wp_unslash( $_POST['sammelaktion'] ?? '' ) );
 			if ( '' === $aktion ) {
 				$aktion = sanitize_key( wp_unslash( $_POST['sammelaktion2'] ?? '' ) );
 			}
-			$ids = array_map( 'absint', (array) wp_unslash( $_POST['anfragen'] ) );
+			$ids = array_filter( array_map( 'absint', (array) wp_unslash( $_POST['anfragen'] ?? array() ) ) );
+			if ( ! $ids || '' === $aktion ) {
+				wp_safe_redirect( add_query_arg( 'hgp_erledigt', 'keine_auswahl', wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=' . self::SEITE ) ) );
+				exit;
+			}
 		} else {
 			$aktion = sanitize_key( wp_unslash( $_GET['aktion'] ?? '' ) );
 			$id     = absint( $_GET['anfrage'] ?? 0 );
@@ -216,6 +220,7 @@ final class Anfrage_Verwaltung {
 				array(
 					'hgp_erledigt' => $aktion,
 					'hgp_anzahl'   => $anzahl,
+					'hgp_auswahl'  => count( $ids ),
 				),
 				$ziel
 			)
@@ -230,6 +235,12 @@ final class Anfrage_Verwaltung {
 	 * @param int    $id     Anfrage.
 	 */
 	public static function ausfuehren( string $aktion, int $id ): bool {
+		$d = Anfrage_Typ::daten( $id );
+		// Nur die Aktionen, die für den jeweiligen Status vorgesehen sind (auch bei Sammelaktionen):
+		// Test- und Spamverdacht-Anfragen werden so nie versehentlich zu offenen oder erledigten Anfragen.
+		if ( ! $d || ! array_key_exists( $aktion, self::aktionen_fuer( $d ) ) ) {
+			return false;
+		}
 		switch ( $aktion ) {
 			case 'erledigt':
 				Anfrage_Typ::status_setzen( $id, Anfrage_Typ::ERLEDIGT );
@@ -258,6 +269,10 @@ final class Anfrage_Verwaltung {
 			return;
 		}
 		$aktion = sanitize_key( wp_unslash( $_GET['hgp_erledigt'] ) );
+		if ( 'keine_auswahl' === $aktion ) {
+			printf( '<div class="notice notice-warning is-dismissible" role="status"><p>%s</p></div>', esc_html__( 'Bitte wählen Sie mindestens eine Anfrage und eine Sammelaktion aus.', 'hundegesundheit-praxis' ) );
+			return;
+		}
 		$anzahl = absint( $_GET['hgp_anzahl'] ?? 0 );
 		// phpcs:enable
 		$texte = array(
@@ -273,8 +288,13 @@ final class Anfrage_Verwaltung {
 			'loeschen'  => __( 'Endgültig gelöscht: %d', 'hundegesundheit-praxis' ),
 		);
 		if ( isset( $texte[ $aktion ] ) ) {
-			$art    = ( in_array( $aktion, array( 'senden', 'kein_spam' ), true ) && 0 === $anzahl ) ? 'error' : 'success';
-			$zusatz = 'error' === $art ? ' ' . __( 'Der Versand ist fehlgeschlagen. Prüfen Sie die E-Mail-Einstellungen der Website (z. B. ein SMTP-Plugin).', 'hundegesundheit-praxis' ) : '';
+			$art     = ( in_array( $aktion, array( 'senden', 'kein_spam' ), true ) && 0 === $anzahl ) ? 'error' : 'success';
+			$zusatz  = 'error' === $art ? ' ' . __( 'Der Versand ist fehlgeschlagen. Prüfen Sie die E-Mail-Einstellungen der Website (z. B. ein SMTP-Plugin).', 'hundegesundheit-praxis' ) : '';
+			$auswahl = absint( $_GET['hgp_auswahl'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
+			if ( $auswahl > $anzahl && ! in_array( $aktion, array( 'senden', 'kein_spam' ), true ) ) {
+				/* translators: %d: Anzahl übersprungener Anfragen */
+				$zusatz .= ' ' . sprintf( __( '%d Anfragen wurden übersprungen, weil die Aktion für ihren Status nicht vorgesehen ist.', 'hundegesundheit-praxis' ), $auswahl - $anzahl );
+			}
 			printf( '<div class="notice notice-%1$s is-dismissible" role="status"><p>%2$s</p></div>', esc_attr( $art ), esc_html( sprintf( $texte[ $aktion ], $anzahl ) . $zusatz ) );
 		}
 	}

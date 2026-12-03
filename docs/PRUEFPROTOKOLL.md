@@ -11,10 +11,10 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (73 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (83 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Hell, Warm: alle Paare in Ordnung |
-| End-to-End (Playwright, axe; 84 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
+| End-to-End (Playwright, axe; 86 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
 | Abnahme in frischer Installation aus den ZIPs | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |
@@ -92,7 +92,26 @@ Stile von WordPress selbst (globale Stile und Blockstile), die je nach Seite inl
 - Emoji-Skript von WordPress auf jeder Seite → im Theme abgeschaltet (per Filter `hgt_emoji_skript` wieder aktivierbar).
 - Kopfbereich brach auf Tablet-Breite (600–780 px) in Klar und Warm zweizeilig um → einzeilig.
 
-## 6. Grenzen
+## 6. Code-Review (Pull Request „Phasen 1–9“)
+
+Ein Review der Bereiche mit dem höchsten Risiko ergab zehn Befunde. Alle sind behoben und durch Tests abgedeckt
+(`tests/phpunit/korrekturen-test.php`, `tests/e2e/korrekturen.spec.js`):
+
+1. Beim Entfernen der Beispielinhalte wurden in der Seitenleiste bearbeitete Elemente (Galeriebilder, Preise,
+   Termine) als unverändert behandelt; Galerien wurden endgültig gelöscht. Jetzt zählen auch diese Felder,
+   Galerien kommen in den Papierkorb, ältere Importe gelten vorsichtshalber als bearbeitet.
+2. Beispielbilder wurden gelöscht, obwohl sie in eigenen Galerien, als Logo oder Website-Icon verwendet wurden.
+3. Stand das Formular in einem synchronisierten Muster oder einer Vorlage, wurde die Anfrage nicht gespeichert.
+4. Ein Designwechsel über „Design & Farben“ oder den Assistenten verwarf „Zusätzliches CSS“ aus dem Website-Editor.
+5. Nachrichten mit vielen Absätzen wurden wegen CRLF-Zeilenumbrüchen fälschlich als zu lang abgelehnt.
+6. Ein inzwischen vergangener Kurstermin (Formular aus einer gecachten Seite) wurde still zur „Allgemeinen Frage“;
+   jetzt bleibt der Kurs mit dem Hinweis „gewählter Termin nicht mehr verfügbar“ erkennbar.
+7. Sammelaktionen änderten Test- und Spamverdacht-Anfragen (falsche Löschfristen, nie gemailte „offene“ Anfragen).
+8. Mehrzeilige Adressen verloren ihre Zeilenumbrüche.
+9. Der Aktiv-Schalter veröffentlichte private oder zur Prüfung eingereichte Angebote.
+10. Eine Sammelaktion ohne Auswahl führte auf eine Fehlerseite.
+
+## 7. Grenzen
 
 - **WCAG 2.2 AA ist Entwicklungsziel; eine Konformität wird nicht behauptet.** Automatische Prüfungen (axe,
   Lighthouse) finden nur einen Teil möglicher Probleme. Ein Test mit Bildschirmlesern (NVDA, VoiceOver, TalkBack)

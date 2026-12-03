@@ -64,7 +64,11 @@ final class Angebot_Liste {
 				echo $aktiv
 					? '<strong>' . esc_html__( 'Aktiv', 'hundegesundheit-praxis' ) . '</strong>'
 					: esc_html__( 'Inaktiv', 'hundegesundheit-praxis' );
-				if ( current_user_can( 'edit_post', $post_id ) && current_user_can( get_post_type_object( Angebot_Typ::TYP )->cap->publish_posts ) ) {
+				if ( ! self::umschaltbar( $post_id ) ) {
+					// Privat, zur Prüfung oder geplant: nicht per Schalter veröffentlichen.
+					$objekt = get_post_status_object( (string) get_post_status( $post_id ) );
+					echo '<br><span class="description">' . esc_html( $objekt ? $objekt->label : '' ) . '</span>';
+				} elseif ( current_user_can( 'edit_post', $post_id ) && current_user_can( get_post_type_object( Angebot_Typ::TYP )->cap->publish_posts ) ) {
 					/* translators: %s: Titel des Angebots */
 					$aus = __( '„%s“ deaktivieren', 'hundegesundheit-praxis' );
 					/* translators: %s: Titel des Angebots */
@@ -152,7 +156,7 @@ final class Angebot_Liste {
 	public static function aktiv_umschalten(): void {
 		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
 		check_admin_referer( 'hgp_angebot_aktiv_' . $post_id );
-		if ( Angebot_Typ::TYP !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) || ! current_user_can( get_post_type_object( Angebot_Typ::TYP )->cap->publish_posts ) ) {
+		if ( Angebot_Typ::TYP !== get_post_type( $post_id ) || ! self::umschaltbar( $post_id ) || ! current_user_can( 'edit_post', $post_id ) || ! current_user_can( get_post_type_object( Angebot_Typ::TYP )->cap->publish_posts ) ) {
 			wp_die( esc_html__( 'Sie dürfen dieses Angebot nicht ändern.', 'hundegesundheit-praxis' ), 403 );
 		}
 		$neu = 'publish' === get_post_status( $post_id ) ? 'draft' : 'publish';
@@ -163,6 +167,16 @@ final class Angebot_Liste {
 			)
 		);
 		self::zurueck( 'publish' === $neu ? 'aktiviert' : 'deaktiviert', $post_id );
+	}
+
+	/**
+	 * Lässt sich das Angebot per Schalter umschalten? Nur zwischen „veröffentlicht“ und „Entwurf“;
+	 * private, zur Prüfung eingereichte oder geplante Angebote bleiben unberührt.
+	 *
+	 * @param int $post_id Angebot.
+	 */
+	public static function umschaltbar( int $post_id ): bool {
+		return in_array( get_post_status( $post_id ), array( 'publish', 'draft' ), true );
 	}
 
 	/**

@@ -23,6 +23,7 @@ final class Demo_Import {
 
 	public const SCHLUESSEL = '_hgp_demo_id';
 	public const HASH       = '_hgp_demo_hash';
+	public const META_HASH  = '_hgp_demo_meta_hash';
 
 	/**
 	 * Bericht des letzten Laufs.
@@ -185,13 +186,14 @@ final class Demo_Import {
 						update_post_meta( $id, $schluessel, $wert );
 					}
 				}
+				update_post_meta( $id, self::META_HASH, self::meta_hash( $id ) );
 			}
 		}
 		return $this->bericht;
 	}
 
 	/**
-	 * Entfernt importierte Beispielinhalte (in den Papierkorb, Bilder endgültig, wenn unbenutzt).
+	 * Entfernt importierte Beispielinhalte (in den Papierkorb; Menüs und unbenutzte Bilder endgültig).
 	 *
 	 * @param bool $auch_bearbeitete Auch Elemente entfernen, die nach dem Import bearbeitet wurden.
 	 * @return array{entfernt: string[], behalten: string[]}
@@ -228,7 +230,7 @@ final class Demo_Import {
 				$bericht['behalten'][] = $titel . ' (' . __( 'nach dem Import bearbeitet', 'hundegesundheit-praxis' ) . ')';
 				continue;
 			}
-			if ( in_array( $post->post_type, array( 'wp_navigation', 'hgp_galerie' ), true ) ) {
+			if ( 'wp_navigation' === $post->post_type ) {
 				wp_delete_post( $post->ID, true );
 			} else {
 				wp_trash_post( $post->ID );
@@ -253,7 +255,33 @@ final class Demo_Import {
 	 */
 	public static function wurde_bearbeitet( \WP_Post $post ): bool {
 		$hash = (string) get_post_meta( $post->ID, self::HASH, true );
-		return '' !== $hash && ! hash_equals( $hash, self::inhalts_hash( $post->post_title, $post->post_content ) );
+		if ( '' !== $hash && ! hash_equals( $hash, self::inhalts_hash( $post->post_title, $post->post_content ) ) ) {
+			return true;
+		}
+		// Felder in der Seitenleiste (Preis, Termine, Galeriebilder, Beitragsbild …) zählen ebenfalls als Bearbeitung.
+		$meta = (string) get_post_meta( $post->ID, self::META_HASH, true );
+		if ( '' === $meta ) {
+			// Ältere Importe ohne Feld-Hash: Bei Typen mit Seitenleisten-Feldern lässt sich eine Bearbeitung
+			// nicht ausschließen – vorsichtshalber als bearbeitet behandeln (Entfernen nur mit Bestätigung).
+			return in_array( $post->post_type, array( Angebot_Typ::TYP, Kurs_Typ::TYP, Galerie_Typ::TYP ), true );
+		}
+		return ! hash_equals( $meta, self::meta_hash( $post->ID ) );
+	}
+
+	/**
+	 * Hash über die sichtbaren Felder eines Elements (eigene Metafelder ohne Unterstrich und Beitragsbild).
+	 *
+	 * @param int $id Beitrag.
+	 */
+	public static function meta_hash( int $id ): string {
+		$felder = array();
+		foreach ( (array) get_post_meta( $id ) as $schluessel => $werte ) {
+			if ( '_thumbnail_id' === $schluessel || ! str_starts_with( (string) $schluessel, '_' ) ) {
+				$felder[ $schluessel ] = array_map( 'maybe_unserialize', (array) $werte );
+			}
+		}
+		ksort( $felder );
+		return md5( (string) wp_json_encode( $felder ) );
 	}
 
 	/**
@@ -739,19 +767,26 @@ final class Demo_Import {
 		$post = get_post( $id );
 		update_post_meta( $id, self::SCHLUESSEL, $schluessel );
 		update_post_meta( $id, self::HASH, self::inhalts_hash( $post->post_title, $post->post_content ) );
+		update_post_meta( $id, self::META_HASH, self::meta_hash( $id ) );
 	}
 
 	/**
-	 * Wird ein Bild noch verwendet (Beitragsbild oder im Inhalt)?
+	 * Wird ein Bild noch verwendet (Beitragsbild, im Inhalt, in einer Galerie, als Logo oder Website-Icon)?
 	 *
 	 * @param int $id Anhang.
 	 */
 	private static function bild_wird_verwendet( int $id ): bool {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- einmalige Verwaltungsaktion.
+		if ( in_array( $id, array( (int) get_option( 'site_logo' ), (int) get_option( 'site_icon' ) ), true ) ) {
+			return true;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- einmalige Verwaltungsaktion.
 		$als_beitragsbild = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_thumbnail_id' AND pm.meta_value = %d AND p.post_status <> 'trash'", $id ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- einmalige Verwaltungsaktion.
-		$im_inhalt = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','inherit','auto-draft') AND post_content LIKE %s", '%wp-image-' . $wpdb->esc_like( (string) $id ) . '%' ) );
-		return $als_beitragsbild + $im_inhalt > 0;
+		// „wp-image-12“ darf nicht auf „wp-image-123“ passen.
+		$im_inhalt = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','inherit','auto-draft') AND post_content REGEXP %s", 'wp-image-' . $id . '([^0-9]|$)' ) );
+		// In Galerien (auch eigenen): Bildliste hgp_bilder als serialisiertes Array mit „id“.
+		$in_galerie = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'hgp_bilder' AND p.post_status <> 'trash' AND pm.meta_value LIKE %s", '%' . $wpdb->esc_like( 's:2:"id";i:' . $id . ';' ) . '%' ) );
+		// phpcs:enable
+		return $als_beitragsbild + $im_inhalt + $in_galerie > 0;
 	}
 }

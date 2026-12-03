@@ -76,10 +76,8 @@ final class Anfrage_Formular {
 		if ( 'post' !== $methode || empty( $_POST['hgp_anfrage'] ) ) {
 			return;
 		}
-		$seite = get_queried_object();
-		if ( ! $seite instanceof \WP_Post || ! has_block( self::BLOCK, $seite ) ) {
-			return;
-		}
+		// Bewusst ohne has_block(): Das Formular kann auch in einem synchronisierten Muster, einer Vorlage
+		// oder einem Vorlagenteil stehen. Jede Übermittlung wird angenommen und an die Adresse zurückgeleitet.
 		$eingabe = array();
 		foreach ( array( 'name', 'email', 'telefon', 'bezug', 'nachricht', 'datenschutz', self::HONIGTOPF ) as $feld ) {
 			$schluessel       = self::HONIGTOPF === $feld ? $feld : 'hgp_' . $feld;
@@ -101,8 +99,30 @@ final class Anfrage_Formular {
 		if ( str_starts_with( (string) sanitize_text_field( $eingabe['bezug'] ), 'kurs:' ) ) {
 			$ziel['art'] = 'kurs';
 		}
-		wp_safe_redirect( add_query_arg( $ziel, get_permalink( $seite ) ) . '#anfrage', 303 );
+		wp_safe_redirect( add_query_arg( $ziel, self::ziel_url() ) . '#anfrage', 303 );
 		exit;
+	}
+
+	/**
+	 * Adresse, an die das Formular sendet und zu der es zurückleitet: die aufgerufene Seite selbst
+	 * (ohne die Parameter der Bestätigung).
+	 */
+	public static function ziel_url(): string {
+		$objekt = get_queried_object();
+		if ( is_singular() && $objekt instanceof \WP_Post ) {
+			$url = (string) get_permalink( $objekt );
+		} else {
+			// Herkunft aus home_url() (nicht aus dem Host-Kopf der Anfrage), Pfad aus der Anfrage.
+			$pfad    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+			$teile   = wp_parse_url( home_url( '/' ) );
+			$port    = isset( $teile['port'] ) ? ':' . $teile['port'] : '';
+			$url     = ( $teile['scheme'] ?? 'https' ) . '://' . ( $teile['host'] ?? '' ) . $port . '/' . ltrim( (string) wp_parse_url( $pfad, PHP_URL_PATH ), '/' );
+			$abfrage = (string) wp_parse_url( $pfad, PHP_URL_QUERY );
+			if ( '' !== $abfrage ) {
+				$url .= '?' . $abfrage;
+			}
+		}
+		return remove_query_arg( array( 'anfrage', 'art' ), $url ? $url : home_url( '/' ) );
 	}
 
 	/**
@@ -118,6 +138,9 @@ final class Anfrage_Formular {
 		if ( '' !== trim( $eingabe[ self::HONIGTOPF ] ?? '' ) ) {
 			return array( 'art' => 'honigtopf' );
 		}
+
+		// Browser senden Zeilenumbrüche als CRLF, zählen sie für maxlength aber als ein Zeichen.
+		$eingabe['nachricht'] = str_replace( array( "\r\n", "\r" ), "\n", (string) ( $eingabe['nachricht'] ?? '' ) );
 
 		$werte     = array(
 			'name'        => self::kuerzen( sanitize_text_field( $eingabe['name'] ?? '' ), self::MAX_NAME ),
@@ -144,8 +167,13 @@ final class Anfrage_Formular {
 		}
 		$bezug = self::bezug_aufloesen( $werte['bezug'] );
 		if ( null === $bezug ) {
-			$werte['bezug'] = 'allgemein';
-			$bezug          = self::bezug_aufloesen( 'allgemein' );
+			// Aus einer älteren (gecachten) Seite: Kurstermin inzwischen vergangen.
+			// Der Bezug bleibt erkennbar, statt still zur allgemeinen Frage zu werden.
+			$bezug = self::bezug_veraltet( $werte['bezug'] );
+			if ( null === $bezug ) {
+				$werte['bezug'] = 'allgemein';
+				$bezug          = (string) self::bezug_aufloesen( 'allgemein' );
+			}
 		}
 		if ( '' === trim( $werte['nachricht'] ) ) {
 			$fehler['nachricht'] = __( 'Bitte schreiben Sie eine kurze Nachricht.', 'hundegesundheit-praxis' );
@@ -275,6 +303,27 @@ final class Anfrage_Formular {
 	public static function bezug_aufloesen( string $wert ): ?string {
 		$liste = self::bezuege();
 		return isset( $liste[ $wert ] ) ? $liste[ $wert ] : null;
+	}
+
+	/**
+	 * Beschriftung für einen Kurstermin, der nicht mehr auswählbar ist (Termin inzwischen vergangen oder
+	 * entfernt, Formular aus einer älteren Seite). Nur für veröffentlichte Kurse.
+	 *
+	 * @param string $wert Wert aus dem Formular, z. B. „kurs:12:abc“.
+	 */
+	public static function bezug_veraltet( string $wert ): ?string {
+		if ( ! preg_match( '/^kurs:(\d+):[a-z0-9_-]*$/', $wert, $teile ) ) {
+			return null;
+		}
+		$id = (int) $teile[1];
+		if ( Kurs_Typ::TYP !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+			return null;
+		}
+		return sprintf(
+			/* translators: %s: Kurstitel */
+			__( 'Kurs: %s (gewählter Termin nicht mehr verfügbar)', 'hundegesundheit-praxis' ),
+			html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' )
+		);
 	}
 
 	/**

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T20:48:59+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:30:02+00:00\n"
 "Project-Id-Version: Hundegesundheit Praxis 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
 "X-Domain: hundegesundheit-praxis\n"
@@ -35,8 +35,8 @@ msgstr ""
 msgid "Hundegesundheit-Projekt"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:25
-#: blocks/anfrageformular/render.php:103
+#: blocks/anfrageformular/render.php:21
+#: blocks/anfrageformular/render.php:99
 #: blocks/kontaktdaten/render.php:27
 #: includes/class-admin-einstellungen.php:61
 #: includes/class-admin-einstellungen.php:239
@@ -46,7 +46,7 @@ msgstr ""
 msgid "Telefon"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:26
+#: blocks/anfrageformular/render.php:22
 #: blocks/kontaktdaten/render.php:33
 #: includes/class-admin-einstellungen.php:240
 #: includes/class-anfrage-tabelle.php:56
@@ -55,104 +55,104 @@ msgstr ""
 msgid "E-Mail"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:45
+#: blocks/anfrageformular/render.php:41
 #: assets/js/ssr-bloecke.js:160
 msgid "Vielen Dank! Ihre Anfrage ist angekommen. Sie erhalten so bald wie möglich eine Antwort."
 msgstr ""
 
 #. translators: 1: „Telefon“ (ggf. verlinkt), 2: „E-Mail“ (ggf. verlinkt)
-#: blocks/anfrageformular/render.php:55
+#: blocks/anfrageformular/render.php:51
 #, php-format
 msgid "Testbetrieb: Ihre Eingaben wurden zu Testzwecken gespeichert, aber nicht per E-Mail versendet. Für eine echte Anfrage nutzen Sie bitte %1$s oder %2$s."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:65
+#: blocks/anfrageformular/render.php:61
 msgid "Ihre Anfrage ist noch keine verbindliche Anmeldung. Sie erhalten eine Rückmeldung, ob ein Platz für Sie frei ist."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:67
+#: blocks/anfrageformular/render.php:63
 msgid "Weitere Anfrage stellen"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:101
+#: blocks/anfrageformular/render.php:97
 #: includes/class-anfrage-tabelle.php:52
 #: includes/class-anfrage-verwaltung.php:122
 #: includes/class-datenschutz.php:104
 msgid "Name"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:102
+#: blocks/anfrageformular/render.php:98
 msgid "E-Mail-Adresse"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:104
+#: blocks/anfrageformular/render.php:100
 msgid "Worum geht es?"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:105
+#: blocks/anfrageformular/render.php:101
 msgid "Ihre Nachricht"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:106
+#: blocks/anfrageformular/render.php:102
 msgid "Datenschutzhinweis"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:122
+#: blocks/anfrageformular/render.php:118
 msgid "Fehler:"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:125
+#: blocks/anfrageformular/render.php:121
 msgid "(Pflichtfeld)"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:129
+#: blocks/anfrageformular/render.php:125
 #: includes/class-admin-einstellungen.php:189
 msgid "Ihre Angaben werden nur verwendet, um Ihre Anfrage zu beantworten."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:134
+#: blocks/anfrageformular/render.php:130
 #: assets/js/ssr-bloecke.js:151
 msgid "Anfrage senden"
 msgstr ""
 
 #. translators: 1: „Telefon“ (ggf. verlinkt), 2: „E-Mail“ (ggf. verlinkt)
-#: blocks/anfrageformular/render.php:143
+#: blocks/anfrageformular/render.php:139
 #, php-format
 msgid "Testbetrieb: Ihre Eingaben werden zu Testzwecken gespeichert, aber nicht per E-Mail versendet. Für eine echte Anfrage nutzen Sie bitte %1$s oder %2$s."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:153
+#: blocks/anfrageformular/render.php:149
 msgid "Die Anfrage wurde noch nicht gesendet."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:158
+#: blocks/anfrageformular/render.php:154
 msgid "Bitte prüfen Sie folgende Angaben:"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:184
+#: blocks/anfrageformular/render.php:180
 msgid "(optional)"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:198
+#: blocks/anfrageformular/render.php:194
 msgid "Eine Anfrage zu einem Kurstermin ist noch keine verbindliche Anmeldung."
 msgstr ""
 
 #. translators: %d: Höchstzahl Zeichen
-#: blocks/anfrageformular/render.php:208
+#: blocks/anfrageformular/render.php:204
 #, php-format
 msgid "Erzählen Sie kurz von Ihrem Hund und Ihrem Anliegen. Höchstens %d Zeichen."
 msgstr ""
 
-#: blocks/anfrageformular/render.php:219
-#: blocks/anfrageformular/render.php:226
+#: blocks/anfrageformular/render.php:215
+#: blocks/anfrageformular/render.php:222
 msgid "Zur Datenschutzerklärung"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:233
+#: blocks/anfrageformular/render.php:229
 msgid "Dieses Feld bitte leer lassen"
 msgstr ""
 
-#: blocks/anfrageformular/render.php:239
+#: blocks/anfrageformular/render.php:235
 msgid "Wird gesendet …"
 msgstr ""
 
@@ -370,7 +370,7 @@ msgstr ""
 
 #: blocks/preisuebersicht/render.php:59
 #: blocks/preisuebersicht/render.php:60
-#: includes/class-angebot-liste.php:82
+#: includes/class-angebot-liste.php:86
 msgid "keine Angabe"
 msgstr ""
 
@@ -586,60 +586,66 @@ msgstr ""
 msgid "wird nicht angezeigt"
 msgstr ""
 
-#: includes/class-anfrage-formular.php:134
+#: includes/class-anfrage-formular.php:157
 msgid "Bitte geben Sie Ihren Namen an."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:137
+#: includes/class-anfrage-formular.php:160
 msgid "Bitte geben Sie Ihre E-Mail-Adresse an."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:139
+#: includes/class-anfrage-formular.php:162
 msgid "Bitte prüfen Sie Ihre E-Mail-Adresse, zum Beispiel name@beispiel.de."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:143
+#: includes/class-anfrage-formular.php:166
 msgid "Bitte geben Sie die Telefonnummer nur mit Ziffern und üblichen Trennzeichen an."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:151
+#: includes/class-anfrage-formular.php:179
 msgid "Bitte schreiben Sie eine kurze Nachricht."
 msgstr ""
 
 #. translators: %d: Höchstzahl Zeichen
-#: includes/class-anfrage-formular.php:155
+#: includes/class-anfrage-formular.php:183
 #, php-format
 msgid "Ihre Nachricht ist zu lang. Bitte kürzen Sie sie auf höchstens %d Zeichen."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:160
+#: includes/class-anfrage-formular.php:188
 msgid "Bitte bestätigen Sie, dass Sie den Datenschutzhinweis gelesen haben."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:179
+#: includes/class-anfrage-formular.php:207
 msgid "Von Ihrem Anschluss wurden in kurzer Zeit sehr viele Anfragen gesendet. Bitte warten Sie einige Minuten und senden Sie das Formular dann erneut – Ihre Eingaben bleiben erhalten."
 msgstr ""
 
 #. translators: %s: Name
-#: includes/class-anfrage-formular.php:199
+#: includes/class-anfrage-formular.php:227
 #: includes/class-anfrage-verwaltung.php:108
 #, php-format
 msgid "Anfrage von %s"
 msgstr ""
 
-#: includes/class-anfrage-formular.php:208
+#: includes/class-anfrage-formular.php:236
 msgid "Ihre Anfrage konnte gerade nicht gespeichert werden. Bitte versuchen Sie es erneut oder nutzen Sie Telefon oder E-Mail."
 msgstr ""
 
-#: includes/class-anfrage-formular.php:246
+#: includes/class-anfrage-formular.php:274
 msgid "Allgemeine Frage"
 msgstr ""
 
-#: includes/class-anfrage-formular.php:289
+#. translators: %s: Kurstitel
+#: includes/class-anfrage-formular.php:324
+#, php-format
+msgid "Kurs: %s (gewählter Termin nicht mehr verfügbar)"
+msgstr ""
+
+#: includes/class-anfrage-formular.php:338
 msgid "Mehr als zwei Links in der Nachricht"
 msgstr ""
 
-#: includes/class-anfrage-formular.php:294
+#: includes/class-anfrage-formular.php:343
 msgid "Identische Feldinhalte"
 msgstr ""
 
@@ -832,54 +838,64 @@ msgstr ""
 msgid "Sie dürfen Anfragen nicht verwalten."
 msgstr ""
 
+#: includes/class-anfrage-verwaltung.php:273
+msgid "Bitte wählen Sie mindestens eine Anfrage und eine Sammelaktion aus."
+msgstr ""
+
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:265
+#: includes/class-anfrage-verwaltung.php:280
 #, php-format
 msgid "Als erledigt markiert: %d"
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:267
+#: includes/class-anfrage-verwaltung.php:282
 #, php-format
 msgid "Wieder geöffnet: %d"
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:269
+#: includes/class-anfrage-verwaltung.php:284
 #, php-format
 msgid "Zugestellt: %d"
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:271
+#: includes/class-anfrage-verwaltung.php:286
 #, php-format
 msgid "Erfolgreich gesendet: %d"
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:273
+#: includes/class-anfrage-verwaltung.php:288
 #, php-format
 msgid "Endgültig gelöscht: %d"
 msgstr ""
 
-#: includes/class-anfrage-verwaltung.php:277
+#: includes/class-anfrage-verwaltung.php:292
 msgid "Der Versand ist fehlgeschlagen. Prüfen Sie die E-Mail-Einstellungen der Website (z. B. ein SMTP-Plugin)."
 msgstr ""
 
+#. translators: %d: Anzahl übersprungener Anfragen
+#: includes/class-anfrage-verwaltung.php:296
+#, php-format
+msgid "%d Anfragen wurden übersprungen, weil die Aktion für ihren Status nicht vorgesehen ist."
+msgstr ""
+
 #. translators: %d: Anzahl
-#: includes/class-anfrage-verwaltung.php:298
+#: includes/class-anfrage-verwaltung.php:318
 #, php-format
 msgid "%d Anfrage konnte nicht per E-Mail zugestellt werden. Sie ist gespeichert und kann erneut gesendet werden."
 msgid_plural "%d Anfragen konnten nicht per E-Mail zugestellt werden. Sie sind gespeichert und können erneut gesendet werden."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-anfrage-verwaltung.php:303
+#: includes/class-anfrage-verwaltung.php:323
 #: includes/class-assistent.php:406
 msgid "Anfragen ansehen"
 msgstr ""
 
-#: includes/class-anfrage-verwaltung.php:319
+#: includes/class-anfrage-verwaltung.php:339
 msgid "Anfragen: Testmodus aktiv"
 msgstr ""
 
@@ -897,56 +913,56 @@ msgid "Inaktiv"
 msgstr ""
 
 #. translators: %s: Titel des Angebots
-#: includes/class-angebot-liste.php:69
+#: includes/class-angebot-liste.php:73
 #, php-format
 msgid "„%s“ deaktivieren"
 msgstr ""
 
 #. translators: %s: Titel des Angebots
-#: includes/class-angebot-liste.php:71
+#: includes/class-angebot-liste.php:75
 #, php-format
 msgid "„%s“ aktivieren"
 msgstr ""
 
-#: includes/class-angebot-liste.php:76
+#: includes/class-angebot-liste.php:80
 msgid "Deaktivieren"
 msgstr ""
 
-#: includes/class-angebot-liste.php:76
+#: includes/class-angebot-liste.php:80
 msgid "Aktivieren"
 msgstr ""
 
 #. translators: %s: Titel des Angebots
-#: includes/class-angebot-liste.php:90
+#: includes/class-angebot-liste.php:94
 #, php-format
 msgid "„%s“ nach oben verschieben"
 msgstr ""
 
 #. translators: %s: Titel des Angebots
-#: includes/class-angebot-liste.php:92
+#: includes/class-angebot-liste.php:96
 #, php-format
 msgid "„%s“ nach unten verschieben"
 msgstr ""
 
-#: includes/class-angebot-liste.php:156
-#: includes/class-angebot-liste.php:176
+#: includes/class-angebot-liste.php:160
+#: includes/class-angebot-liste.php:190
 msgid "Sie dürfen dieses Angebot nicht ändern."
 msgstr ""
 
 #. translators: %s: Titel
-#: includes/class-angebot-liste.php:257
+#: includes/class-angebot-liste.php:271
 #, php-format
 msgid "„%s“ ist jetzt aktiv und öffentlich sichtbar."
 msgstr ""
 
 #. translators: %s: Titel
-#: includes/class-angebot-liste.php:259
+#: includes/class-angebot-liste.php:273
 #, php-format
 msgid "„%s“ ist jetzt inaktiv und nicht mehr öffentlich sichtbar."
 msgstr ""
 
 #. translators: %s: Titel
-#: includes/class-angebot-liste.php:261
+#: includes/class-angebot-liste.php:275
 #, php-format
 msgid "Die Reihenfolge von „%s“ wurde geändert."
 msgstr ""
@@ -1372,16 +1388,16 @@ msgid "Beispielinhalte: %d Elemente angelegt. Jetzt können Sie Design, Name und
 msgstr ""
 
 #: includes/class-bindings.php:31
-#: includes/class-bindings.php:156
+#: includes/class-bindings.php:163
 msgid "Kontaktdaten (Hundegesundheit Praxis)"
 msgstr ""
 
 #: includes/class-bindings.php:38
-#: includes/class-bindings.php:157
+#: includes/class-bindings.php:164
 msgid "Seitenverweise (Hundegesundheit Praxis)"
 msgstr ""
 
-#: includes/class-bindings.php:158
+#: includes/class-bindings.php:165
 msgid "(nicht hinterlegt – wird ausgeblendet)"
 msgstr ""
 
@@ -1408,21 +1424,21 @@ msgstr ""
 msgid "Anfragen werden gelöscht, sobald sie für die Bearbeitung nicht mehr benötigt werden."
 msgstr ""
 
-#: includes/class-demo-import.php:54
-#: includes/class-demo-import.php:102
+#: includes/class-demo-import.php:55
+#: includes/class-demo-import.php:103
 msgid "Die Beispieldaten konnten nicht gelesen werden."
 msgstr ""
 
-#: includes/class-demo-import.php:228
+#: includes/class-demo-import.php:230
 msgid "nach dem Import bearbeitet"
 msgstr ""
 
-#: includes/class-demo-import.php:240
+#: includes/class-demo-import.php:242
 msgid "wird noch verwendet"
 msgstr ""
 
 #. translators: 1: Urheber, 2: Lizenz, 3: Quelle
-#: includes/class-demo-import.php:329
+#: includes/class-demo-import.php:357
 #, php-format
 msgid "Beispielbild. Foto: %1$s, Lizenz: %2$s, Quelle: %3$s"
 msgstr ""
