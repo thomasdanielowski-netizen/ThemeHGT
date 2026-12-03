@@ -51,11 +51,17 @@ Farben“, den Assistenten oder den Website-Editor.
 
 ### Textkarte im Einstieg
 
-Varianten „Weiß“, „Farbig“ und „Transparent“ (`inc/class-textkarte.php`) sind Sätze von Layout-Tokens unter
+Varianten „Weiß“, „Farbig“, „Transparent“ und „Im Bild“ (`inc/class-textkarte.php`) sind Sätze von Layout-Tokens unter
 `settings.custom.layout.hero`. Das Token `textkarte-deckend` (1/0) schaltet im CSS Fläche, Schatten,
 Innenabstand und Überlappung gemeinsam – ohne Fläche liegt Text nie auf dem Foto. Die Farbe der Variante
 „Farbig“ ist der Palettenslug `textkarte` und damit auch im Website-Editor einstellbar. Jedes Design bringt
-eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent); ein Designwechsel setzt sie zurück.
+eine eigene Voreinstellung mit (Klar und Klar Panorama: Weiß, Hell und Warm: Transparent); ein Designwechsel setzt sie zurück.
+
+„Im Bild“ setzt den Text per Token in dieselbe Rasterzelle wie das Foto (`text-spalte`/`text-zeile` verweisen auf
+`bild-spalte`/`bild-zeile`), unten ausgerichtet; das Foto wächst bei Bedarf mit (`bild-lage: stretch`). Das Feld
+ist `flaeche-kontrast` mit 85 % Deckkraft, die Schrift `text-kontrast`; geprüft wird der ungünstigste Fall (Feld über
+einem weißen Bildbereich). Wechselt man zurück, setzt `Textkarte::eintragen()` alle Layout-Tokens auf die Werte
+des aktiven Designs zurück. Der Fokusrahmen im Einstieg folgt dem Token `text-fokus` (hier weiß).
 
 ### Bekannte Grenzen
 

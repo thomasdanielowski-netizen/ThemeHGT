@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T21:30:02+00:00\n"
+"POT-Creation-Date: 2026-12-03T22:36:30+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:5
-msgid "Block-Theme für Anbieter im Bereich Hundegesundheit, Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse. Drei Designvorlagen (Hell, Klar, Warm) mit zentral einstellbaren Farben. Angebote, Kurse, Galerien und Anfragen verwaltet das Zusatzplugin „Hundegesundheit Praxis“."
+msgid "Block-Theme für Anbieter im Bereich Hundegesundheit, Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse. Vier Designvorlagen (Klar, Klar Panorama, Hell, Warm) mit zentral einstellbaren Farben. Angebote, Kurse, Galerien und Anfragen verwaltet das Zusatzplugin „Hundegesundheit Praxis“."
 msgstr ""
 
 #. Author of the theme
@@ -50,39 +50,47 @@ msgstr ""
 msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor."
 msgstr ""
 
-#: inc/class-textkarte.php:35
+#: inc/class-textkarte.php:59
 msgid "Weiß"
 msgstr ""
 
-#: inc/class-textkarte.php:36
+#: inc/class-textkarte.php:60
 msgid "Helle Karte mit Schatten, die das Foto leicht überlappt."
 msgstr ""
 
-#: inc/class-textkarte.php:39
+#: inc/class-textkarte.php:63
 msgid "Farbig"
 msgstr ""
 
-#: inc/class-textkarte.php:40
+#: inc/class-textkarte.php:64
 msgid "Wie „Weiß“, aber in der Farbe „Textkarte im Einstieg“."
 msgstr ""
 
-#: inc/class-textkarte.php:43
+#: inc/class-textkarte.php:67
 msgid "Transparent"
 msgstr ""
 
-#: inc/class-textkarte.php:44
+#: inc/class-textkarte.php:68
 msgid "Ohne Kartenfläche. Text und Foto stehen nebeneinander, damit der Text nie auf dem Foto liegt. Die Schriftfarben werden für ausreichenden Kontrast dunkler."
 msgstr ""
 
-#: inc/class-textkarte.php:115
+#: inc/class-textkarte.php:71
+msgid "Im Bild"
+msgstr ""
+
+#: inc/class-textkarte.php:72
+msgid "Der Text liegt unten im Foto auf einem dunklen, halbtransparenten Feld in weißer Schrift – auf jedem Foto gut lesbar. Am besten mit einem Foto über die volle Breite (Klar Panorama, Hell)."
+msgstr ""
+
+#: inc/class-textkarte.php:209
 msgid "Überschrift"
 msgstr ""
 
-#: inc/class-textkarte.php:116
+#: inc/class-textkarte.php:210
 msgid "Fließtext"
 msgstr ""
 
-#: inc/class-textkarte.php:117
+#: inc/class-textkarte.php:211
 msgid "Dachzeile und Umriss-Schaltfläche"
 msgstr ""
 
@@ -260,60 +268,60 @@ msgstr ""
 msgid "Sie dürfen die Gestaltung nicht ändern."
 msgstr ""
 
-#: inc/schnittstelle.php:33
+#: inc/schnittstelle.php:34
 msgid "Hauptfarbe (Schaltflächen, Links)"
 msgstr ""
 
-#: inc/schnittstelle.php:34
+#: inc/schnittstelle.php:35
 msgid "Hauptfarbe bei Berührung"
 msgstr ""
 
-#: inc/schnittstelle.php:35
+#: inc/schnittstelle.php:36
 msgid "Akzentfarbe (Linien, Haken)"
 msgstr ""
 
-#: inc/schnittstelle.php:36
+#: inc/schnittstelle.php:37
 msgid "Akzentfläche (z. B. hinter dem Einstieg)"
 msgstr ""
 
-#: inc/schnittstelle.php:37
+#: inc/schnittstelle.php:38
 msgid "Helle Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:91
+#: inc/schnittstelle.php:96
 msgid "Dieses Design gibt es nicht."
 msgstr ""
 
-#: inc/schnittstelle.php:125
+#: inc/schnittstelle.php:130
 msgid "Für dieses Design sind keine Farben gespeichert."
 msgstr ""
 
-#: inc/schnittstelle.php:215
+#: inc/schnittstelle.php:220
 msgid "Schrift auf Schaltflächen"
 msgstr ""
 
-#: inc/schnittstelle.php:216
+#: inc/schnittstelle.php:221
 msgid "Links auf hellem Hintergrund"
 msgstr ""
 
-#: inc/schnittstelle.php:217
+#: inc/schnittstelle.php:222
 msgid "Schaltflächen bei Berührung"
 msgstr ""
 
-#: inc/schnittstelle.php:218
+#: inc/schnittstelle.php:223
 msgid "Überschriften auf der Akzentfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:219
+#: inc/schnittstelle.php:224
 msgid "Text auf der Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:220
+#: inc/schnittstelle.php:225
 msgid "Akzentlinien und Haken"
 msgstr ""
 
 #. translators: 1: Bereich, 2: Kontrast, 3: Mindestwert
-#: inc/schnittstelle.php:227
+#: inc/schnittstelle.php:232
 #, php-format
 msgid "%1$s: Kontrast %2$s : 1 (mindestens %3$s : 1 empfohlen)."
 msgstr ""
@@ -1262,6 +1270,16 @@ msgstr ""
 #: styles/hell.json
 msgctxt "Font family name"
 msgid "Überschriften (Fraunces)"
+msgstr ""
+
+#: styles/klar-panorama.json
+msgctxt "Style variation name"
+msgid "Klar Panorama"
+msgstr ""
+
+#: styles/klar-panorama.json
+msgctxt "Style variation description"
+msgid "Wie Klar – Petrol, Salbeigrün und helle Karten –, aber mit einem großen Foto über die volle Breite im Einstieg."
 msgstr ""
 
 #: styles/klar.json

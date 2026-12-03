@@ -26,7 +26,7 @@ test( 'Durchlauf: Design, Farben mit Kontrastwarnung, Kontakt, Testmodus, Beispi
 	await anmelden( page );
 	await page.goto( SEITE );
 	await expect( page.locator( '[aria-current="step"]' ) ).toHaveText( 'Design' );
-	await expect( page.getByRole( 'radio', { name: /Klar/ } ) ).toBeChecked();
+	await expect( page.locator( 'input[name="design"][value="klar"]' ) ).toBeChecked();
 	const axe = await new AxeBuilder( { page } ).include( '.hgp-assistent' ).withTags( [ 'wcag2a', 'wcag2aa' ] ).analyze();
 	expect( axe.violations.map( ( v ) => v.id ) ).toEqual( [] );
 	await page.getByRole( 'button', { name: 'Speichern und weiter' } ).click();

@@ -11,10 +11,10 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (83 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (87 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Klar Panorama, Hell, Warm: alle Paare in Ordnung |
-| End-to-End (Playwright, axe; 87 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
+| End-to-End (Playwright, axe; 91 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
 | Abnahme in frischer Installation aus den ZIPs | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |
@@ -46,7 +46,10 @@ Auf einem üblichen Webserver mit gzip/Brotli sind die Ladezeiten kürzer.
 | Klar | Start | 94 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
 | Klar | Angebot | 96 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
 | Klar | Galerie | 97 | 100 | 100 | 92 | 2,5 s | 0 | 0 ms |
-| Hell | Start | 94 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
+| Klar Panorama | Start | 94 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
+| Klar Panorama | Angebot | 96 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
+| Klar Panorama | Galerie | 97 | 100 | 100 | 92 | 2,5 s | 0 | 0 ms |
+| Hell | Start | 93 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
 | Hell | Angebot | 100 | 100 | 100 | 92 | 1,5 s | 0 | 0 ms |
 | Hell | Galerie | 95 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
 | Warm | Start | 93 | 100 | 100 | 92 | 3,1 s | 0 | 0 ms |

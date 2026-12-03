@@ -330,6 +330,8 @@ main.wp-block-group {
 	margin-inline: calc(-1 * var(--wp--custom--layout--hero--mobil-bild-bis-rand, 1) * var(--wp--style--root--padding-left, 1.5rem)) calc(-1 * var(--wp--custom--layout--hero--mobil-bild-bis-rand, 1) * var(--wp--style--root--padding-right, 1.5rem));
 	border-radius: var(--wp--custom--layout--hero--mobil-bild-radius);
 	overflow: hidden;
+	/* „Im Bild“: Das Foto wächst mit, wenn der Text höher ist als das Bildformat. */
+	align-self: var(--wp--custom--layout--hero--bild-lage, auto);
 }
 
 /*
@@ -339,14 +341,19 @@ main.wp-block-group {
  */
 .hgt-hero__text {
 	--hgt-deckend: var(--wp--custom--layout--hero--textkarte-deckend, 1);
+	--hgt-fokus: var(--wp--custom--layout--hero--text-fokus, var(--wp--preset--color--fokus));
 	grid-column: 1;
-	grid-row: 2;
+	grid-row: var(--wp--custom--layout--hero--mobil-text-zeile, 2);
+	align-self: var(--wp--custom--layout--hero--text-lage, auto);
 	position: relative;
 	z-index: 1;
 	margin-block-start: calc(
 		-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--mobil-ueberlappung)
 		+ (1 - var(--hgt-deckend)) * var(--wp--preset--spacing--50)
+		+ var(--wp--custom--layout--hero--text-aussenabstand, 0px)
 	) !important;
+	margin-block-end: var(--wp--custom--layout--hero--text-aussenabstand, 0px) !important;
+	margin-inline: var(--wp--custom--layout--hero--text-aussenabstand, 0px);
 	padding: calc(var(--hgt-deckend) * var(--wp--custom--layout--hero--text-innenabstand));
 	border-radius: var(--wp--custom--layout--hero--text-radius);
 	color: var(--wp--custom--layout--hero--text-fliesstext);
@@ -380,7 +387,7 @@ main.wp-block-group {
 
 .hgt-hero__text .is-style-outline .wp-block-button__link:hover {
 	background: var(--wp--custom--layout--hero--text-akzent);
-	color: var(--wp--preset--color--schaltflaeche-text);
+	color: var(--wp--custom--layout--hero--text-akzent-hover, var(--wp--preset--color--schaltflaeche-text));
 }
 
 /* Ohne Bild: Textkarte ohne Überlappung. */
@@ -424,6 +431,7 @@ main.wp-block-group {
 		grid-column: var(--wp--custom--layout--hero--bild-spalte);
 		grid-row: var(--wp--custom--layout--hero--bild-zeile);
 		aspect-ratio: var(--wp--custom--layout--hero--bild-verhaeltnis);
+		align-self: var(--wp--custom--layout--hero--bild-lage, auto);
 		border-radius: var(--wp--custom--layout--hero--bild-radius);
 		margin-inline: calc(var(--wp--custom--layout--hero--bild-bis-rand-links, 0) * -1 * var(--hgt-rand)) calc(var(--wp--custom--layout--hero--bild-bis-rand) * -1 * var(--hgt-rand));
 	}
@@ -433,8 +441,9 @@ main.wp-block-group {
 		grid-row: var(--wp--custom--layout--hero--text-zeile);
 		max-width: var(--wp--custom--layout--hero--text-max-breite, none);
 		/* Vertikale Überlappung des Fotos nur mit deckender Karte – Text liegt nie auf dem Foto. */
-		margin-block-start: calc(var(--wp--custom--layout--hero--text-abstand-oben, 0px) - var(--hgt-deckend) * var(--wp--custom--layout--hero--text-ueberlappung-oben, 0px)) !important;
-		margin-inline-end: calc(-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--ueberlappung));
+		margin-block-start: calc(var(--wp--custom--layout--hero--text-abstand-oben, 0px) - var(--hgt-deckend) * var(--wp--custom--layout--hero--text-ueberlappung-oben, 0px) + var(--wp--custom--layout--hero--text-aussenabstand, 0px)) !important;
+		margin-inline-start: var(--wp--custom--layout--hero--text-aussenabstand, 0px);
+		margin-inline-end: calc(-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--ueberlappung) + var(--wp--custom--layout--hero--text-aussenabstand, 0px));
 	}
 }
 

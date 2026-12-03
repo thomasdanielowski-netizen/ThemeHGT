@@ -28,11 +28,11 @@ design klar
 
 node -e '
 const fs = require( "fs" ), dir = process.argv[1];
-console.log( "Design   Seite     Perf  A11y  BP   SEO   LCP     CLS    TBT" );
+console.log( "Design         Seite     Perf  A11y  BP   SEO   LCP     CLS    TBT" );
 for ( const f of fs.readdirSync( dir ).filter( ( f ) => f.endsWith( ".json" ) ).sort() ) {
 	const r = JSON.parse( fs.readFileSync( dir + "/" + f ) );
 	const c = r.categories, a = r.audits, p = ( k ) => String( Math.round( c[ k ].score * 100 ) ).padStart( 4 );
-	const [ d, s ] = f.replace( ".json", "" ).split( "-" );
-	console.log( d.padEnd( 8 ), s.padEnd( 8 ), p( "performance" ), p( "accessibility" ), p( "best-practices" ), p( "seo" ),
+	const name = f.replace( ".json", "" ), i = name.lastIndexOf( "-" ), d = name.slice( 0, i ), s = name.slice( i + 1 );
+	console.log( d.padEnd( 14 ), s.padEnd( 8 ), p( "performance" ), p( "accessibility" ), p( "best-practices" ), p( "seo" ),
 		a[ "largest-contentful-paint" ].displayValue.padStart( 7 ), a[ "cumulative-layout-shift" ].displayValue.padStart( 6 ), a[ "total-blocking-time" ].displayValue.padStart( 7 ) );
 }' "$ZIEL"

@@ -89,7 +89,10 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 - **Vorlagenfarben wiederherstellen:** setzt die Farben auf die Werte des aktiven Designs zurück.
 - **Gespeicherte Farben wiederherstellen:** erscheint, wenn für das aktive Design früher angepasste Farben gespeichert sind,
   zum Beispiel nach einem Designwechsel im Website-Editor.
-- **Textkarte im Einstieg:** Weiß, Farbig oder Transparent.
+- **Textkarte im Einstieg:** Weiß, Farbig, Transparent oder **Im Bild**. „Im Bild“ legt Überschrift, Text und
+  Schaltflächen unten ins Foto, auf ein dunkles, halbtransparentes Feld in weißer Schrift – auf jedem Foto lesbar.
+  Am besten wirkt das mit einem Foto über die volle Breite (Klar Panorama, Hell). Verdeckt das Feld ein wichtiges
+  Bilddetail, verschieben Sie im Editor den Fokuspunkt des Fotos.
 - Alle Werte liegen an derselben Stelle wie im **Website-Editor** (Design → Editor → Stile). Hat dort jemand
   zwischenzeitlich gespeichert, wird nichts überschrieben. Stattdessen sehen Sie Ihre Eingabe und den aktuellen Stand nebeneinander.
 

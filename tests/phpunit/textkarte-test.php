@@ -63,6 +63,40 @@ class Textkarte_Test extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_im_bild_in_allen_designs_lesbar() {
+		foreach ( array( 'klar', 'klar-panorama', 'hell', 'warm' ) as $design ) {
+			$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, $design, Globale_Stile::kennung() ) );
+			$this->assertNotSame( '', Textkarte::feld_untergrund(), $design );
+			foreach ( Textkarte::kontraste( Textkarte::IM_BILD ) as $bezeichnung => $wert ) {
+				$this->assertGreaterThanOrEqual( Textkarte::MINDESTKONTRAST, $wert, "$design: $bezeichnung" );
+			}
+		}
+		$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, 'klar', Globale_Stile::kennung() ) );
+	}
+
+	public function test_rueckkehr_von_im_bild_stellt_layout_des_designs_wieder_her() {
+		$hero = static fn(): array => (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
+		foreach ( array( 'hell', 'klar' ) as $design ) {
+			$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, $design, Globale_Stile::kennung() ) );
+			$vorher = $hero();
+
+			$daten = Globale_Stile::daten();
+			Textkarte::eintragen( $daten, Textkarte::IM_BILD );
+			$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+			$this->assertSame( 'var(--wp--custom--layout--hero--bild-zeile)', $hero()['text-zeile'], $design );
+			$this->assertSame( 'stretch', $hero()['bild-lage'], $design );
+
+			$daten = Globale_Stile::daten();
+			Textkarte::eintragen( $daten, Textkarte::WEISS );
+			$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+			$nachher = $hero();
+			foreach ( array( 'text-zeile', 'text-spalte', 'ueberlappung', 'mobil-ueberlappung', 'text-abstand-oben', 'text-max-breite' ) as $schluessel ) {
+				$this->assertSame( $vorher[ $schluessel ] ?? null, $nachher[ $schluessel ] ?? null, "$design: $schluessel" );
+			}
+			$this->assertArrayNotHasKey( 'bild-lage', $nachher, $design );
+		}
+	}
+
 	public function test_kontrast_berechnung() {
 		$this->assertEqualsWithDelta( 21.0, Globale_Stile::kontrast( '#000000', '#FFFFFF' ), 0.01 );
 		$this->assertEqualsWithDelta( 1.0, Globale_Stile::kontrast( '#abc', '#AABBCC' ), 0.01 );

@@ -151,6 +151,43 @@ test( 'Klar Panorama: Karte überlappt das Foto, transparenter Text nie', async 
 	}
 } );
 
+test( 'Textkarte „Im Bild“: Text liegt im Foto, Fokus sichtbar, ohne axe-Befunde – in allen Designs', async ( { page } ) => {
+	const textkarte = ( variante ) => wpPhp( `
+		$d = \\Hundegesundheit\\Theme\\Globale_Stile::daten();
+		\\Hundegesundheit\\Theme\\Textkarte::eintragen( $d, '${ variante }' );
+		$r = \\Hundegesundheit\\Theme\\Globale_Stile::speichern( $d, \\Hundegesundheit\\Theme\\Globale_Stile::kennung() );
+		echo is_wp_error( $r ) ? $r->get_error_message() : 'ok';
+	` );
+	try {
+		for ( const design of DESIGNS ) {
+			designSetzen( design );
+			expect( textkarte( 'im-bild' ) ).toBe( 'ok' );
+			for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+				await page.setViewportSize( viewport );
+				await page.goto( BASIS + '/' );
+				const lage = await page.evaluate( () => {
+					const b = document.querySelector( '.hgt-hero__bild' ).getBoundingClientRect();
+					const t = document.querySelector( '.hgt-hero__text' ).getBoundingClientRect();
+					const h1 = getComputedStyle( document.querySelector( '.hgt-hero__text h1' ) ).color;
+					return { innen: t.top >= b.top - 1 && t.bottom <= b.bottom + 1 && t.left >= b.left - 1 && t.right <= b.right + 1, h1 };
+				} );
+				expect( lage.innen, `${ design } ${ viewport.width }px: Text liegt im Foto` ).toBe( true );
+				expect( lage.h1, `${ design }: weiße Überschrift` ).toBe( 'rgb(255, 255, 255)' );
+
+				// Fokus auf der ersten Schaltfläche im Foto: heller Rahmen (Kontrast zum dunklen Feld).
+				await page.locator( '.hgt-hero__text .wp-block-button__link' ).first().focus();
+				const rahmen = await page.evaluate( () => getComputedStyle( document.activeElement ).outlineColor );
+				expect( rahmen, `${ design }: Fokusrahmen` ).toBe( 'rgb(255, 255, 255)' );
+
+				const axe = await new AxeBuilder( { page } ).include( '.hgt-hero' ).withTags( [ 'wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa' ] ).analyze();
+				expect( axe.violations.map( ( v ) => v.id ), `${ design } ${ viewport.width }px` ).toEqual( [] );
+			}
+		}
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
+
 test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
 	designSetzen( 'klar' );
 	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );
