@@ -8,7 +8,8 @@
     "farben": "node tools/farbwerte-pruefen.mjs",
     "screenshots": "node tools/screenshots.mjs",
     "test:e2e": "playwright test --trace off",
-    "zip": "bash tools/zip-bauen.sh"
+    "zip": "bash tools/zip-bauen.sh",
+    "kontraste": "node tools/kontraste-pruefen.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",

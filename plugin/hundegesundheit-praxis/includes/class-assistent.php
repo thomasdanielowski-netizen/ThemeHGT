@@ -210,10 +210,21 @@ final class Assistent {
 					<?php if ( '' !== $design['beschreibung'] ) : ?>
 						<br><span class="description"><?php echo esc_html( $design['beschreibung'] ); ?></span>
 					<?php endif; ?>
+					<?php if ( ! empty( $design['gespeicherte_farben'] ) ) : ?>
+						<br><span class="description"><?php esc_html_e( 'Für dieses Design sind angepasste Farben gespeichert.', 'hundegesundheit-praxis' ); ?></span>
+					<?php endif; ?>
 				</p>
 			<?php endforeach; ?>
+			<?php if ( array_filter( array_column( $designs, 'gespeicherte_farben' ) ) ) : ?>
+				<p>
+					<label>
+						<input type="checkbox" name="gespeicherte_farben" value="1" checked>
+						<?php esc_html_e( 'Meine gespeicherten Farben für dieses Design verwenden', 'hundegesundheit-praxis' ); ?>
+					</label>
+					<br><span class="description"><?php esc_html_e( 'Beim Wechsel merkt sich das Theme Ihre angepassten Farben je Design. Ohne Haken gelten die Vorlagenfarben.', 'hundegesundheit-praxis' ); ?></span>
+				</p>
+			<?php endif; ?>
 		</fieldset>
-		<p class="description"><?php esc_html_e( 'Ein erneutes Anwenden des aktiven Designs setzt dessen Farben und Einstellungen auf die Vorlage zurück.', 'hundegesundheit-praxis' ); ?></p>
 		<?php
 	}
 
@@ -428,7 +439,7 @@ final class Assistent {
 				$aktiv    = array_column( (array) apply_filters( 'hgt_designs', array() ), 'aktiv', 'slug' );
 				$ergebnis = true;
 				if ( '' !== $design && empty( $aktiv[ $design ] ) ) {
-					$ergebnis = apply_filters( 'hgt_design_anwenden', null, $design, $kennung );
+					$ergebnis = apply_filters( 'hgt_design_anwenden', null, $design, $kennung, ! empty( $_POST['gespeicherte_farben'] ) );
 				}
 				[ $art, $texte, $weiter ] = self::ergebnis( $ergebnis, __( 'Design gespeichert.', 'hundegesundheit-praxis' ) );
 				break;

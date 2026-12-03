@@ -18,7 +18,10 @@ require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/render-schutz.php';
 require_once __DIR__ . '/inc/class-globale-stile.php';
 require_once __DIR__ . '/inc/class-textkarte.php';
+require_once __DIR__ . '/inc/class-farbgedaechtnis.php';
 require_once __DIR__ . '/inc/schnittstelle.php';
+
+Hundegesundheit\Theme\Farbgedaechtnis::registrieren();
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/inc/design-seite.php';

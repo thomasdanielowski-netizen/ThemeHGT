@@ -36,6 +36,7 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run farben
+      - run: npm run kontraste
       - name: WordPress herunterladen
         run: |
           curl -sSL "https://wordpress.org/wordpress-${{ matrix.wp }}.tar.gz" | tar -xz -C "$RUNNER_TEMP"

@@ -1,0 +1,296 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Hell",
+  "description": "Luftig und ruhig: viel Weißraum, Graublau und ein großes Foto über die volle Breite.",
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "hintergrund",
+          "name": "Hintergrund",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "flaeche",
+          "name": "Abschnittsfläche",
+          "color": "#F3F6FA"
+        },
+        {
+          "slug": "flaeche-akzent",
+          "name": "Akzentfläche (Graublau)",
+          "color": "#DCE6F0"
+        },
+        {
+          "slug": "flaeche-kontrast",
+          "name": "Kontrastfläche",
+          "color": "#1F3550"
+        },
+        {
+          "slug": "ueberschrift",
+          "name": "Überschriften",
+          "color": "#172A3F"
+        },
+        {
+          "slug": "text",
+          "name": "Fließtext",
+          "color": "#3A4A5C"
+        },
+        {
+          "slug": "text-gedaempft",
+          "name": "Gedämpfter Text",
+          "color": "#56667A"
+        },
+        {
+          "slug": "text-kontrast",
+          "name": "Text auf Kontrastfläche",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "primaer",
+          "name": "Hauptfarbe (Schaltflächen, Links)",
+          "color": "#2F5E8C"
+        },
+        {
+          "slug": "primaer-hover",
+          "name": "Hauptfarbe bei Berührung",
+          "color": "#244B71"
+        },
+        {
+          "slug": "akzent",
+          "name": "Akzentfarbe",
+          "color": "#6F8FB3"
+        },
+        {
+          "slug": "schaltflaeche-text",
+          "name": "Schrift auf Schaltflächen",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "karte",
+          "name": "Kartenhintergrund",
+          "color": "#F7F9FC"
+        },
+        {
+          "slug": "textkarte",
+          "name": "Textkarte im Einstieg (Variante „Farbig“)",
+          "color": "#E3ECF5"
+        },
+        {
+          "slug": "rahmen",
+          "name": "Rahmen und Linien",
+          "color": "#D9E2EC"
+        },
+        {
+          "slug": "kopf-hintergrund",
+          "name": "Kopfbereich Hintergrund",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "kopf-text",
+          "name": "Kopfbereich Text",
+          "color": "#172A3F"
+        },
+        {
+          "slug": "fuss-hintergrund",
+          "name": "Fußbereich Hintergrund",
+          "color": "#F3F6FA"
+        },
+        {
+          "slug": "fuss-text",
+          "name": "Fußbereich Text",
+          "color": "#3A4A5C"
+        },
+        {
+          "slug": "fokus",
+          "name": "Fokusrahmen",
+          "color": "#1B3D63"
+        },
+        {
+          "slug": "warnung",
+          "name": "Warnung und Fehler",
+          "color": "#A0321F"
+        }
+      ]
+    },
+    "shadow": {
+      "presets": [
+        {
+          "slug": "karte",
+          "name": "Karte",
+          "shadow": "0 1px 2px rgba(23, 42, 63, 0.06), 0 8px 24px -12px rgba(23, 42, 63, 0.18)"
+        },
+        {
+          "slug": "schwebend",
+          "name": "Schwebend",
+          "shadow": "0 2px 4px rgba(23, 42, 63, 0.05), 0 24px 48px -16px rgba(23, 42, 63, 0.28)"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "text",
+          "name": "Fließtext (Source Sans 3)",
+          "fontFamily": "\"Source Sans 3\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "\"Source Sans 3\"",
+              "fontStyle": "normal",
+              "fontWeight": "200 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Source Sans 3\"",
+              "fontStyle": "italic",
+              "fontWeight": "200 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/source-sans-3/source-sans-3-latin-wght-italic.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ueberschrift",
+          "name": "Überschriften (Fraunces)",
+          "fontFamily": "Fraunces, Georgia, \"Times New Roman\", serif",
+          "fontFace": [
+            {
+              "fontFamily": "Fraunces",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/fraunces/fraunces-latin-standard-normal.woff2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "custom": {
+      "design": "hell",
+      "radius": {
+        "klein": "4px",
+        "mittel": "8px",
+        "gross": "14px",
+        "rund": "999px"
+      },
+      "schrift": {
+        "ueberschrift-gewicht": "560",
+        "ueberschrift-zeichenabstand": "-0.012em",
+        "zeilenhoehe-text": "1.7",
+        "zeilenhoehe-ueberschrift": "1.15"
+      },
+      "layout": {
+        "abschnitt": {
+          "abstand": "var(--wp--preset--spacing--80)"
+        },
+        "kopf": {
+          "linie-breite": "3.5rem",
+          "linie-hoehe": "2px",
+          "linie-farbe": "var(--wp--preset--color--akzent)",
+          "dachzeile-farbe": "var(--wp--preset--color--primaer)",
+          "ausrichtung": "start"
+        },
+        "hero": {
+          "flaeche": "var(--wp--preset--color--hintergrund)",
+          "deko": "none",
+          "abstand-oben": "0px",
+          "abstand-unten": "var(--wp--preset--spacing--70)",
+          "spalten": "minmax(0, 1fr)",
+          "bild-spalte": "1",
+          "bild-zeile": "1",
+          "text-spalte": "1",
+          "text-zeile": "2",
+          "ueberlappung": "0px",
+          "bild-bis-rand": "1",
+          "bild-bis-rand-links": "1",
+          "bild-verhaeltnis": "21 / 8",
+          "bild-radius": "0",
+          "textkarte": "transparent",
+          "textkarte-deckend": "0",
+          "text-hintergrund": "var(--wp--preset--color--hintergrund)",
+          "text-ueberschrift": "var(--wp--preset--color--ueberschrift)",
+          "text-fliesstext": "var(--wp--preset--color--ueberschrift)",
+          "text-akzent": "var(--wp--preset--color--flaeche-kontrast)",
+          "text-schatten": "var(--wp--preset--shadow--schwebend)",
+          "text-radius": "var(--wp--custom--radius--mittel)",
+          "text-innenabstand": "var(--wp--preset--spacing--60)",
+          "text-ausrichtung": "start",
+          "text-abstand-oben": "var(--wp--preset--spacing--60)",
+          "text-max-breite": "46rem",
+          "mobil-abstand-oben": "0",
+          "mobil-bild-verhaeltnis": "4 / 3",
+          "mobil-bild-radius": "0",
+          "mobil-ueberlappung": "0px"
+        },
+        "merkmale": {
+          "flaeche": "var(--wp--preset--color--hintergrund)",
+          "linie": "var(--wp--preset--color--akzent)"
+        },
+        "karte": {
+          "hintergrund": "var(--wp--preset--color--hintergrund)",
+          "rahmen": "1px solid var(--wp--preset--color--rahmen)",
+          "radius": "var(--wp--custom--radius--mittel)",
+          "schatten": "none",
+          "schatten-hover": "var(--wp--preset--shadow--karte)",
+          "anheben-hover": "-2px",
+          "bild-verhaeltnis": "16 / 10",
+          "bild-radius": "0",
+          "innenabstand": "var(--wp--preset--spacing--40)"
+        },
+        "ueber": {
+          "spalten": "minmax(0, 1fr) minmax(0, 1fr)",
+          "bild-verhaeltnis": "1 / 1",
+          "bild-radius": "var(--wp--custom--radius--mittel)",
+          "bild-deko": "none",
+          "spalten-bild-rechts": "minmax(0, 1fr) minmax(0, 1fr)"
+        },
+        "schritte": {
+          "nummer-farbe": "var(--wp--preset--color--primaer)",
+          "nummer-hintergrund": "var(--wp--preset--color--flaeche)",
+          "nummer-radius": "var(--wp--custom--radius--rund)",
+          "karte-hintergrund": "var(--wp--preset--color--hintergrund)",
+          "karte-radius": "var(--wp--custom--radius--mittel)"
+        },
+        "mosaik": {
+          "radius": "var(--wp--custom--radius--klein)",
+          "luecke": "var(--wp--preset--spacing--20)"
+        },
+        "cta": {
+          "radius": "0",
+          "deko": "none"
+        },
+        "seitenkopf": {
+          "flaeche": "var(--wp--preset--color--hintergrund)",
+          "abstand-oben": "var(--wp--preset--spacing--70)",
+          "abstand-unten": "var(--wp--preset--spacing--50)"
+        },
+        "formular": {
+          "feld-radius": "var(--wp--custom--radius--klein)"
+        },
+        "kontakt": {
+          "seite-hintergrund": "var(--wp--preset--color--flaeche)"
+        },
+        "angebot": {
+          "kopf-flaeche": "var(--wp--preset--color--hintergrund)",
+          "bild-radius": "var(--wp--custom--radius--mittel)"
+        }
+      }
+    }
+  },
+  "styles": {
+    "elements": {
+      "button": {
+        "border": {
+          "radius": "var(--wp--custom--radius--klein)"
+        }
+      }
+    }
+  }
+}

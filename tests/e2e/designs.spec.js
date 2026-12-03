@@ -1,0 +1,161 @@
+// Designs Hell, Klar, Warm: Barrierefreiheit, Lese-/Tab-Reihenfolge, Editor = Frontend, Design-Seite mit Farbgedächtnis.
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { BASIS, anmelden, wpPhp } from './hilfen.js';
+
+const DESIGNS = [ 'klar', 'hell', 'warm' ];
+const SEITEN = [ '/', '/angebote/', '/ueber-mich/', '/kontakt/', '/galerie/' ];
+
+function designSetzen( slug ) {
+	const antwort = wpPhp( `
+		$r = apply_filters( 'hgt_design_anwenden', null, '${ slug }', \\Hundegesundheit\\Theme\\Globale_Stile::kennung() );
+		echo is_wp_error( $r ) ? $r->get_error_message() : 'ok';
+	` );
+	expect( antwort ).toBe( 'ok' );
+}
+
+test.describe.configure( { mode: 'serial' } );
+
+test.afterAll( () => {
+	designSetzen( 'klar' );
+	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );
+} );
+
+// Gestaltungsmerkmale, die in Editor und Frontend gleich sein müssen.
+function merkmale( dokument ) {
+	const s = ( el, pseudo ) => ( el ? dokument.defaultView.getComputedStyle( el, pseudo ) : null );
+	const hero = dokument.querySelector( '.hgt-hero' );
+	const h1 = hero?.querySelector( 'h1' );
+	const knopf = hero?.querySelector( '.wp-block-button:not(.is-style-outline) .wp-block-button__link' );
+	const bild = hero?.querySelector( '.hgt-hero__bild' );
+	const text = hero?.querySelector( '.hgt-hero__text' );
+	const karte = dokument.querySelector( '.hgp-angebot-karte' );
+	return {
+		heroFlaeche: s( hero ).backgroundColor,
+		h1Schrift: s( h1 ).fontFamily,
+		h1Farbe: s( h1 ).color,
+		h1Gewicht: s( h1 ).fontWeight,
+		knopfFarbe: s( knopf ).backgroundColor,
+		knopfRadius: s( knopf ).borderTopLeftRadius,
+		spalten: s( hero.querySelector( '.hgt-hero__raster' ) ).gridTemplateColumns.split( ' ' ).length,
+		bildRadius: s( bild ).borderTopLeftRadius,
+		textZeile: s( text ).gridRowStart,
+		textDeckkraft: s( text, '::before' ).opacity,
+		karteRadius: karte ? s( karte ).borderTopLeftRadius : null,
+	};
+}
+
+for ( const design of DESIGNS ) {
+	test.describe( `Design ${ design }`, () => {
+		test.beforeAll( () => designSetzen( design ) );
+
+		test( 'Seiten ohne axe-Befunde (Desktop und Mobil)', async ( { page } ) => {
+			for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+				await page.setViewportSize( viewport );
+				for ( const pfad of SEITEN ) {
+					await page.goto( BASIS + pfad );
+					const axe = await new AxeBuilder( { page } ).withTags( [ 'wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa' ] ).analyze();
+					expect( axe.violations.map( ( v ) => `${ v.id }: ${ v.nodes[ 0 ]?.target }` ), `${ design } ${ pfad } ${ viewport.width }px` ).toEqual( [] );
+				}
+			}
+		} );
+
+		test( 'Einstieg: Tab-Reihenfolge = DOM-Reihenfolge, Fokus nicht verdeckt', async ( { page } ) => {
+			for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+				await page.setViewportSize( viewport );
+				await page.goto( BASIS + '/' );
+				const erwartet = await page.evaluate( () => [ ...document.querySelectorAll( '.hgt-hero a[href], .hgt-hero button' ) ].map( ( e ) => e.textContent.trim() ) );
+				expect( erwartet.length ).toBeGreaterThan( 0 );
+				const besucht = [];
+				for ( let i = 0; i < 40 && besucht.length < erwartet.length; i++ ) {
+					await page.keyboard.press( 'Tab' );
+					const info = await page.evaluate( () => {
+						const el = document.activeElement;
+						if ( ! el?.closest( '.hgt-hero' ) ) {
+							return null;
+						}
+						el.scrollIntoView( { block: 'center' } );
+						const r = el.getBoundingClientRect();
+						const oben = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+						const umriss = getComputedStyle( el ).outlineStyle;
+						return { text: el.textContent.trim(), sichtbar: !! oben && ( oben === el || el.contains( oben ) ), umriss };
+					} );
+					if ( info ) {
+						expect( info.sichtbar, `${ info.text } ist verdeckt` ).toBe( true );
+						expect( info.umriss ).not.toBe( 'none' );
+						besucht.push( info.text );
+					}
+				}
+				expect( besucht ).toEqual( erwartet );
+
+				// Optische Reihenfolge: Überschrift vor Text vor Schaltflächen (von oben nach unten bzw. links nach rechts).
+				const lage = await page.evaluate( () => {
+					const y = ( s ) => document.querySelector( s ).getBoundingClientRect().top;
+					return [ y( '.hgt-hero h1' ), y( '.hgt-hero .hgt-einleitung' ), y( '.hgt-hero .wp-block-buttons' ) ];
+				} );
+				expect( [ ...lage ].sort( ( a, b ) => a - b ) ).toEqual( lage );
+			}
+		} );
+
+		test( 'Editor entspricht dem Frontend', async ( { page } ) => {
+			await page.setViewportSize( { width: 1440, height: 1000 } );
+			await page.goto( BASIS + '/' );
+			const frontend = await page.evaluate( `(${ merkmale.toString() })(document)` );
+
+			await anmelden( page );
+			const id = wpPhp( "echo (int) get_option( 'page_on_front' );" );
+			await page.goto( `${ BASIS }/wp-admin/post.php?post=${ id }&action=edit` );
+			await page.waitForSelector( 'iframe[name="editor-canvas"]', { timeout: 60000 } );
+			await page.evaluate( () => {
+				window.wp?.data?.dispatch( 'core/preferences' )?.set( 'core/edit-post', 'welcomeGuide', false );
+				window.wp?.data?.dispatch( 'core/preferences' )?.set( 'core', 'welcomeGuide', false );
+			} );
+			const rahmen = page.frame( { name: 'editor-canvas' } );
+			await rahmen.waitForSelector( '.hgt-hero h1' );
+			await page.waitForTimeout( 1500 );
+			const editor = await rahmen.evaluate( `(${ merkmale.toString() })(document)` );
+			expect( editor ).toEqual( frontend );
+		} );
+	} );
+}
+
+test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
+	designSetzen( 'klar' );
+	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );
+	await anmelden( page );
+
+	// Eigene Hauptfarbe für Klar.
+	await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+	await page.fill( '#hgt-farbe-primaer', '#0f5560' );
+	await page.click( '#submit' );
+	await expect( page.locator( '.notice-success' ) ).toBeVisible();
+
+	// Wechsel zu Warm: Vorlagenfarben von Warm, Klar-Farben gemerkt.
+	await page.check( 'input[name="design"][value="warm"]' );
+	await page.click( '#submit' );
+	await expect( page.locator( '.notice-success' ) ).toContainText( 'Warm' );
+	await expect( page.locator( '#hgt-farbe-primaer' ) ).toHaveValue( '#5b6e4f' );
+	await expect( page.locator( '#hgt-design-klar' ) ).toContainText( 'Gespeichert: 1 angepasste Farbe' );
+
+	// Zurück zu Klar ohne Haken: Vorlage, Wiederherstellen wird angeboten.
+	await page.check( 'input[name="design"][value="klar"]' );
+	await page.uncheck( 'input[name="gespeicherte_farben"]' );
+	await page.click( '#submit' );
+	await expect( page.locator( '#hgt-farbe-primaer' ) ).toHaveValue( '#1d6a72' );
+	await page.getByRole( 'button', { name: 'Gespeicherte Farben wiederherstellen' } ).click();
+	await expect( page.locator( '#hgt-farbe-primaer' ) ).toHaveValue( '#0f5560' );
+	await expect( page.getByRole( 'button', { name: 'Gespeicherte Farben wiederherstellen' } ) ).toHaveCount( 0 );
+
+	// Im Frontend wirksam.
+	await page.goto( BASIS + '/' );
+	const knopf = await page.locator( '.hgt-hero .wp-block-button__link' ).first().evaluate( ( e ) => getComputedStyle( e ).backgroundColor );
+	expect( knopf ).toBe( 'rgb(15, 85, 96)' );
+
+	// Vorlagenfarben wiederherstellen.
+	await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+	await page.getByRole( 'button', { name: 'Vorlagenfarben wiederherstellen' } ).click();
+	await expect( page.locator( '#hgt-farbe-primaer' ) ).toHaveValue( '#1d6a72' );
+
+	const axe = await new AxeBuilder( { page } ).include( '.hgt-design-formular' ).withTags( [ 'wcag2a', 'wcag2aa' ] ).analyze();
+	expect( axe.violations.map( ( v ) => v.id ) ).toEqual( [] );
+} );

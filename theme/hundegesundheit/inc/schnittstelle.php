@@ -7,7 +7,9 @@
  *
  * Filter:
  * - hgt_designs: Liste der Designs (Stilvariationen) mit aktivem Design.
- * - hgt_design_anwenden: Design wählen ( $ergebnis, $slug, $kennung ) → true|WP_Error.
+ * - hgt_design_anwenden: Design wählen ( $ergebnis, $slug, $kennung, $gespeicherte_farben = false ) → true|WP_Error.
+ *   Mit $gespeicherte_farben werden die zuletzt für dieses Design angepassten Farben übernommen.
+ * - hgt_gespeicherte_farben_wiederherstellen: Farbgedächtnis des aktiven Designs übernehmen ( $ergebnis, $kennung ).
  * - hgt_farben: wichtigste Farben mit aktuellem Wert, Vorlagenwert und Kennung.
  * - hgt_farben_speichern: Farben speichern ( $ergebnis, $farben, $kennung ) → true|WP_Error.
  * - hgt_farben_zuruecksetzen: Vorlagenfarben wiederherstellen ( $ergebnis, $kennung ) → true|WP_Error.
@@ -16,6 +18,7 @@
  * @package Hundegesundheit\Theme
  */
 
+use Hundegesundheit\Theme\Farbgedaechtnis;
 use Hundegesundheit\Theme\Globale_Stile;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,17 +45,19 @@ function hgt_einfache_farben(): array {
  * @return array<int, array<string, mixed>>
  */
 function hgt_designs( $liste ) {
-	$aktiv = (string) wp_get_global_settings( array( 'custom', 'design' ) );
+	$aktiv = Farbgedaechtnis::design_von( Globale_Stile::daten() );
 	foreach ( WP_Theme_JSON_Resolver::get_style_variations() as $variation ) {
 		$slug = (string) ( $variation['settings']['custom']['design'] ?? sanitize_title( $variation['title'] ?? '' ) );
 		if ( '' === $slug ) {
 			continue;
 		}
 		$liste[] = array(
-			'slug'         => $slug,
-			'titel'        => (string) ( $variation['title'] ?? $slug ),
-			'beschreibung' => (string) ( $variation['description'] ?? '' ),
-			'aktiv'        => $slug === $aktiv,
+			'slug'                => $slug,
+			'titel'               => (string) ( $variation['title'] ?? $slug ),
+			'beschreibung'        => (string) ( $variation['description'] ?? '' ),
+			'aktiv'               => $slug === $aktiv,
+			// Zuletzt angepasste Farben dieses Designs (Farbgedächtnis), Slug => Farbe.
+			'gespeicherte_farben' => Farbgedaechtnis::gespeichert( $slug ),
 		);
 	}
 	return $liste;
@@ -62,12 +67,13 @@ add_filter( 'hgt_designs', 'hgt_designs' );
 /**
  * Design anwenden: Einstellungen und Stile der Variation übernehmen (wie im Website-Editor).
  *
- * @param mixed  $ergebnis Vorheriges Ergebnis.
- * @param string $slug     Design.
- * @param string $kennung  Kennung beim Laden des Formulars.
+ * @param mixed  $ergebnis           Vorheriges Ergebnis.
+ * @param string $slug               Design.
+ * @param string $kennung            Kennung beim Laden des Formulars.
+ * @param bool   $gespeicherte_farben Farbgedächtnis des Designs übernehmen.
  * @return true|WP_Error
  */
-function hgt_design_anwenden( $ergebnis, $slug, $kennung ) {
+function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben = false ) {
 	foreach ( WP_Theme_JSON_Resolver::get_style_variations() as $variation ) {
 		if ( ( $variation['settings']['custom']['design'] ?? '' ) !== $slug ) {
 			continue;
@@ -76,11 +82,30 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung ) {
 		$daten['title']    = (string) ( $variation['title'] ?? '' );
 		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
 		$daten['styles']   = (array) ( $variation['styles'] ?? array() );
+		if ( $gespeicherte_farben ) {
+			Farbgedaechtnis::eintragen( $daten, (string) $slug );
+		}
 		return Globale_Stile::speichern( $daten, (string) $kennung );
 	}
 	return new WP_Error( 'hgt_unbekanntes_design', __( 'Dieses Design gibt es nicht.', 'hundegesundheit' ) );
 }
-add_filter( 'hgt_design_anwenden', 'hgt_design_anwenden', 10, 3 );
+add_filter( 'hgt_design_anwenden', 'hgt_design_anwenden', 10, 4 );
+
+/**
+ * Gespeicherte Farben des aktiven Designs wiederherstellen.
+ *
+ * @param mixed  $ergebnis Vorheriges Ergebnis.
+ * @param string $kennung  Kennung beim Laden.
+ * @return true|WP_Error
+ */
+function hgt_gespeicherte_farben_wiederherstellen( $ergebnis, $kennung ) {
+	$daten = Globale_Stile::daten();
+	if ( ! Farbgedaechtnis::eintragen( $daten, Farbgedaechtnis::design_von( $daten ) ) ) {
+		return new WP_Error( 'hgt_keine_gespeicherten_farben', __( 'Für dieses Design sind keine Farben gespeichert.', 'hundegesundheit' ) );
+	}
+	return Globale_Stile::speichern( $daten, (string) $kennung );
+}
+add_filter( 'hgt_gespeicherte_farben_wiederherstellen', 'hgt_gespeicherte_farben_wiederherstellen', 10, 2 );
 
 /**
  * Aktuelle und Vorlagenwerte der einfachen Farben.
@@ -88,11 +113,8 @@ add_filter( 'hgt_design_anwenden', 'hgt_design_anwenden', 10, 3 );
  * @return array{kennung: string, farben: array<string, array{name: string, farbe: string, vorlage: string}>}
  */
 function hgt_farben(): array {
-	$vorlage = array();
-	foreach ( (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ), array( 'origin' => 'base' ) ) as $eintrag ) {
-		$vorlage[ $eintrag['slug'] ] = $eintrag['color'];
-	}
-	$farben = array();
+	$vorlage = Farbgedaechtnis::vorlage( Farbgedaechtnis::design_von( Globale_Stile::daten() ) );
+	$farben  = array();
 	foreach ( hgt_einfache_farben() as $slug => $name ) {
 		$farben[ $slug ] = array(
 			'name'    => $name,
@@ -138,8 +160,20 @@ add_filter( 'hgt_farben_speichern', 'hgt_farben_speichern', 10, 3 );
  * @return true|WP_Error
  */
 function hgt_farben_zuruecksetzen( $ergebnis, $kennung ) {
-	$daten = Globale_Stile::daten();
-	unset( $daten['settings']['color']['palette'] );
+	$daten   = Globale_Stile::daten();
+	$vorlage = Farbgedaechtnis::vorlage( Farbgedaechtnis::design_von( $daten ) );
+	$palette = $daten['settings']['color']['palette']['theme'] ?? null;
+	if ( is_array( $palette ) && $palette ) {
+		// Palette des Designs (Variation) bleibt bestehen, nur die Werte gehen auf die Vorlage zurück.
+		foreach ( $palette as &$eintrag ) {
+			$slug = (string) ( $eintrag['slug'] ?? '' );
+			if ( isset( $vorlage[ $slug ] ) ) {
+				$eintrag['color'] = $vorlage[ $slug ];
+			}
+		}
+		unset( $eintrag );
+		$daten['settings']['color']['palette']['theme'] = $palette;
+	}
 	return Globale_Stile::speichern( $daten, (string) $kennung );
 }
 add_filter( 'hgt_farben_zuruecksetzen', 'hgt_farben_zuruecksetzen', 10, 2 );

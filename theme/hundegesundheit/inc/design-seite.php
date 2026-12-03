@@ -1,6 +1,6 @@
 <?php
 /**
- * Verwaltungsseite „Design → Design & Farben“ (erste Ausbaustufe: Textkarte im Einstieg).
+ * Verwaltungsseite „Design → Design & Farben“: Design, wichtigste Farben, Farbgedächtnis, Textkarte.
  *
  * Schreibt ausschließlich über den Farbdienst in die globalen Stile. Hat sich der Eintrag seit dem
  * Laden der Seite geändert, wird nicht gespeichert; Ihre Eingabe und der aktuelle Stand werden
@@ -9,6 +9,7 @@
  * @package Hundegesundheit\Theme
  */
 
+use Hundegesundheit\Theme\Farbgedaechtnis;
 use Hundegesundheit\Theme\Globale_Stile;
 use Hundegesundheit\Theme\Textkarte;
 
@@ -36,36 +37,89 @@ function hgt_design_eingabe_schluessel(): string {
 }
 
 /**
+ * Farbfeld mit Vorlagenwert.
+ *
+ * @param string $slug    Slug.
+ * @param string $name    Beschriftung.
+ * @param string $wert    Angezeigter Wert.
+ * @param string $vorlage Vorlagenwert.
+ */
+function hgt_design_farbfeld( string $slug, string $name, string $wert, string $vorlage ): void {
+	$id = 'hgt-farbe-' . $slug;
+	?>
+	<tr>
+		<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $name ); ?></label></th>
+		<td>
+			<input type="color" id="<?php echo esc_attr( $id ); ?>" name="farben[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( $wert ) ); ?>"<?php echo '' !== $vorlage ? ' aria-describedby="' . esc_attr( $id ) . '-vorlage"' : ''; ?>>
+			<?php if ( '' !== $vorlage ) : ?>
+				<span class="description" id="<?php echo esc_attr( $id ); ?>-vorlage">
+					<?php
+					/* translators: %s: Farbwert */
+					printf( esc_html__( 'Vorlage: %s', 'hundegesundheit' ), '<code>' . esc_html( strtolower( $vorlage ) ) . '</code>' );
+					if ( strtolower( $wert ) !== strtolower( $vorlage ) ) {
+						echo ' – ' . esc_html__( 'angepasst', 'hundegesundheit' );
+					}
+					?>
+				</span>
+			<?php endif; ?>
+		</td>
+	</tr>
+	<?php
+}
+
+/**
  * Seite ausgeben.
  */
 function hgt_design_seite(): void {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
-	$aktuell    = Textkarte::aktuell();
-	$farbe      = Globale_Stile::farbe( 'textkarte' );
-	$aenderung  = Globale_Stile::letzte_aenderung();
-	$meldung    = isset( $_GET['hgt_meldung'] ) ? sanitize_key( wp_unslash( $_GET['hgt_meldung'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
-	$eingabe    = 'konflikt' === $meldung ? get_transient( hgt_design_eingabe_schluessel() ) : false;
-	$varianten  = Textkarte::varianten();
-	$auswahl    = is_array( $eingabe ) ? $eingabe['variante'] : $aktuell;
-	$farbe_feld = is_array( $eingabe ) ? $eingabe['farbe'] : $farbe;
+	$designs      = (array) apply_filters( 'hgt_designs', array() );
+	$farben       = hgt_farben();
+	$aktiv        = Farbgedaechtnis::design_von( Globale_Stile::daten() );
+	$titel        = array_column( $designs, 'titel', 'slug' );
+	$aktuell      = Textkarte::aktuell();
+	$kartenfarbe  = Globale_Stile::farbe( 'textkarte' );
+	$aenderung    = Globale_Stile::letzte_aenderung();
+	$meldung      = isset( $_GET['hgt_meldung'] ) ? sanitize_key( wp_unslash( $_GET['hgt_meldung'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
+	$eingabe      = 'konflikt' === $meldung ? get_transient( hgt_design_eingabe_schluessel() ) : false;
+	$eingabe      = is_array( $eingabe ) ? $eingabe : null;
+	$varianten    = Textkarte::varianten();
+	$auswahl      = $eingabe['variante'] ?? $aktuell;
+	$design_wahl  = $eingabe['design'] ?? $aktiv;
+	$farbe_karte  = $eingabe['farbe'] ?? $kartenfarbe;
+	$farbeingabe  = $eingabe['farben'] ?? array();
+	$wiederholbar = Farbgedaechtnis::wiederherstellen_moeglich();
+	$hinweise     = (array) apply_filters( 'hgt_farb_hinweise', array(), $farbeingabe );
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Design & Farben', 'hundegesundheit' ); ?></h1>
 
 		<?php if ( 'gespeichert' === $meldung ) : ?>
 			<div class="notice notice-success"><p><?php esc_html_e( 'Die Gestaltung wurde gespeichert.', 'hundegesundheit' ); ?></p></div>
+		<?php elseif ( 'design' === $meldung ) : ?>
+			<div class="notice notice-success"><p>
+				<?php
+				/* translators: %s: Name des Designs */
+				printf( esc_html__( 'Das Design „%s“ ist jetzt aktiv. Inhalte wurden nicht verändert.', 'hundegesundheit' ), esc_html( (string) ( $titel[ $aktiv ] ?? $aktiv ) ) );
+				?>
+			</p></div>
 		<?php elseif ( 'konflikt' === $meldung ) : ?>
 			<div class="notice notice-warning">
 				<p><strong><?php esc_html_e( 'Nicht gespeichert:', 'hundegesundheit' ); ?></strong>
 				<?php esc_html_e( 'Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Damit nichts unbemerkt überschrieben wird, prüfen Sie bitte den aktuellen Stand und speichern Sie erneut.', 'hundegesundheit' ); ?></p>
-				<?php if ( is_array( $eingabe ) ) : ?>
+				<?php if ( $eingabe ) : ?>
 					<table class="widefat striped" style="max-width:40rem">
 						<thead><tr><th></th><th><?php esc_html_e( 'Ihre Eingabe', 'hundegesundheit' ); ?></th><th><?php esc_html_e( 'Aktueller Stand', 'hundegesundheit' ); ?></th></tr></thead>
 						<tbody>
+							<tr><th scope="row"><?php esc_html_e( 'Design', 'hundegesundheit' ); ?></th><td><?php echo esc_html( (string) ( $titel[ $eingabe['design'] ] ?? $eingabe['design'] ) ); ?></td><td><?php echo esc_html( (string) ( $titel[ $aktiv ] ?? $aktiv ) ); ?></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Textkarte', 'hundegesundheit' ); ?></th><td><?php echo esc_html( $varianten[ $eingabe['variante'] ]['titel'] ?? '' ); ?></td><td><?php echo esc_html( $varianten[ $aktuell ]['titel'] ); ?></td></tr>
-							<tr><th scope="row"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( $eingabe['farbe'] ); ?></code></td><td><code><?php echo esc_html( $farbe ); ?></code></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( $eingabe['farbe'] ); ?></code></td><td><code><?php echo esc_html( $kartenfarbe ); ?></code></td></tr>
+							<?php foreach ( $farben['farben'] as $slug => $farbe ) : ?>
+								<?php if ( isset( $farbeingabe[ $slug ] ) && strtolower( $farbeingabe[ $slug ] ) !== strtolower( $farbe['farbe'] ) ) : ?>
+									<tr><th scope="row"><?php echo esc_html( $farbe['name'] ); ?></th><td><code><?php echo esc_html( $farbeingabe[ $slug ] ); ?></code></td><td><code><?php echo esc_html( $farbe['farbe'] ); ?></code></td></tr>
+								<?php endif; ?>
+							<?php endforeach; ?>
 						</tbody>
 					</table>
 					<p><?php esc_html_e( 'Das Formular zeigt unten Ihre Eingabe. Speichern übernimmt sie; Neu laden verwirft sie.', 'hundegesundheit' ); ?>
@@ -96,6 +150,70 @@ function hgt_design_seite(): void {
 			<input type="hidden" name="kennung" value="<?php echo esc_attr( Globale_Stile::kennung() ); ?>">
 			<?php wp_nonce_field( 'hgt_design_speichern' ); ?>
 
+			<?php if ( $designs ) : ?>
+				<h2><?php esc_html_e( 'Design', 'hundegesundheit' ); ?></h2>
+				<p><?php esc_html_e( 'Das Design bestimmt Farben, Schriften und die Anordnung von Bildern und Text. Beim Wechsel bleiben alle Inhalte unverändert. Ihre angepassten Farben des bisherigen Designs werden gemerkt.', 'hundegesundheit' ); ?></p>
+				<fieldset>
+					<legend class="screen-reader-text"><?php esc_html_e( 'Design wählen', 'hundegesundheit' ); ?></legend>
+					<?php foreach ( $designs as $design ) : ?>
+						<p>
+							<label>
+								<input type="radio" name="design" value="<?php echo esc_attr( $design['slug'] ); ?>" <?php checked( $design_wahl, $design['slug'] ); ?> aria-describedby="hgt-design-<?php echo esc_attr( $design['slug'] ); ?>">
+								<strong><?php echo esc_html( $design['titel'] ); ?></strong>
+								<?php if ( ! empty( $design['aktiv'] ) ) : ?>
+									<em>(<?php esc_html_e( 'aktiv', 'hundegesundheit' ); ?>)</em>
+								<?php endif; ?>
+							</label>
+							<br><span class="description" id="hgt-design-<?php echo esc_attr( $design['slug'] ); ?>">
+								<?php echo esc_html( $design['beschreibung'] ); ?>
+								<?php if ( ! empty( $design['gespeicherte_farben'] ) ) : ?>
+									<?php
+									/* translators: %d: Anzahl Farben */
+									echo esc_html( sprintf( _n( 'Gespeichert: %d angepasste Farbe.', 'Gespeichert: %d angepasste Farben.', count( $design['gespeicherte_farben'] ), 'hundegesundheit' ), count( $design['gespeicherte_farben'] ) ) );
+									?>
+								<?php endif; ?>
+							</span>
+						</p>
+					<?php endforeach; ?>
+					<p>
+						<label>
+							<input type="checkbox" name="gespeicherte_farben" value="1" checked>
+							<?php esc_html_e( 'Meine gespeicherten Farben für dieses Design verwenden (falls vorhanden)', 'hundegesundheit' ); ?>
+						</label>
+					</p>
+				</fieldset>
+				<p class="description"><?php esc_html_e( 'Wählen Sie ein anderes Design, wird beim Speichern nur das Design gewechselt. Farben und Textkarte können Sie danach anpassen.', 'hundegesundheit' ); ?></p>
+			<?php endif; ?>
+
+			<h2><?php esc_html_e( 'Farben', 'hundegesundheit' ); ?></h2>
+			<p><?php esc_html_e( 'Die wichtigsten Farben des aktiven Designs. Alle Farben finden Sie auch im Website-Editor unter Stile → Farben → Palette.', 'hundegesundheit' ); ?></p>
+			<table class="form-table" role="presentation">
+				<?php
+				foreach ( $farben['farben'] as $slug => $farbe ) {
+					hgt_design_farbfeld( $slug, $farbe['name'], (string) ( $farbeingabe[ $slug ] ?? $farbe['farbe'] ), $farbe['vorlage'] );
+				}
+				?>
+			</table>
+			<?php if ( $hinweise ) : ?>
+				<div class="notice notice-warning inline" id="hgt-farb-hinweise">
+					<p><strong><?php esc_html_e( 'Bitte prüfen Sie die Lesbarkeit:', 'hundegesundheit' ); ?></strong></p>
+					<ul style="list-style:disc;padding-inline-start:1.5em">
+						<?php foreach ( $hinweise as $hinweis ) : ?>
+							<li><?php echo esc_html( $hinweis ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+			<p>
+				<button type="submit" class="button" name="aktion" value="vorlage"><?php esc_html_e( 'Vorlagenfarben wiederherstellen', 'hundegesundheit' ); ?></button>
+				<?php if ( $wiederholbar ) : ?>
+					<button type="submit" class="button" name="aktion" value="gedaechtnis"><?php esc_html_e( 'Gespeicherte Farben wiederherstellen', 'hundegesundheit' ); ?></button>
+				<?php endif; ?>
+			</p>
+			<?php if ( $wiederholbar ) : ?>
+				<p class="description"><?php esc_html_e( 'Für dieses Design sind Farben gespeichert, die Sie früher angepasst hatten (zum Beispiel vor einem Designwechsel im Website-Editor).', 'hundegesundheit' ); ?></p>
+			<?php endif; ?>
+
 			<h2><?php esc_html_e( 'Einstieg auf der Startseite', 'hundegesundheit' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
@@ -113,12 +231,13 @@ function hgt_design_seite(): void {
 								</p>
 							<?php endforeach; ?>
 						</fieldset>
+						<p class="description"><?php esc_html_e( 'Jedes Design bringt eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent).', 'hundegesundheit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="hgt-textkarte-farbe"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></label></th>
 					<td>
-						<input type="color" id="hgt-textkarte-farbe" name="farbe" value="<?php echo esc_attr( $farbe_feld ); ?>" aria-describedby="hgt-textkarte-farbe-hinweis">
+						<input type="color" id="hgt-textkarte-farbe" name="farbe" value="<?php echo esc_attr( $farbe_karte ); ?>" aria-describedby="hgt-textkarte-farbe-hinweis">
 						<p class="description" id="hgt-textkarte-farbe-hinweis"><?php esc_html_e( 'Wird bei der Variante „Farbig“ verwendet. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“).', 'hundegesundheit' ); ?></p>
 					</td>
 				</tr>
@@ -126,7 +245,7 @@ function hgt_design_seite(): void {
 					<th scope="row"><?php esc_html_e( 'Lesbarkeit', 'hundegesundheit' ); ?></th>
 					<td>
 						<div id="hgt-kontraste" aria-live="polite">
-							<?php hgt_design_kontraste_ausgeben( $auswahl, $farbe_feld ); ?>
+							<?php hgt_design_kontraste_ausgeben( $auswahl, $farbe_karte ); ?>
 						</div>
 					</td>
 				</tr>
@@ -167,27 +286,57 @@ function hgt_design_speichern(): void {
 	}
 	check_admin_referer( 'hgt_design_speichern' );
 
+	$aktion   = isset( $_POST['aktion'] ) ? sanitize_key( wp_unslash( $_POST['aktion'] ) ) : 'speichern';
+	$kennung  = isset( $_POST['kennung'] ) ? sanitize_text_field( wp_unslash( $_POST['kennung'] ) ) : '';
+	$aktiv    = Farbgedaechtnis::design_von( Globale_Stile::daten() );
+	$design   = isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : $aktiv;
 	$variante = isset( $_POST['variante'] ) ? sanitize_key( wp_unslash( $_POST['variante'] ) ) : '';
 	if ( ! array_key_exists( $variante, Textkarte::varianten() ) ) {
 		$variante = Textkarte::WEISS;
 	}
-	$farbe   = isset( $_POST['farbe'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['farbe'] ) ) : '';
-	$kennung = isset( $_POST['kennung'] ) ? sanitize_text_field( wp_unslash( $_POST['kennung'] ) ) : '';
-
-	$daten = Globale_Stile::daten();
-	Textkarte::eintragen( $daten, $variante );
-	if ( '' !== $farbe && strtolower( $farbe ) !== strtolower( Globale_Stile::farbe( 'textkarte' ) ) ) {
-		Globale_Stile::palette_setzen( $daten, 'textkarte', $farbe );
+	$farbe  = isset( $_POST['farbe'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['farbe'] ) ) : '';
+	$farben = array();
+	if ( isset( $_POST['farben'] ) && is_array( $_POST['farben'] ) ) {
+		foreach ( wp_unslash( $_POST['farben'] ) as $slug => $wert ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- einzeln bereinigt.
+			$slug = sanitize_key( (string) $slug );
+			$wert = sanitize_hex_color( (string) $wert );
+			if ( $wert && array_key_exists( $slug, hgt_einfache_farben() ) ) {
+				$farben[ $slug ] = $wert;
+			}
+		}
 	}
 
-	$ergebnis = Globale_Stile::speichern( $daten, $kennung );
+	$neue_meldung = 'gespeichert';
+	if ( 'vorlage' === $aktion ) {
+		$ergebnis = hgt_farben_zuruecksetzen( null, $kennung );
+	} elseif ( 'gedaechtnis' === $aktion ) {
+		$ergebnis = hgt_gespeicherte_farben_wiederherstellen( null, $kennung );
+	} elseif ( $design !== $aktiv ) {
+		$ergebnis     = hgt_design_anwenden( null, $design, $kennung, ! empty( $_POST['gespeicherte_farben'] ) );
+		$neue_meldung = 'design';
+	} else {
+		$daten = Globale_Stile::daten();
+		Textkarte::eintragen( $daten, $variante );
+		foreach ( $farben as $slug => $wert ) {
+			if ( strtolower( $wert ) !== strtolower( Globale_Stile::farbe( $slug ) ) ) {
+				Globale_Stile::palette_setzen( $daten, $slug, $wert );
+			}
+		}
+		if ( '' !== $farbe && strtolower( $farbe ) !== strtolower( Globale_Stile::farbe( 'textkarte' ) ) ) {
+			Globale_Stile::palette_setzen( $daten, 'textkarte', $farbe );
+		}
+		$ergebnis = Globale_Stile::speichern( $daten, $kennung );
+	}
+
 	if ( is_wp_error( $ergebnis ) ) {
 		if ( 'hgt_konflikt' === $ergebnis->get_error_code() ) {
 			set_transient(
 				hgt_design_eingabe_schluessel(),
 				array(
+					'design'   => $design,
 					'variante' => $variante,
 					'farbe'    => '' !== $farbe ? $farbe : Globale_Stile::farbe( 'textkarte' ),
+					'farben'   => $farben,
 				),
 				HOUR_IN_SECONDS
 			);
@@ -197,7 +346,7 @@ function hgt_design_speichern(): void {
 		}
 	} else {
 		delete_transient( hgt_design_eingabe_schluessel() );
-		$meldung = 'gespeichert';
+		$meldung = $neue_meldung;
 	}
 	wp_safe_redirect( add_query_arg( 'hgt_meldung', $meldung, admin_url( 'themes.php?page=hgt-design' ) ) );
 	exit;

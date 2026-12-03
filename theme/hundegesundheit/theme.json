@@ -332,7 +332,11 @@
           "mobil-abstand-oben": "0",
           "mobil-bild-verhaeltnis": "5 / 4",
           "mobil-bild-radius": "0",
-          "mobil-ueberlappung": "3.5rem"
+          "mobil-ueberlappung": "3.5rem",
+          "bild-bis-rand-links": "0",
+          "text-abstand-oben": "0px",
+          "text-max-breite": "none",
+          "mobil-bild-bis-rand": "1"
         },
         "merkmale": {
           "flaeche": "var(--wp--preset--color--hintergrund)",

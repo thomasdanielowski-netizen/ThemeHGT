@@ -1,0 +1,287 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Warm",
+  "description": "Freundlich und weich: Cremeweiß, Sand und gedecktes Grün mit runden, organischen Formen.",
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "hintergrund",
+          "name": "Hintergrund",
+          "color": "#FBF8F3"
+        },
+        {
+          "slug": "flaeche",
+          "name": "Abschnittsfläche",
+          "color": "#F3ECE1"
+        },
+        {
+          "slug": "flaeche-akzent",
+          "name": "Akzentfläche (Sand)",
+          "color": "#E6D8C3"
+        },
+        {
+          "slug": "flaeche-kontrast",
+          "name": "Kontrastfläche",
+          "color": "#3E4A3A"
+        },
+        {
+          "slug": "ueberschrift",
+          "name": "Überschriften",
+          "color": "#33302A"
+        },
+        {
+          "slug": "text",
+          "name": "Fließtext",
+          "color": "#4A453D"
+        },
+        {
+          "slug": "text-gedaempft",
+          "name": "Gedämpfter Text",
+          "color": "#6A6357"
+        },
+        {
+          "slug": "text-kontrast",
+          "name": "Text auf Kontrastfläche",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "primaer",
+          "name": "Hauptfarbe (Schaltflächen, Links)",
+          "color": "#5B6E4F"
+        },
+        {
+          "slug": "primaer-hover",
+          "name": "Hauptfarbe bei Berührung",
+          "color": "#4A5B40"
+        },
+        {
+          "slug": "akzent",
+          "name": "Akzentfarbe",
+          "color": "#A07850"
+        },
+        {
+          "slug": "schaltflaeche-text",
+          "name": "Schrift auf Schaltflächen",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "karte",
+          "name": "Kartenhintergrund",
+          "color": "#FFFCF7"
+        },
+        {
+          "slug": "textkarte",
+          "name": "Textkarte im Einstieg (Variante „Farbig“)",
+          "color": "#F6EEE2"
+        },
+        {
+          "slug": "rahmen",
+          "name": "Rahmen und Linien",
+          "color": "#E4DACB"
+        },
+        {
+          "slug": "kopf-hintergrund",
+          "name": "Kopfbereich Hintergrund",
+          "color": "#FBF8F3"
+        },
+        {
+          "slug": "kopf-text",
+          "name": "Kopfbereich Text",
+          "color": "#33302A"
+        },
+        {
+          "slug": "fuss-hintergrund",
+          "name": "Fußbereich Hintergrund",
+          "color": "#F3ECE1"
+        },
+        {
+          "slug": "fuss-text",
+          "name": "Fußbereich Text",
+          "color": "#4A453D"
+        },
+        {
+          "slug": "fokus",
+          "name": "Fokusrahmen",
+          "color": "#3B4A31"
+        },
+        {
+          "slug": "warnung",
+          "name": "Warnung und Fehler",
+          "color": "#9A2F1C"
+        }
+      ]
+    },
+    "shadow": {
+      "presets": [
+        {
+          "slug": "karte",
+          "name": "Karte",
+          "shadow": "0 1px 2px rgba(64, 52, 36, 0.06), 0 8px 24px -12px rgba(64, 52, 36, 0.18)"
+        },
+        {
+          "slug": "schwebend",
+          "name": "Schwebend",
+          "shadow": "0 2px 4px rgba(64, 52, 36, 0.05), 0 24px 48px -16px rgba(64, 52, 36, 0.28)"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "text",
+          "name": "Fließtext (Nunito Sans)",
+          "fontFamily": "\"Nunito Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "\"Nunito Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "200 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/nunito-sans/nunito-sans-latin-standard-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Nunito Sans\"",
+              "fontStyle": "italic",
+              "fontWeight": "200 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/nunito-sans/nunito-sans-latin-standard-italic.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ueberschrift",
+          "name": "Überschriften (Nunito)",
+          "fontFamily": "Nunito, \"Segoe UI\", system-ui, -apple-system, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Nunito",
+              "fontStyle": "normal",
+              "fontWeight": "200 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/nunito/nunito-latin-wght-normal.woff2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "custom": {
+      "design": "warm",
+      "radius": {
+        "klein": "10px",
+        "mittel": "20px",
+        "gross": "32px",
+        "rund": "999px"
+      },
+      "schrift": {
+        "ueberschrift-gewicht": "750",
+        "ueberschrift-zeichenabstand": "-0.01em",
+        "zeilenhoehe-text": "1.7",
+        "zeilenhoehe-ueberschrift": "1.15"
+      },
+      "layout": {
+        "abschnitt": {
+          "abstand": "var(--wp--preset--spacing--80)"
+        },
+        "kopf": {
+          "linie-breite": "2.25rem",
+          "linie-hoehe": "4px",
+          "linie-farbe": "var(--wp--preset--color--akzent)",
+          "dachzeile-farbe": "var(--wp--preset--color--primaer)",
+          "ausrichtung": "start"
+        },
+        "hero": {
+          "flaeche": "var(--wp--preset--color--flaeche)",
+          "deko": "radial-gradient(ellipse 34rem 26rem at 96% 8%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 70%, transparent) 0 60%, transparent 61%), radial-gradient(ellipse 22rem 16rem at 2% 104%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 55%, transparent) 0 60%, transparent 61%)",
+          "abstand-oben": "var(--wp--preset--spacing--70)",
+          "abstand-unten": "var(--wp--preset--spacing--70)",
+          "spalten": "minmax(0, 1fr) minmax(0, 1fr)",
+          "bild-spalte": "2",
+          "bild-zeile": "1",
+          "text-spalte": "1",
+          "text-zeile": "1",
+          "ueberlappung": "0px",
+          "bild-bis-rand": "0",
+          "bild-bis-rand-links": "0",
+          "bild-verhaeltnis": "1 / 1",
+          "bild-radius": "58% 42% 47% 53% / 46% 54% 46% 54%",
+          "textkarte": "transparent",
+          "textkarte-deckend": "0",
+          "text-hintergrund": "var(--wp--preset--color--hintergrund)",
+          "text-ueberschrift": "var(--wp--preset--color--ueberschrift)",
+          "text-fliesstext": "var(--wp--preset--color--ueberschrift)",
+          "text-akzent": "var(--wp--preset--color--flaeche-kontrast)",
+          "text-schatten": "var(--wp--preset--shadow--schwebend)",
+          "text-radius": "var(--wp--custom--radius--gross)",
+          "text-innenabstand": "var(--wp--preset--spacing--60)",
+          "text-ausrichtung": "start",
+          "text-abstand-oben": "0px",
+          "text-max-breite": "none",
+          "mobil-abstand-oben": "var(--wp--preset--spacing--50)",
+          "mobil-bild-verhaeltnis": "1 / 1",
+          "mobil-bild-radius": "58% 42% 47% 53% / 46% 54% 46% 54%",
+          "mobil-ueberlappung": "0px",
+          "mobil-bild-bis-rand": "0"
+        },
+        "merkmale": {
+          "flaeche": "var(--wp--preset--color--hintergrund)",
+          "linie": "var(--wp--preset--color--akzent)"
+        },
+        "karte": {
+          "hintergrund": "var(--wp--preset--color--karte)",
+          "rahmen": "1px solid var(--wp--preset--color--rahmen)",
+          "radius": "var(--wp--custom--radius--gross)",
+          "schatten": "var(--wp--preset--shadow--karte)",
+          "schatten-hover": "var(--wp--preset--shadow--schwebend)",
+          "anheben-hover": "-4px",
+          "bild-verhaeltnis": "4 / 3",
+          "bild-radius": "var(--wp--custom--radius--mittel)",
+          "innenabstand": "var(--wp--preset--spacing--40)"
+        },
+        "ueber": {
+          "spalten": "minmax(0, 5fr) minmax(0, 6fr)",
+          "bild-verhaeltnis": "1 / 1",
+          "bild-radius": "58% 42% 47% 53% / 46% 54% 46% 54%",
+          "bild-deko": "0 0 0 0.9rem var(--wp--preset--color--flaeche-akzent)",
+          "spalten-bild-rechts": "minmax(0, 6fr) minmax(0, 5fr)"
+        },
+        "schritte": {
+          "nummer-farbe": "var(--wp--preset--color--schaltflaeche-text)",
+          "nummer-hintergrund": "var(--wp--preset--color--primaer)",
+          "nummer-radius": "var(--wp--custom--radius--rund)",
+          "karte-hintergrund": "var(--wp--preset--color--karte)",
+          "karte-radius": "var(--wp--custom--radius--gross)"
+        },
+        "mosaik": {
+          "radius": "var(--wp--custom--radius--gross)",
+          "luecke": "var(--wp--preset--spacing--30)"
+        },
+        "cta": {
+          "radius": "var(--wp--custom--radius--gross) var(--wp--custom--radius--gross) 0 0",
+          "deko": "radial-gradient(ellipse 26rem 18rem at 100% 0%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 22%, transparent) 0 60%, transparent 61%)"
+        },
+        "seitenkopf": {
+          "flaeche": "var(--wp--preset--color--flaeche)"
+        },
+        "formular": {
+          "feld-hintergrund": "var(--wp--preset--color--karte)",
+          "feld-radius": "var(--wp--custom--radius--klein)"
+        },
+        "kontakt": {
+          "seite-hintergrund": "var(--wp--preset--color--flaeche)"
+        },
+        "angebot": {
+          "kopf-flaeche": "var(--wp--preset--color--flaeche)",
+          "bild-radius": "58% 42% 47% 53% / 46% 54% 46% 54%"
+        }
+      }
+    }
+  }
+}

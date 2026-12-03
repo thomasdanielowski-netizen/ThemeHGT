@@ -2,6 +2,7 @@
 //
 //   npm run screenshots                       – Startseite auf WP 7.1 (Port 8071)
 //   npm run screenshots -- --basis=http://localhost:8068 --pfade=/,/kontakt/ --editor=0
+//   npm run screenshots -- --ansichten=desktop,tablet,mobil --praefix=warm
 //
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -21,10 +22,14 @@ const skalierung = Number( argumente.skalierung ?? 2 );
 const mitEditor = argumente.editor !== '0';
 const praefix = argumente.praefix ?? 'klar';
 
-const ansichten = [
+const alleAnsichten = [
 	{ name: 'desktop', width: 1440, height: 900 },
+	{ name: 'tablet', width: 820, height: 1180, mobil: true },
 	{ name: 'mobil', width: 390, height: 844, mobil: true },
 ];
+// --ansichten=desktop,tablet,mobil (Standard: desktop,mobil)
+const gewuenscht = ( argumente.ansichten ?? 'desktop,mobil' ).split( ',' );
+const ansichten = alleAnsichten.filter( ( a ) => gewuenscht.includes( a.name ) );
 
 mkdirSync( ziel, { recursive: true } );
 const browser = await chromium.launch();

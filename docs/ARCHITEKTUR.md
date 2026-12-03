@@ -12,12 +12,47 @@ den der Website-Editor bearbeitet. Außerhalb des Website-Editors schreibt nur d
 - **Paletten:** Eine Benutzerpalette ersetzt die Theme-Palette vollständig. Der Farbdienst übernimmt deshalb
   beim Ändern einer Farbe immer die ganze wirksame Palette.
 
+## Designs (Stilvariationen)
+
+Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. Jede setzt
+`settings.custom.design` (`klar`, `hell`, `warm`); Klar ist zugleich das Grunddesign aus `theme.json`.
+
+| Design | Schriften | Einstieg (Desktop) | Formen |
+|---|---|---|---|
+| Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
+| Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
+| Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
+
+- Unterschiede entstehen nur über Paletten, Schriften, `settings.custom.radius`, `settings.custom.schrift` und
+  Layout-Tokens unter `settings.custom.layout.*`. `komponenten.css` liest ausschließlich diese Tokens; deshalb
+  sehen Editor und Frontend je Design gleich aus (E2E-Test `designs.spec.js` vergleicht berechnete Stile).
+- Alle Paletten haben dieselben Slugs. `npm run kontraste` prüft jede Palette gegen die verwendeten
+  Farbpaare (AA: 4,5 : 1 für Text, 3 : 1 für Linien und Fokusrahmen).
+- Ein Wechsel ändert nur den Global-Styles-Eintrag. Kein Beitrag, keine Seite, kein Bild wird verändert
+  (PHPUnit-Test: Inhalts-Hash nach Klar → Hell → Warm → Klar unverändert).
+- Die DOM-Reihenfolge ist in allen Designs gleich (Bild, dann Text); Tokens ordnen nur so um, dass die
+  Tab-Reihenfolge der optischen Reihenfolge nicht widerspricht.
+
+### Farbgedächtnis
+
+`inc/class-farbgedaechtnis.php` speichert beim Verlassen eines Designs dessen angepasste Farben
+(Abweichungen von den Vorlagenfarben) als Schnappschuss in der Option `hgt_farbgedaechtnis`. Der Schnappschuss
+entsteht im Hook `post_updated` des Global-Styles-Eintrags und damit bei **jedem** Wechsel – über „Design &
+Farben“, den Assistenten oder den Website-Editor.
+
+- Schnappschüsse sind nie aktive Werte. Übernommen werden sie nur auf Wunsch: Checkbox „Meine gespeicherten
+  Farben für dieses Design verwenden“ beim Wechsel oder „Gespeicherte Farben wiederherstellen“ auf der Seite
+  „Design & Farben“ (z. B. nach einem Wechsel im Website-Editor).
+- „Vorlagenfarben wiederherstellen“ setzt die Palette auf die Werte des **aktiven** Designs zurück.
+- Ein Wechsel ohne angepasste Farben überschreibt einen vorhandenen Schnappschuss nicht.
+
 ### Textkarte im Einstieg
 
 Varianten „Weiß“, „Farbig“ und „Transparent“ (`inc/class-textkarte.php`) sind Sätze von Layout-Tokens unter
 `settings.custom.layout.hero`. Das Token `textkarte-deckend` (1/0) schaltet im CSS Fläche, Schatten,
 Innenabstand und Überlappung gemeinsam – ohne Fläche liegt Text nie auf dem Foto. Die Farbe der Variante
-„Farbig“ ist der Palettenslug `textkarte` und damit auch im Website-Editor einstellbar.
+„Farbig“ ist der Palettenslug `textkarte` und damit auch im Website-Editor einstellbar. Jedes Design bringt
+eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent); ein Designwechsel setzt sie zurück.
 
 ### Bekannte Grenzen
 
@@ -26,3 +61,5 @@ Innenabstand und Überlappung gemeinsam – ohne Fläche liegt Text nie auf dem 
 - Speichert eine Person **ohne** die Berechtigung `unfiltered_html` die globalen Stile (z. B. Website-Admins in
   einer Multisite), entfernt WordPress alle Werte unter `settings.custom`. Die Textkarte fällt dann auf die
   Vorgabe des Designs zurück; Palettenfarben bleiben erhalten.
+  Dabei geht auch die Kennung `settings.custom.design` verloren; das Farbgedächtnis ordnet einen solchen
+  Stand dem Grunddesign Klar zu.
