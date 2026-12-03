@@ -64,6 +64,8 @@ final class Textkarte {
 		);
 		if ( self::FARBIG === $variante ) {
 			$basis['text-hintergrund'] = $farbe( 'textkarte' );
+			// Etwas dunkleres Petrol: genügend Kontrast auch auf kräftigeren Kartenfarben.
+			$basis['text-akzent'] = $farbe( 'primaer-hover' );
 		}
 		if ( self::TRANSPARENT === $variante ) {
 			$basis['textkarte-deckend'] = '0';

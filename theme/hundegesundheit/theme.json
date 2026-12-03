@@ -32,7 +32,7 @@
         { "slug": "akzent", "name": "Akzentfarbe", "color": "#5F8A66" },
         { "slug": "schaltflaeche-text", "name": "Schrift auf Schaltflächen", "color": "#FFFFFF" },
         { "slug": "karte", "name": "Kartenhintergrund", "color": "#F5F8F7" },
-        { "slug": "textkarte", "name": "Textkarte im Einstieg (Variante „Farbig“)", "color": "#E4EEEC" },
+        { "slug": "textkarte", "name": "Textkarte im Einstieg (Variante „Farbig“)", "color": "#C8DFDB" },
         { "slug": "rahmen", "name": "Rahmen und Linien", "color": "#D5E0DD" },
         { "slug": "kopf-hintergrund", "name": "Kopfbereich Hintergrund", "color": "#FBFCFC" },
         { "slug": "kopf-text", "name": "Kopfbereich Text", "color": "#1B2A30" },

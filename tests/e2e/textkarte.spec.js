@@ -58,11 +58,11 @@ test( 'Varianten werden gespeichert und wirken im Frontend', async ( { page } ) 
 	}
 	await page.setViewportSize( { width: 1440, height: 900 } );
 
-	await varianteSetzen( page, 'farbig', '#e4eeec' );
+	await varianteSetzen( page, 'farbig', '#c8dfdb' );
 	await page.goto( BASIS + '/' );
 	const f = await heroMessen( page );
 	expect( f.deckkraft ).toBe( '1' );
-	expect( f.hintergrund ).toBe( 'rgb(228, 238, 236)' );
+	expect( f.hintergrund ).toBe( 'rgb(200, 223, 219)' );
 	expect( f.ueberlappt ).toBe( true );
 	expect( ( await new AxeBuilder( { page } ).withTags( [ 'wcag2aa', 'wcag22aa' ] ).analyze() ).violations.map( ( v ) => v.id ) ).toEqual( [] );
 
