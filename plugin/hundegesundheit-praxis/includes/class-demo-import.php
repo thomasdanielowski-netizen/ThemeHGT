@@ -87,8 +87,9 @@ final class Demo_Import {
 	}
 
 	/**
-	 * Bringt unveränderte Beispielinhalte auf den Stand dieser Plugin-Version.
-	 * Nach dem Import bearbeitete Elemente bleiben unangetastet; fehlende werden nicht angelegt.
+	 * Bringt unveränderte Beispielinhalte (Seiten, Angebote, Kurse, Artikel) auf den Stand dieser
+	 * Plugin-Version. Nach dem Import bearbeitete Elemente bleiben unangetastet; fehlende werden nicht
+	 * angelegt (dafür erneut importieren – vorhandene Elemente werden dabei übersprungen).
 	 *
 	 * @return array{erstellt: string[], uebersprungen: string[], fehler: string[]}
 	 */
@@ -144,19 +145,42 @@ final class Demo_Import {
 			$this->bericht['erstellt'][] = sprintf( 'Seite „%s“ aktualisiert', $post->post_title );
 		}
 
-		foreach ( $daten['angebote'] as $angebot ) {
-			$id   = $this->ids[ $angebot['id'] ] ?? 0;
-			$post = $id ? get_post( $id ) : null;
-			if ( ! $post ) {
-				continue;
-			}
-			if ( self::wurde_bearbeitet( $post ) ) {
-				$this->bericht['uebersprungen'][] = sprintf( 'Angebot „%s“ (nach dem Import bearbeitet)', $post->post_title );
-				continue;
-			}
-			foreach ( (array) ( $angebot['meta'] ?? array() ) as $schluessel => $wert ) {
-				if ( '' === (string) get_post_meta( $id, $schluessel, true ) || ! metadata_exists( 'post', $id, $schluessel ) ) {
-					update_post_meta( $id, $schluessel, $wert );
+		$gruppen = array(
+			'Angebot' => $daten['angebote'],
+			'Kurs'    => (array) ( $daten['kurse'] ?? array() ),
+			'Artikel' => (array) ( $daten['artikel'] ?? array() ),
+		);
+		foreach ( $gruppen as $art => $eintraege ) {
+			foreach ( $eintraege as $eintrag ) {
+				$id   = self::finden( $eintrag['id'] );
+				$post = $id ? get_post( $id ) : null;
+				if ( ! $post ) {
+					continue;
+				}
+				if ( self::wurde_bearbeitet( $post ) ) {
+					$this->bericht['uebersprungen'][] = sprintf( '%s „%s“ (nach dem Import bearbeitet)', $art, $post->post_title );
+					continue;
+				}
+				$inhalt = self::beitrag_inhalt( $eintrag );
+				if ( $inhalt !== $post->post_content || $eintrag['auszug'] !== $post->post_excerpt ) {
+					wp_update_post(
+						wp_slash(
+							array(
+								'ID'           => $id,
+								'post_content' => $inhalt,
+								'post_excerpt' => $eintrag['auszug'],
+							)
+						)
+					);
+					$post = get_post( $id );
+					update_post_meta( $id, self::HASH, self::inhalts_hash( $post->post_title, $post->post_content ) );
+					$this->bericht['erstellt'][] = sprintf( '%s „%s“ aktualisiert', $art, $post->post_title );
+				}
+				// Felder nur ergänzen, nie überschreiben: Änderungen an Preis, Dauer usw. bleiben erhalten.
+				foreach ( (array) ( $eintrag['meta'] ?? array() ) as $schluessel => $wert ) {
+					if ( ! metadata_exists( 'post', $id, $schluessel ) || '' === (string) get_post_meta( $id, $schluessel, true ) ) {
+						update_post_meta( $id, $schluessel, $wert );
+					}
 				}
 			}
 		}
@@ -351,16 +375,7 @@ final class Demo_Import {
 			$this->bericht['uebersprungen'][] = sprintf( '%s „%s“ (bereits vorhanden)', $art, $angebot['titel'] );
 			return;
 		}
-		$inhalt = '';
-		if ( ! empty( $angebot['hinweis'] ) ) {
-			$inhalt .= '<!-- wp:hgp/demo-hinweis ' . wp_json_encode( array( 'text' => $angebot['hinweis'] ), JSON_UNESCAPED_UNICODE ) . " /-->\n\n";
-		}
-		foreach ( (array) $angebot['inhalt'] as $absatz ) {
-			$inhalt .= str_starts_with( $absatz, '## ' )
-				? "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( substr( $absatz, 3 ) ) . "</h2>\n<!-- /wp:heading -->\n\n"
-				: "<!-- wp:paragraph -->\n<p>" . esc_html( $absatz ) . "</p>\n<!-- /wp:paragraph -->\n\n";
-		}
-		$inhalt = trim( $inhalt );
+		$inhalt = self::beitrag_inhalt( $angebot );
 		$id     = wp_insert_post(
 			wp_slash(
 				array(
@@ -406,6 +421,25 @@ final class Demo_Import {
 		$this->markieren( (int) $id, $angebot['id'] );
 		$this->ids[ $angebot['id'] ] = (int) $id;
 		$this->bericht['erstellt'][] = sprintf( '%s „%s“ (%s)', $art, $angebot['titel'], 'publish' === $angebot['status'] ? 'veröffentlicht' : 'Entwurf' );
+	}
+
+	/**
+	 * Blockinhalt eines Angebots, Kurses oder Artikels aus den Demodaten.
+	 * Absätze, die mit „## “ beginnen, werden Zwischenüberschriften.
+	 *
+	 * @param array<string, mixed> $eintrag Daten.
+	 */
+	public static function beitrag_inhalt( array $eintrag ): string {
+		$inhalt = '';
+		if ( ! empty( $eintrag['hinweis'] ) ) {
+			$inhalt .= '<!-- wp:hgp/demo-hinweis ' . wp_json_encode( array( 'text' => $eintrag['hinweis'] ), JSON_UNESCAPED_UNICODE ) . " /-->\n\n";
+		}
+		foreach ( (array) $eintrag['inhalt'] as $absatz ) {
+			$inhalt .= str_starts_with( $absatz, '## ' )
+				? "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( substr( $absatz, 3 ) ) . "</h2>\n<!-- /wp:heading -->\n\n"
+				: "<!-- wp:paragraph -->\n<p>" . esc_html( $absatz ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+		return trim( $inhalt );
 	}
 
 	/**

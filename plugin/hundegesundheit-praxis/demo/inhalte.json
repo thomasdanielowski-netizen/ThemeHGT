@@ -60,7 +60,14 @@
       "reihenfolge": 1,
       "bild": "angebot-gesundheitstraining.jpg",
       "auszug": "Gezielte Übungen für Kraft, Koordination und Beweglichkeit – abgestimmt auf Ihren Hund und Ihren Alltag.",
-      "inhalt": "Im Gesundheitstraining arbeiten wir mit kleinen, gut dosierten Übungen. Sie stärken Muskulatur und Körpergefühl und lassen sich leicht in Spaziergänge und den Alltag einbauen.",
+      "inhalt": [
+        "Im Gesundheitstraining arbeiten wir mit kleinen, gut dosierten Übungen. Sie stärken Muskulatur und Körpergefühl und lassen sich leicht in Spaziergänge und den Alltag einbauen.",
+        "## Für wen eignet sich das Training?",
+        "Für Hunde jeden Alters, die beweglich bleiben sollen – ob sportlich aktiv, eher gemütlich oder nach einer längeren Ruhephase. Wir beginnen dort, wo Ihr Hund heute steht.",
+        "## So arbeiten wir",
+        "Jede Einheit beginnt mit einem kurzen Gespräch über die letzten Tage. Danach probieren wir zwei bis drei Übungen aus, die zu Ihrem Hund passen. Sie bekommen eine schriftliche Übersicht, damit Sie zu Hause sicher weiterüben können.",
+        "Bitte besprechen Sie gesundheitliche Fragen immer auch mit Ihrer Tierarztpraxis. Das Training ersetzt keine tierärztliche Untersuchung."
+      ],
       "meta": {
         "hgp_dauer": "60 Minuten",
         "hgp_preisart": "anfrage",
@@ -76,7 +83,14 @@
       "reihenfolge": 2,
       "bild": "angebot-ernaehrung.jpg",
       "auszug": "Eine ausgewogene Fütterung, die zu Alter, Aktivität und Vorlieben Ihres Hundes passt – verständlich und praxisnah.",
-      "inhalt": "Gemeinsam schauen wir auf die aktuelle Fütterung, Gewohnheiten und Vorlieben Ihres Hundes. Sie erhalten Empfehlungen, die sich im Alltag gut umsetzen lassen.",
+      "inhalt": [
+        "Gemeinsam schauen wir auf die aktuelle Fütterung, Gewohnheiten und Vorlieben Ihres Hundes. Sie erhalten Empfehlungen, die sich im Alltag gut umsetzen lassen.",
+        "## Worum es geht",
+        "Ob Trocken- oder Nassfutter, selbst gekocht oder gemischt: Es gibt nicht die eine richtige Fütterung. Wichtig ist, dass sie zu Alter, Aktivität und Gesundheit Ihres Hundes passt – und zu Ihrem Alltag.",
+        "## Ablauf der Beratung",
+        "Vor dem Termin erhalten Sie einen kurzen Fragebogen. Im Gespräch gehen wir Ihre Angaben gemeinsam durch, klären offene Fragen und besprechen mögliche Anpassungen Schritt für Schritt.",
+        "Bei Vorerkrankungen stimmen wir Empfehlungen mit Ihrer Tierarztpraxis ab."
+      ],
       "meta": {
         "hgp_dauer": "75 Minuten",
         "hgp_preisart": "anfrage",
@@ -92,7 +106,14 @@
       "reihenfolge": 3,
       "bild": "angebot-senioren.jpg",
       "auszug": "Sanfte Bewegung und Beschäftigung, damit ältere Hunde aktiv und ausgeglichen bleiben.",
-      "inhalt": "Mit zunehmendem Alter verändern sich Bewegung und Bedürfnisse. Ruhige, abwechslungsreiche Übungen helfen, Freude an Bewegung und Beschäftigung zu erhalten.",
+      "inhalt": [
+        "Mit zunehmendem Alter verändern sich Bewegung und Bedürfnisse. Ruhige, abwechslungsreiche Übungen helfen, Freude an Bewegung und Beschäftigung zu erhalten.",
+        "## Bewegung im eigenen Tempo",
+        "Ältere Hunde brauchen oft mehr Pausen, haben aber weiterhin Lust auf Neues. Wir wählen Übungen, die den Körper sanft fordern und den Kopf beschäftigen – ohne Druck und ohne Hektik.",
+        "## Was Sie mitnehmen",
+        "Sie erhalten Ideen für kurze Einheiten zu Hause und auf dem Spaziergang sowie Anregungen für ruhige Beschäftigung an Tagen, an denen weniger Bewegung möglich ist.",
+        "Veränderungen im Gangbild oder Verhalten sollten Sie immer tierärztlich abklären lassen."
+      ],
       "meta": {
         "hgp_dauer": "45 Minuten",
         "hgp_preisart": "anfrage",
@@ -107,11 +128,20 @@
       "status": "draft",
       "reihenfolge": 4,
       "bild": "angebot-physiotherapie.jpg",
-      "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
-      "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Nennen Sie nur zutreffende Qualifikationen.",
+      "auszug": "Beispieltext für ein vorbereitetes Angebot – veröffentlichen Sie es nur, wenn Sie es tatsächlich anbieten.",
+      "inhalt": [
+        "Beispieltext: In der Physiotherapie unterstützen gezielte Bewegungsübungen und manuelle Techniken Hunde dabei, beweglich zu bleiben.",
+        "## Für wen?",
+        "Zum Beispiel für Hunde nach einer längeren Ruhephase oder für ältere Hunde. Die Behandlung erfolgt in Absprache mit Ihrer Tierarztpraxis.",
+        "## Ablauf",
+        "Nach einem ausführlichen Gespräch und einer Beobachtung des Gangbildes besprechen wir das weitere Vorgehen."
+      ],
       "meta": {
-        "hgp_preisart": "keine"
-      }
+        "hgp_preisart": "keine",
+        "hgp_dauer": "60 Minuten",
+        "hgp_zielgruppe": "Hunde, deren Behandlung mit der Tierarztpraxis abgestimmt ist."
+      },
+      "hinweis": "Vorbereitetes Beispielangebot (Entwurf). Veröffentlichen Sie es nur, wenn Sie die Leistung tatsächlich anbieten und die nötigen Qualifikationen haben. Bitte keine Heilversprechen."
     },
     {
       "id": "angebot-tierheilpraktik",
@@ -119,11 +149,20 @@
       "status": "draft",
       "reihenfolge": 5,
       "bild": "angebot-tierheilpraktik.jpg",
-      "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
-      "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Vermeiden Sie Heilversprechen und nennen Sie nur zutreffende Qualifikationen.",
+      "auszug": "Beispieltext für ein vorbereitetes Angebot – veröffentlichen Sie es nur, wenn Sie es tatsächlich anbieten.",
+      "inhalt": [
+        "Beispieltext: Naturheilkundliche Ansätze können eine tierärztliche Behandlung begleiten – sie ersetzen sie nicht.",
+        "## Wie wir vorgehen",
+        "Am Anfang steht ein ausführliches Gespräch über Ihren Hund, seine Gewohnheiten und seine Vorgeschichte. Gemeinsam überlegen wir, ob und welche begleitenden Maßnahmen sinnvoll sein können.",
+        "## Wichtig zu wissen",
+        "Bitte lassen Sie gesundheitliche Beschwerden immer tierärztlich abklären."
+      ],
       "meta": {
-        "hgp_preisart": "keine"
-      }
+        "hgp_preisart": "keine",
+        "hgp_dauer": "60 Minuten",
+        "hgp_zielgruppe": "Hunde, deren Behandlung mit der Tierarztpraxis abgestimmt ist."
+      },
+      "hinweis": "Vorbereitetes Beispielangebot (Entwurf). Veröffentlichen Sie es nur, wenn Sie die Leistung tatsächlich anbieten und die nötigen Qualifikationen haben. Bitte keine Heilversprechen."
     }
   ],
   "menues": [
@@ -189,7 +228,10 @@
       "auszug": "Vier Abende mit einfachen Übungen für Kraft und Koordination, die Sie danach allein weiterführen können.",
       "inhalt": [
         "In kleiner Gruppe lernen Sie Übungen kennen, die Ihr Hund mit Freude mitmacht. Jede Einheit baut auf der vorherigen auf.",
-        "Sie erhalten nach jedem Abend eine kurze Übersicht der Übungen zum Weiterüben."
+        "## Inhalte der vier Abende",
+        "Am ersten Abend geht es um Körpergefühl und ruhiges Arbeiten. Danach folgen Übungen für Koordination, Kraft und Ausdauer – immer angepasst an die Hunde in der Gruppe.",
+        "## Gut zu wissen",
+        "Bitte bringen Sie Leckerchen, eine Decke und Wasser für Ihren Hund mit. Sie erhalten nach jedem Abend eine kurze Übersicht der Übungen zum Weiterüben."
       ],
       "meta": {
         "hgp_dauer": "4 Termine à 75 Minuten",
@@ -232,7 +274,11 @@
       "bild": "angebot-ernaehrung.jpg",
       "auszug": "Ein Nachmittag rund um Futterarten, Mengen und Gewohnheiten – mit Zeit für Ihre Fragen.",
       "inhalt": [
-        "Im Workshop sprechen wir über die Grundlagen der Hundefütterung und wie Sie Futteretiketten lesen. Es bleibt viel Zeit für Ihre Fragen."
+        "Im Workshop sprechen wir über die Grundlagen der Hundefütterung und wie Sie Futteretiketten lesen. Es bleibt viel Zeit für Ihre Fragen.",
+        "## Themen",
+        "Futterarten im Vergleich, Mengen und Gewicht, Leckerchen im Alltag, Umstellungen Schritt für Schritt.",
+        "## Für wen?",
+        "Für alle, die die Fütterung ihres Hundes besser verstehen möchten. Der Workshop findet ohne Hunde statt."
       ],
       "meta": {
         "hgp_dauer": "1 Termin, etwa 3 Stunden",
@@ -262,9 +308,11 @@
       "hinweis": "Beispielartikel – als Entwurf importiert. Er zählt nicht als echter Artikel: Der Wissensbereich bleibt verborgen, bis Sie einen eigenen Artikel veröffentlichen.",
       "auszug": "Mit wenigen Minuten am Tag lässt sich viel für Beweglichkeit und Körpergefühl tun.",
       "inhalt": [
-        "Bewegung muss nicht kompliziert sein. Schon kleine Abwechslungen auf dem gewohnten Spaziergang fordern Ihren Hund auf neue Weise.",
+        "Bewegung muss nicht kompliziert sein. Schon kleine Abwechslungen auf dem gewohnten Spaziergang fordern Ihren Hund auf neue Weise – körperlich und im Kopf.",
         "## Ideen für unterwegs",
-        "Gehen Sie ein Stück über weichen Waldboden, steigen Sie über einen liegenden Ast oder üben Sie ein paar ruhige Wendungen. Achten Sie dabei auf das Tempo Ihres Hundes.",
+        "Gehen Sie ein Stück über weichen Waldboden, steigen Sie über einen liegenden Ast oder üben Sie ein paar ruhige Wendungen um einen Baum. Achten Sie dabei auf das Tempo Ihres Hundes.",
+        "## Kurze Einheiten zu Hause",
+        "Drei bis fünf Minuten reichen oft schon: ein paar Schritte rückwärts, ruhiges Sitzen und Aufstehen oder das Pfötchengeben im Wechsel. Wichtig ist eine rutschfeste Unterlage.",
         "## Pausen gehören dazu",
         "Ruhepausen sind genauso wichtig wie die Übungen selbst. Beenden Sie eine Einheit, solange Ihr Hund noch Freude daran hat."
       ],
@@ -285,11 +333,34 @@
         "Ob neues Futter oder geänderte Mengen: Viele Hunde kommen mit einer langsamen Umstellung gut zurecht.",
         "## Schritt für Schritt",
         "Mischen Sie das neue Futter über mehrere Tage in steigendem Anteil unter das gewohnte. Beobachten Sie dabei Appetit, Verdauung und Wohlbefinden.",
+        "## Mengen im Blick behalten",
+        "Die Angaben auf der Verpackung sind ein Anhaltspunkt. Aktivität, Alter und Leckerchen im Alltag beeinflussen, wie viel Ihr Hund tatsächlich braucht. Regelmäßiges Wiegen hilft.",
         "## Bei Unsicherheit nachfragen",
         "Besprechen Sie Umstellungen bei Vorerkrankungen immer mit Ihrer Tierarztpraxis."
       ],
       "passende_angebote": [
         "angebot-ernaehrung"
+      ]
+    },
+    {
+      "id": "artikel-alter",
+      "titel": "Beispiel: Wenn der Hund älter wird",
+      "status": "draft",
+      "kategorie": "Wohlbefinden",
+      "bild": "galerie-portraet.jpg",
+      "hinweis": "Beispielartikel – als Entwurf importiert. Er zählt nicht als echter Artikel: Der Wissensbereich bleibt verborgen, bis Sie einen eigenen Artikel veröffentlichen.",
+      "auszug": "Ältere Hunde haben andere Bedürfnisse – mit kleinen Anpassungen bleibt der Alltag angenehm.",
+      "inhalt": [
+        "Mit den Jahren werden viele Hunde ruhiger. Sie schlafen mehr, brauchen länger zum Aufstehen oder mögen lange Spaziergänge weniger. Das ist normal – und mit kleinen Anpassungen bleibt der Alltag angenehm.",
+        "## Mehrere kurze Runden",
+        "Statt eines langen Spaziergangs passen oft mehrere kurze Runden besser. Ihr Hund kann sich dazwischen erholen und bleibt trotzdem in Bewegung.",
+        "## Ein guter Liegeplatz",
+        "Eine weiche, warme Unterlage ohne Zugluft hilft beim Ausruhen. Rutschfeste Teppiche auf glatten Böden geben Sicherheit beim Aufstehen.",
+        "## Regelmäßig hinschauen",
+        "Lassen Sie Veränderungen bei Bewegung, Appetit oder Verhalten tierärztlich abklären."
+      ],
+      "passende_angebote": [
+        "angebot-senioren"
       ]
     }
   ]

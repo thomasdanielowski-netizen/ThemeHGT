@@ -982,6 +982,11 @@ h3.hgt-merkmal__titel {
 	margin-block-start: 0;
 }
 
+.hgt-angebot-inhalt__text h2 {
+	font-size: var(--wp--preset--font-size--gross);
+	margin-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--20);
+}
+
 /* Ohne Ablauf und Leistungsumfang: Text in angenehmer Lesebreite. */
 .hgt-angebot-inhalt:not(:has(.hgt-angebot-inhalt__details)) .hgt-angebot-inhalt__text {
 	max-width: 46rem;

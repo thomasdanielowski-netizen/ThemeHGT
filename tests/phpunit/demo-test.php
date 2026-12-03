@@ -79,8 +79,12 @@ class Demo_Test extends WP_UnitTestCase {
 		);
 		update_post_meta( $galerie, Demo_Import::HASH, Demo_Import::inhalts_hash( get_the_title( $galerie ), 'veraltet' ) );
 
+		$angebot = Demo_Import::finden( 'angebot-gesundheitstraining' );
+		update_post_meta( $angebot, 'hgp_dauer', '90 Minuten' );
+
 		( new Demo_Import() )->aktualisieren();
 		$this->assertSame( 'Selbst geschrieben', get_post_field( 'post_content', $ueber ) );
+		$this->assertSame( '90 Minuten', get_post_meta( $angebot, 'hgp_dauer', true ), 'Geänderte Felder bleiben erhalten.' );
 		$this->assertStringContainsString( 'hgt-mosaik', get_post_field( 'post_content', $galerie ) );
 	}
 
