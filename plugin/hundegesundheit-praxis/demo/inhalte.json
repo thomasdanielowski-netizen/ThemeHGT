@@ -363,5 +363,98 @@
         "angebot-senioren"
       ]
     }
+  ],
+  "galerien": [
+    {
+      "id": "galerie-demo",
+      "titel": "Momente aus dem Hundealltag",
+      "layout": "natuerlich",
+      "bilder": [
+        {
+          "bild": "galerie-labrador.jpg",
+          "unterschrift": "Aufmerksam und neugierig",
+          "kategorien": [
+            "Porträts"
+          ],
+          "fokus": {
+            "x": 0.55,
+            "y": 0.3
+          }
+        },
+        {
+          "bild": "galerie-strand.jpg",
+          "unterschrift": "Pause auf dem Steg",
+          "kategorien": [
+            "Porträts",
+            "Draußen"
+          ]
+        },
+        {
+          "bild": "galerie-welpe.jpg",
+          "unterschrift": "Unterwegs auf dem Weg",
+          "kategorien": [
+            "In Bewegung",
+            "Draußen"
+          ]
+        },
+        {
+          "bild": "galerie-portraet.jpg",
+          "unterschrift": "Aufrecht und aufmerksam",
+          "kategorien": [
+            "Porträts"
+          ],
+          "fokus": {
+            "x": 0.6,
+            "y": 0.4
+          }
+        },
+        {
+          "bild": "galerie-laika.jpg",
+          "unterschrift": "Kurze Pause im Gras",
+          "kategorien": [
+            "Draußen",
+            "Porträts"
+          ]
+        },
+        {
+          "bild": "galerie-aussie.jpg",
+          "unterschrift": "Nass und zufrieden nach dem Bad",
+          "kategorien": [
+            "Draußen"
+          ],
+          "fokus": {
+            "x": 0.45,
+            "y": 0.4
+          }
+        },
+        {
+          "bild": "angebot-kurse.jpg",
+          "unterschrift": "Gemeinsam unterwegs",
+          "kategorien": [
+            "In Bewegung",
+            "Draußen"
+          ]
+        },
+        {
+          "bild": "angebot-senioren.jpg",
+          "unterschrift": "Ausruhen gehört dazu",
+          "kategorien": [
+            "Draußen"
+          ]
+        },
+        {
+          "bild": "hero-beagle-wiese.jpg",
+          "unterschrift": "Bereit für den Spaziergang",
+          "kategorien": [
+            "In Bewegung",
+            "Draußen"
+          ],
+          "fokus": {
+            "x": 0.56,
+            "y": 0.5
+          }
+        }
+      ]
+    }
   ]
 }

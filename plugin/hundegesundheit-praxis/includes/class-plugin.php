@@ -21,6 +21,7 @@ final class Plugin {
 		add_action( 'init', array( self::class, 'textdomain_laden' ), 0 );
 		add_action( 'init', array( Angebot_Typ::class, 'registrieren' ) );
 		add_action( 'init', array( Kurs_Typ::class, 'registrieren' ) );
+		add_action( 'init', array( Galerie_Typ::class, 'registrieren' ) );
 		add_filter( 'hgp_anfrage_bezuege', array( Kurs_Typ::class, 'bezuege' ) );
 		add_action( 'init', array( Einstellungen::class, 'registrieren' ) );
 		add_action( 'init', array( Bindings::class, 'registrieren' ) );
@@ -45,6 +46,7 @@ final class Plugin {
 		add_action( 'enqueue_block_editor_assets', array( Bindings::class, 'editor_skript' ) );
 		add_action( 'enqueue_block_editor_assets', array( Angebot_Typ::class, 'editor_skript' ) );
 		add_action( 'enqueue_block_editor_assets', array( Kurs_Typ::class, 'editor_skript' ) );
+		add_action( 'enqueue_block_editor_assets', array( Galerie_Typ::class, 'editor_skript' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'artikel_skript' ) );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

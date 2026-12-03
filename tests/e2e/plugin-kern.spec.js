@@ -40,9 +40,9 @@ test( 'Angebotsliste: Aktiv-Schalter und Reihenfolge ohne JavaScript bedienbar',
 
 	await page.getByRole( 'link', { name: '„Ernährungsberatung“ nach oben verschieben' } ).click();
 	await expect( page.locator( '.notice-success' ) ).toContainText( 'Reihenfolge' );
-	expect( ( await titel.allInnerTexts() ).slice( 0, 2 ) ).toEqual( [ 'Ernährungsberatung', 'Gesundheitstraining' ] );
+	await expect.poll( async () => ( await titel.allInnerTexts() ).slice( 0, 2 ) ).toEqual( [ 'Ernährungsberatung', 'Gesundheitstraining' ] );
 	await page.getByRole( 'link', { name: '„Ernährungsberatung“ nach unten verschieben' } ).click();
-	expect( ( await titel.allInnerTexts() ).slice( 0, 2 ) ).toEqual( [ 'Gesundheitstraining', 'Ernährungsberatung' ] );
+	await expect.poll( async () => ( await titel.allInnerTexts() ).slice( 0, 2 ) ).toEqual( [ 'Gesundheitstraining', 'Ernährungsberatung' ] );
 
 	await page.getByRole( 'link', { name: '„Seniorenfitness“ deaktivieren' } ).click();
 	await expect( page.locator( '.notice-success' ) ).toContainText( 'inaktiv' );

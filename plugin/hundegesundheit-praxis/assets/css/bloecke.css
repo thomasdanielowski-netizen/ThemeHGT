@@ -154,3 +154,252 @@
 	cursor: progress;
 	opacity: 0.75;
 }
+
+/* Galerie: Grundlayouts (ohne feste Farben; Theme-Farben mit Systemfarben als Rückfall) */
+:where(.hgp-galerie__liste) {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+:where(.hgp-galerie__eintrag) {
+	margin: 0;
+}
+.hgp-galerie__eintrag[hidden] {
+	display: none !important;
+}
+:where(.hgp-galerie__bild) {
+	margin: 0;
+}
+:where(.hgp-galerie__link) {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--mittel, 8px);
+}
+:where(.hgp-galerie__link img) {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+:where(.hgp-galerie__unterschrift) {
+	margin-top: 0.4rem;
+	font-size: 0.875em;
+}
+/* Natürlich: ohne Beschnitt, spaltenweise */
+:where(.hgp-galerie--natuerlich .hgp-galerie__liste) {
+	columns: 3 16rem;
+	column-gap: 1rem;
+}
+:where(.hgp-galerie--natuerlich .hgp-galerie__eintrag) {
+	break-inside: avoid;
+	margin-bottom: 1rem;
+}
+/* Raster, Hauptbild, Mosaik: beschnitten mit Fokuspunkt */
+:where(.hgp-galerie--raster, .hgp-galerie--haupt, .hgp-galerie--mosaik) .hgp-galerie__link img {
+	height: 100%;
+	object-fit: cover;
+}
+:where(.hgp-galerie--raster .hgp-galerie__liste) {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+:where(.hgp-galerie--raster .hgp-galerie__link) {
+	aspect-ratio: 4 / 3;
+}
+:where(.hgp-galerie--haupt .hgp-galerie__liste) {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+}
+:where(.hgp-galerie--haupt .hgp-galerie__eintrag:first-child) {
+	grid-column: 1 / -1;
+}
+:where(.hgp-galerie--haupt .hgp-galerie__link) {
+	aspect-ratio: 1;
+}
+:where(.hgp-galerie--haupt .hgp-galerie__eintrag:first-child .hgp-galerie__link) {
+	aspect-ratio: 16 / 9;
+}
+:where(.hgp-galerie--mosaik .hgp-galerie__liste) {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-auto-rows: 10rem;
+}
+:where(.hgp-galerie--mosaik .hgp-galerie__eintrag:first-child) {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+:where(.hgp-galerie--mosaik .hgp-galerie__bild, .hgp-galerie--mosaik .hgp-galerie__link) {
+	height: 100%;
+}
+@media (min-width: 782px) {
+	:where(.hgp-galerie--mosaik .hgp-galerie__liste) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-rows: 13rem;
+	}
+}
+/* Reihe: seitlich blättern */
+:where(.hgp-galerie--reihe .hgp-galerie__liste) {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	padding-bottom: 0.75rem;
+}
+:where(.hgp-galerie--reihe .hgp-galerie__eintrag) {
+	flex: 0 0 auto;
+	scroll-snap-align: start;
+	max-width: 85vw;
+}
+:where(.hgp-galerie--reihe .hgp-galerie__link img) {
+	width: auto;
+	height: 18rem;
+	max-width: 100%;
+	object-fit: cover;
+}
+/* Filter (erst mit JavaScript sichtbar) */
+.hgp-galerie__filter[hidden] {
+	display: none;
+}
+:where(.hgp-galerie__filter) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1.5rem;
+}
+:where(.hgp-galerie__filterknopf) {
+	min-height: 2.75rem;
+	padding: 0.5rem 1.1rem;
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 2px solid currentColor;
+	border-radius: 999px;
+	cursor: pointer;
+}
+/* Große Bildansicht */
+.hgp-lightbox {
+	width: 100vw;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	/* Deckend: Die Seite dahinter lenkt nicht ab und schimmert nicht durch. */
+	background: var(--wp--preset--color--ueberschrift, CanvasText);
+	color: var(--wp--preset--color--text-kontrast, Canvas);
+	overflow: hidden;
+}
+.hgp-lightbox::backdrop {
+	background: CanvasText;
+}
+.hgp-lightbox__rahmen {
+	position: relative;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	height: 100%;
+	padding: 1rem clamp(1rem, 6vw, 5.5rem) 1.5rem;
+	box-sizing: border-box;
+}
+.hgp-lightbox__zaehler {
+	margin: 0;
+	padding: 0.75rem 3.5rem 0.75rem 0;
+	font-size: 0.9375rem;
+}
+.hgp-lightbox__figur {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	margin: 0;
+	min-height: 0;
+	touch-action: pan-y;
+}
+.hgp-lightbox__img {
+	display: block;
+	max-width: 100%;
+	max-height: calc(100dvh - 10rem);
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.hgp-lightbox__unterschrift {
+	max-width: 46rem;
+	text-align: center;
+}
+.hgp-lightbox__knopf {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	font-size: 2rem;
+	line-height: 1;
+	color: inherit;
+	background: color-mix(in srgb, currentColor 14%, transparent);
+	border: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+	border-radius: 50%;
+	cursor: pointer;
+}
+.hgp-lightbox__knopf[hidden] {
+	display: none;
+}
+.hgp-lightbox__knopf:hover {
+	background: color-mix(in srgb, currentColor 26%, transparent);
+}
+.hgp-lightbox__knopf:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+.hgp-lightbox__schliessen {
+	top: 1rem;
+	right: 1rem;
+}
+.hgp-lightbox__zurueck,
+.hgp-lightbox__weiter {
+	top: 50%;
+	transform: translateY(-50%);
+}
+.hgp-lightbox__zurueck {
+	left: 0.75rem;
+}
+.hgp-lightbox__weiter {
+	right: 0.75rem;
+}
+/* Schmal: Blätter-Schaltflächen unten, damit sie das Bild nicht verdecken. */
+@media (max-width: 599px) {
+	.hgp-lightbox__rahmen {
+		padding-bottom: 5.5rem;
+	}
+	.hgp-lightbox__zurueck,
+	.hgp-lightbox__weiter {
+		top: auto;
+		bottom: 1.25rem;
+		transform: none;
+	}
+	.hgp-lightbox__zurueck {
+		left: 1.25rem;
+	}
+	.hgp-lightbox__weiter {
+		right: 1.25rem;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.hgp-lightbox[open] .hgp-lightbox__img {
+		animation: hgp-einblenden 0.2s ease-out;
+	}
+}
+@keyframes hgp-einblenden {
+	from {
+		opacity: 0.4;
+	}
+	to {
+		opacity: 1;
+	}
+}

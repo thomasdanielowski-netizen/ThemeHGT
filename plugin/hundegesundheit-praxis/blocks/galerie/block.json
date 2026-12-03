@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/galerie",
+  "version": "0.6.3",
+  "title": "Galerie",
+  "category": "media",
+  "icon": "format-gallery",
+  "description": "Bilder einer Galerie mit großer Bildansicht. Bilder, Unterschriften und Kategorien pflegen Sie unter „Galerien“.",
+  "keywords": [
+    "Bilder",
+    "Fotos",
+    "Lightbox"
+  ],
+  "textdomain": "hundegesundheit-praxis",
+  "attributes": {
+    "galerie": {
+      "type": "integer",
+      "default": 0
+    },
+    "layout": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "natuerlich",
+        "raster",
+        "reihe",
+        "haupt",
+        "mosaik"
+      ]
+    },
+    "anzahl": {
+      "type": "integer",
+      "default": 0
+    },
+    "filter": {
+      "type": "boolean",
+      "default": true
+    },
+    "unterschriften": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php",
+  "usesContext": [
+    "postId",
+    "postType"
+  ]
+}

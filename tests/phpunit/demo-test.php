@@ -85,7 +85,7 @@ class Demo_Test extends WP_UnitTestCase {
 		( new Demo_Import() )->aktualisieren();
 		$this->assertSame( 'Selbst geschrieben', get_post_field( 'post_content', $ueber ) );
 		$this->assertSame( '90 Minuten', get_post_meta( $angebot, 'hgp_dauer', true ), 'Geänderte Felder bleiben erhalten.' );
-		$this->assertStringContainsString( 'hgt-mosaik', get_post_field( 'post_content', $galerie ) );
+		$this->assertStringContainsString( 'wp:hgp/galerie', get_post_field( 'post_content', $galerie ) );
 	}
 
 	public function test_entfernen_behaelt_bearbeitete() {

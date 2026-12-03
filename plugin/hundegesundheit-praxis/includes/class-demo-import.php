@@ -66,6 +66,9 @@ final class Demo_Import {
 		foreach ( (array) ( $daten['artikel'] ?? array() ) as $artikel ) {
 			$this->angebot_importieren( $artikel, 'post', 'Artikel' );
 		}
+		foreach ( (array) ( $daten['galerien'] ?? array() ) as $galerie ) {
+			$this->galerie_importieren( $galerie );
+		}
 		// Seiten zweimal durchlaufen: zuerst anlegen (IDs/URLs), dann Verweise zwischen Seiten auflösen.
 		foreach ( $daten['seiten'] as $seite ) {
 			$this->seite_anlegen( $seite );
@@ -107,7 +110,7 @@ final class Demo_Import {
 				$this->ids[ 'bild-' . $bild['datei'] ] = $id;
 			}
 		}
-		foreach ( array_merge( $daten['seiten'], $daten['angebote'] ) as $eintrag ) {
+		foreach ( array_merge( $daten['seiten'], $daten['angebote'], (array) ( $daten['galerien'] ?? array() ) ) as $eintrag ) {
 			$id = self::finden( $eintrag['id'] );
 			if ( $id ) {
 				$this->ids[ $eintrag['id'] ] = $id;
@@ -208,7 +211,7 @@ final class Demo_Import {
 		);
 		$navigation = get_posts(
 			array(
-				'post_type'      => array( 'wp_navigation', 'attachment' ),
+				'post_type'      => array( 'wp_navigation', 'attachment', 'hgp_galerie' ),
 				'post_status'    => 'any',
 				'posts_per_page' => -1,
 				'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
@@ -225,7 +228,7 @@ final class Demo_Import {
 				$bericht['behalten'][] = $titel . ' (' . __( 'nach dem Import bearbeitet', 'hundegesundheit-praxis' ) . ')';
 				continue;
 			}
-			if ( 'wp_navigation' === $post->post_type ) {
+			if ( in_array( $post->post_type, array( 'wp_navigation', 'hgp_galerie' ), true ) ) {
 				wp_delete_post( $post->ID, true );
 			} else {
 				wp_trash_post( $post->ID );
@@ -280,9 +283,12 @@ final class Demo_Import {
 	 * @param string $schluessel Demo-Schlüssel.
 	 */
 	public static function finden( string $schluessel ): int {
+		// Ausdrücklich alle Typen der Beispielinhalte: „any“ schließt nicht durchsuchbare Typen
+		// (Galerien, Navigationsmenüs) aus.
+		$typen   = array_values( array_unique( array_merge( array_values( get_post_types( array( 'public' => true ) ) ), array( 'wp_navigation', 'hgp_galerie' ) ) ) );
 		$treffer = get_posts(
 			array(
-				'post_type'      => 'any',
+				'post_type'      => $typen,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'inherit' ),
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
@@ -290,21 +296,9 @@ final class Demo_Import {
 				'meta_value'     => $schluessel, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- einmalige Verwaltungsaktion.
 			)
 		);
-		if ( ! $treffer ) {
-			// Navigationsmenüs sind nicht in „any“ enthalten.
-			$treffer = get_posts(
-				array(
-					'post_type'      => array( 'wp_navigation' ),
-					'post_status'    => 'any',
-					'posts_per_page' => 1,
-					'fields'         => 'ids',
-					'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
-					'meta_value'     => $schluessel, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- einmalige Verwaltungsaktion.
-				)
-			);
-		}
 		return $treffer ? (int) $treffer[0] : 0;
 	}
+
 
 	/**
 	 * Bilder aus demo/bilder/ in die Mediathek übernehmen.
@@ -475,6 +469,57 @@ final class Demo_Import {
 	}
 
 	/**
+	 * Galerie mit Bildern, Unterschriften, Bildkategorien und Fokuspunkten anlegen.
+	 *
+	 * @param array<string, mixed> $galerie Daten.
+	 */
+	private function galerie_importieren( array $galerie ): void {
+		$vorhanden = self::finden( $galerie['id'] );
+		if ( $vorhanden ) {
+			$this->ids[ $galerie['id'] ]      = $vorhanden;
+			$this->bericht['uebersprungen'][] = sprintf( 'Galerie „%s“ (bereits vorhanden)', $galerie['titel'] );
+			return;
+		}
+		$bilder = array();
+		foreach ( $galerie['bilder'] as $eintrag ) {
+			$bild = $this->ids[ 'bild-' . $eintrag['bild'] ] ?? 0;
+			if ( ! $bild ) {
+				continue;
+			}
+			$bilder[] = array(
+				'id'           => $bild,
+				'unterschrift' => (string) ( $eintrag['unterschrift'] ?? '' ),
+			);
+			if ( ! empty( $eintrag['kategorien'] ) ) {
+				wp_set_object_terms( $bild, (array) $eintrag['kategorien'], Galerie_Typ::KATEGORIE, true );
+			}
+			if ( ! empty( $eintrag['fokus'] ) && ! metadata_exists( 'post', $bild, 'hgp_fokus' ) ) {
+				update_post_meta( $bild, 'hgp_fokus', Angebot_Typ::fokus_bereinigen( $eintrag['fokus'] ) );
+			}
+		}
+		$id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => Galerie_Typ::TYP,
+					'post_status'  => 'publish',
+					'post_title'   => $galerie['titel'],
+					'post_content' => Galerie_Typ::VORSCHAU,
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			$this->bericht['fehler'][] = sprintf( 'Galerie „%s“: %s', $galerie['titel'], $id->get_error_message() );
+			return;
+		}
+		update_post_meta( $id, 'hgp_bilder', $bilder );
+		update_post_meta( $id, 'hgp_layout', (string) ( $galerie['layout'] ?? 'natuerlich' ) );
+		$this->markieren( (int) $id, $galerie['id'] );
+		$this->ids[ $galerie['id'] ] = (int) $id;
+		$this->bericht['erstellt'][] = sprintf( 'Galerie „%s“ (%d Bilder)', $galerie['titel'], count( $bilder ) );
+	}
+
+	/**
 	 * Seite (zunächst ohne Inhalt) anlegen, damit Verweise aufgelöst werden können.
 	 *
 	 * @param array<string, mixed> $seite Daten.
@@ -551,9 +596,12 @@ final class Demo_Import {
 	 */
 	private function platzhalter_ersetzen( string $inhalt ): string {
 		return (string) preg_replace_callback(
-			'/%%(bild-id|bild-url|bild-url-large|bild-alt|seite-url):([a-z0-9\-]+)%%/',
+			'/%%(bild-id|bild-url|bild-url-large|bild-alt|seite-url|id):([a-z0-9\-]+)%%/',
 			function ( array $t ): string {
 				[ , $art, $name ] = $t;
+				if ( 'id' === $art ) {
+					return (string) ( $this->ids[ $name ] ?? 0 );
+				}
 				if ( 'seite-url' === $art ) {
 					$id = $this->ids[ $name ] ?? 0;
 					return $id ? (string) get_permalink( $id ) : '';

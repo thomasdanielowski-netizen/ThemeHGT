@@ -1826,6 +1826,67 @@ h3.hgt-merkmal__titel {
 }
 
 /* ---------------------------------------------------------------
+ * Galerie (Ausgabe des Plugin-Blocks hgp/galerie)
+ * ------------------------------------------------------------- */
+.hgp-galerie__link {
+	border-radius: var(--wp--custom--layout--mosaik--radius);
+	background: var(--wp--preset--color--flaeche);
+}
+
+.hgp-galerie__link img {
+	transition: transform 0.6s ease;
+}
+
+.hgp-galerie__link:hover img {
+	transform: scale(1.03);
+}
+
+.hgp-galerie__link:focus-visible {
+	outline: 3px solid var(--hgt-fokus);
+	outline-offset: 3px;
+}
+
+.hgp-galerie__unterschrift {
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.hgp-galerie--mosaik .hgp-galerie__liste {
+	gap: var(--wp--custom--layout--mosaik--luecke);
+	grid-auto-rows: var(--wp--custom--layout--mosaik--zeilenhoehe);
+}
+
+.hgp-galerie--mosaik .hgp-galerie__unterschrift {
+	display: none;
+}
+
+.hgp-galerie__filterknopf {
+	color: var(--wp--preset--color--primaer);
+	border-color: var(--wp--preset--color--primaer);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 600;
+}
+
+.hgp-galerie__filterknopf:hover {
+	background: var(--wp--preset--color--flaeche);
+}
+
+.hgp-galerie__filterknopf[aria-pressed="true"] {
+	color: var(--wp--preset--color--schaltflaeche-text);
+	background: var(--wp--preset--color--primaer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hgp-galerie__link img {
+		transition: none;
+	}
+
+	.hgp-galerie__link:hover img {
+		transform: none;
+	}
+}
+
+/* ---------------------------------------------------------------
  * Hinweise, Hilfsklassen
  * ------------------------------------------------------------- */
 .hgp-hinweis-redaktion {

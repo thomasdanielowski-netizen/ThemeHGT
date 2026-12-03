@@ -74,6 +74,54 @@
 			];
 		},
 		'hgp/einsatzgebiet': null,
+		'hgp/galerie': function ( props ) {
+			var a = props.attributes;
+			var galerien = wp.data.useSelect( function ( select ) {
+				return select( 'core' ).getEntityRecords( 'postType', 'hgp_galerie', { per_page: 50, status: 'publish' } ) || [];
+			}, [] );
+			return [
+				el( c.SelectControl, {
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+					label: __( 'Galerie', 'hundegesundheit-praxis' ),
+					value: String( a.galerie ),
+					options: [ { label: __( 'Erste veröffentlichte Galerie', 'hundegesundheit-praxis' ), value: '0' } ].concat( galerien.map( function ( g ) {
+						return { label: g.title.rendered || '#' + g.id, value: String( g.id ) };
+					} ) ),
+					onChange: function ( wert ) {
+						props.setAttributes( { galerie: parseInt( wert, 10 ) || 0 } );
+					},
+				} ),
+				el( c.SelectControl, {
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+					label: __( 'Layout', 'hundegesundheit-praxis' ),
+					value: a.layout,
+					options: [
+						{ label: __( 'Wie in der Galerie festgelegt', 'hundegesundheit-praxis' ), value: '' },
+						{ label: __( 'Natürlich (ohne Beschnitt)', 'hundegesundheit-praxis' ), value: 'natuerlich' },
+						{ label: __( 'Raster', 'hundegesundheit-praxis' ), value: 'raster' },
+						{ label: __( 'Reihe', 'hundegesundheit-praxis' ), value: 'reihe' },
+						{ label: __( 'Hauptbild mit Vorschaubildern', 'hundegesundheit-praxis' ), value: 'haupt' },
+						{ label: __( 'Mosaik', 'hundegesundheit-praxis' ), value: 'mosaik' },
+					],
+					onChange: function ( wert ) {
+						props.setAttributes( { layout: wert } );
+					},
+				} ),
+				el( c.RangeControl, {
+					label: __( 'Anzahl der Bilder (0 = alle)', 'hundegesundheit-praxis' ),
+					value: a.anzahl,
+					min: 0,
+					max: 24,
+					onChange: function ( wert ) {
+						props.setAttributes( { anzahl: wert || 0 } );
+					},
+				} ),
+				schalter( props, 'filter', __( 'Filter nach Bildkategorien anzeigen', 'hundegesundheit-praxis' ) ),
+				schalter( props, 'unterschriften', __( 'Bildunterschriften anzeigen', 'hundegesundheit-praxis' ) ),
+			];
+		},
 		'hgp/passende-artikel': function ( props ) {
 			return [ ebene( props ) ];
 		},
