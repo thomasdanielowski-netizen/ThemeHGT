@@ -225,13 +225,13 @@
 						},
 					} ),
 					ids.length > 1 && el( 'p', { style: { margin: 0 } }, __( 'In der Mediathek können Sie die Reihenfolge per Ziehen ändern – oder hier mit den Pfeilen.', 'hundegesundheit-praxis' ) ),
-					ohneAlt > 0 && el( c.Notice, { status: 'warning', isDismissible: false }, sprintf( __( '%d Bild(er) ohne Alternativtext.', 'hundegesundheit-praxis' ), ohneAlt ) ),
+					ohneAlt > 0 && el( c.Notice, { status: 'warning', isDismissible: false }, sprintf( /* translators: %d: Anzahl Bilder */ __( '%d Bild(er) ohne Alternativtext.', 'hundegesundheit-praxis' ), ohneAlt ) ),
 					el(
 						'ol',
 						{ style: { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '8px' } },
 						bilder.map( function ( b, i ) {
 							var m = medien[ b.id ];
-							var name = ( m && ( m.alt_text || ( m.title && m.title.raw ) ) ) || sprintf( __( 'Bild %d', 'hundegesundheit-praxis' ), i + 1 );
+							var name = ( m && ( m.alt_text || ( m.title && m.title.raw ) ) ) || sprintf( /* translators: %d: Nummer */ __( 'Bild %d', 'hundegesundheit-praxis' ), i + 1 );
 							return el(
 								'li',
 								{ key: b.id, style: { display: 'grid', gridTemplateColumns: '48px 1fr', gap: '8px', alignItems: 'center' } },
@@ -243,16 +243,16 @@
 									el(
 										'div',
 										{ style: { display: 'flex', gap: '4px', flexWrap: 'wrap' } },
-										el( c.Button, { size: 'small', variant: 'secondary', label: sprintf( __( '%s nach oben', 'hundegesundheit-praxis' ), name ), showTooltip: true, disabled: i === 0, accessibleWhenDisabled: true, onClick: function () {
+										el( c.Button, { size: 'small', variant: 'secondary', label: sprintf( /* translators: %s: Bildname */ __( '%s nach oben', 'hundegesundheit-praxis' ), name ), showTooltip: true, disabled: i === 0, accessibleWhenDisabled: true, onClick: function () {
 											verschieben( i, -1 );
 										} }, '↑' ),
-										el( c.Button, { size: 'small', variant: 'secondary', label: sprintf( __( '%s nach unten', 'hundegesundheit-praxis' ), name ), showTooltip: true, disabled: i === bilder.length - 1, accessibleWhenDisabled: true, onClick: function () {
+										el( c.Button, { size: 'small', variant: 'secondary', label: sprintf( /* translators: %s: Bildname */ __( '%s nach unten', 'hundegesundheit-praxis' ), name ), showTooltip: true, disabled: i === bilder.length - 1, accessibleWhenDisabled: true, onClick: function () {
 											verschieben( i, 1 );
 										} }, '↓' ),
 										el( c.Button, { size: 'small', variant: 'secondary', disabled: ! m, onClick: function () {
 											bearbeiten[ 1 ]( i );
 										} }, __( 'Bearbeiten', 'hundegesundheit-praxis' ) ),
-										el( c.Button, { size: 'small', variant: 'tertiary', isDestructive: true, label: sprintf( __( '%s entfernen', 'hundegesundheit-praxis' ), name ), onClick: function () {
+										el( c.Button, { size: 'small', variant: 'tertiary', isDestructive: true, label: sprintf( /* translators: %s: Bildname */ __( '%s entfernen', 'hundegesundheit-praxis' ), name ), onClick: function () {
 											setzeBilder( bilder.filter( function ( x, j ) {
 												return j !== i;
 											} ) );

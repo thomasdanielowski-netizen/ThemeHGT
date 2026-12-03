@@ -194,6 +194,18 @@ final class Admin_Einstellungen {
 					</tr>
 				</table>
 
+				<h2><?php esc_html_e( 'Beim Löschen des Plugins', 'hundegesundheit-praxis' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Daten', 'hundegesundheit-praxis' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[daten_loeschen_gesendet]" value="1">
+							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[daten_loeschen]" value="1" aria-describedby="hgp-daten-loeschen-hinweis" <?php checked( (bool) $e['daten_loeschen'] ); ?>> <?php esc_html_e( 'Alle Daten des Plugins beim Löschen endgültig entfernen', 'hundegesundheit-praxis' ); ?></label>
+							<p class="description" id="hgp-daten-loeschen-hinweis"><?php esc_html_e( 'Betrifft Angebote, Kurse, Galerien, Anfragen, deren Kategorien, die Rolle „Praxisteam“ und diese Einstellungen. Seiten, Beiträge und Bilder der Mediathek bleiben erhalten. Ohne Haken bleiben alle Daten erhalten; Deaktivieren löscht nie etwas.', 'hundegesundheit-praxis' ); ?></p>
+						</td>
+					</tr>
+				</table>
+
 				<?php submit_button( __( 'Einstellungen speichern', 'hundegesundheit-praxis' ) ); ?>
 			</form>
 

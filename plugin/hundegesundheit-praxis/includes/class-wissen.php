@@ -106,14 +106,13 @@ final class Wissen {
 		if ( ! array_key_exists( 'echt', self::$merker ) ) {
 			self::$merker['echt'] = (bool) get_posts(
 				array(
-					'post__not_in'     => self::standardbeitraege(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- höchstens ein Eintrag.
-					'post_type'        => 'post',
-					'post_status'      => 'publish',
-					'posts_per_page'   => 1,
-					'fields'           => 'ids',
-					'no_found_rows'    => true,
-					'suppress_filters' => true,
-					'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- eine kleine Abfrage je Seitenaufruf.
+					'post__not_in'   => self::standardbeitraege(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- höchstens ein Eintrag.
+					'post_type'      => 'post',
+					'post_status'    => 'publish',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'no_found_rows'  => true,
+					'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- eine kleine Abfrage je Seitenaufruf.
 						array(
 							'key'     => Demo_Import::SCHLUESSEL,
 							'compare' => 'NOT EXISTS',

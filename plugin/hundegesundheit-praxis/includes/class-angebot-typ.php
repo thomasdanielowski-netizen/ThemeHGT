@@ -287,8 +287,11 @@ final class Angebot_Typ {
 		}
 		$betrag = self::betrag_formatieren( $cent );
 		$text   = 'ab' === $art
-			/* translators: %s: Betrag mit Währung */
-			? sprintf( __( 'ab %s', 'hundegesundheit-praxis' ), $betrag )
+			? sprintf(
+				/* translators: %s: Betrag mit Währung */
+				__( 'ab %s', 'hundegesundheit-praxis' ),
+				$betrag
+			)
 			: $betrag;
 		$einheit = trim( (string) get_post_meta( $post_id, 'hgp_preis_einheit', true ) );
 		return '' === $einheit ? $text : $text . ' ' . $einheit;

@@ -1,0 +1,1295 @@
+# Copyright (C) 2026 Hundegesundheit-Projekt
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T19:34:41+00:00\n"
+"Project-Id-Version: Hundegesundheit 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
+"X-Domain: hundegesundheit\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Hundegesundheit"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/thomasdanielowski-netizen/ThemeHGT"
+msgstr ""
+
+#. Description of the theme
+#: style.css:5
+msgid "Block-Theme für Anbieter im Bereich Hundegesundheit, Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse. Drei Designvorlagen (Hell, Klar, Warm) mit zentral einstellbaren Farben. Angebote, Kurse, Galerien und Anfragen verwaltet das Zusatzplugin „Hundegesundheit Praxis“."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Hundegesundheit-Projekt"
+msgstr ""
+
+#: inc/bindings.php:17
+msgid "Urheberrechtshinweis mit aktuellem Jahr"
+msgstr ""
+
+#: inc/bindings.php:24
+msgid "Art des Inhalts (z. B. „Seite“, „Angebot“)"
+msgstr ""
+
+#: inc/class-globale-stile.php:91
+msgid "Die Gestaltungsdaten konnten nicht geladen werden."
+msgstr ""
+
+#: inc/class-globale-stile.php:94
+msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor."
+msgstr ""
+
+#: inc/class-textkarte.php:35
+msgid "Weiß"
+msgstr ""
+
+#: inc/class-textkarte.php:36
+msgid "Helle Karte mit Schatten, die das Foto leicht überlappt."
+msgstr ""
+
+#: inc/class-textkarte.php:39
+msgid "Farbig"
+msgstr ""
+
+#: inc/class-textkarte.php:40
+msgid "Wie „Weiß“, aber in der Farbe „Textkarte im Einstieg“."
+msgstr ""
+
+#: inc/class-textkarte.php:43
+msgid "Transparent"
+msgstr ""
+
+#: inc/class-textkarte.php:44
+msgid "Ohne Kartenfläche. Text und Foto stehen nebeneinander, damit der Text nie auf dem Foto liegt. Die Schriftfarben werden für ausreichenden Kontrast dunkler."
+msgstr ""
+
+#: inc/class-textkarte.php:115
+msgid "Überschrift"
+msgstr ""
+
+#: inc/class-textkarte.php:116
+msgid "Fließtext"
+msgstr ""
+
+#: inc/class-textkarte.php:117
+msgid "Dachzeile und Umriss-Schaltfläche"
+msgstr ""
+
+#: inc/design-seite.php:23
+#: inc/design-seite.php:24
+#: inc/design-seite.php:96
+msgid "Design & Farben"
+msgstr ""
+
+#. translators: %s: Farbwert
+#: inc/design-seite.php:58
+#, php-format
+msgid "Vorlage: %s"
+msgstr ""
+
+#: inc/design-seite.php:60
+msgid "angepasst"
+msgstr ""
+
+#: inc/design-seite.php:99
+msgid "Die Gestaltung wurde gespeichert."
+msgstr ""
+
+#. translators: %s: Name des Designs
+#: inc/design-seite.php:104
+#, php-format
+msgid "Das Design „%s“ ist jetzt aktiv. Inhalte wurden nicht verändert."
+msgstr ""
+
+#: inc/design-seite.php:109
+msgid "Nicht gespeichert:"
+msgstr ""
+
+#: inc/design-seite.php:110
+msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Damit nichts unbemerkt überschrieben wird, prüfen Sie bitte den aktuellen Stand und speichern Sie erneut."
+msgstr ""
+
+#: inc/design-seite.php:113
+msgid "Ihre Eingabe"
+msgstr ""
+
+#: inc/design-seite.php:113
+msgid "Aktueller Stand"
+msgstr ""
+
+#: inc/design-seite.php:115
+#: inc/design-seite.php:154
+msgid "Design"
+msgstr ""
+
+#: inc/design-seite.php:116
+#: inc/design-seite.php:221
+#: inc/design-seite.php:224
+msgid "Textkarte"
+msgstr ""
+
+#: inc/design-seite.php:117
+#: inc/design-seite.php:239
+msgid "Farbe der Karte"
+msgstr ""
+
+#: inc/design-seite.php:125
+msgid "Das Formular zeigt unten Ihre Eingabe. Speichern übernimmt sie; Neu laden verwirft sie."
+msgstr ""
+
+#: inc/design-seite.php:126
+msgid "Aktuellen Stand neu laden"
+msgstr ""
+
+#: inc/design-seite.php:130
+msgid "Die Gestaltung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: inc/design-seite.php:133
+msgid "Diese Einstellungen gelten für die ganze Website. Sie werden an derselben Stelle gespeichert wie die Stile im Website-Editor; Seiteninhalte werden nicht verändert."
+msgstr ""
+
+#. translators: 1: Datum und Uhrzeit, 2: Name
+#: inc/design-seite.php:139
+#, php-format
+msgid "Zuletzt geändert am %1$s von %2$s."
+msgstr ""
+
+#. translators: %s: Datum und Uhrzeit
+#: inc/design-seite.php:142
+#, php-format
+msgid "Zuletzt geändert am %s."
+msgstr ""
+
+#: inc/design-seite.php:155
+msgid "Das Design bestimmt Farben, Schriften und die Anordnung von Bildern und Text. Beim Wechsel bleiben alle Inhalte unverändert. Ihre angepassten Farben des bisherigen Designs werden gemerkt."
+msgstr ""
+
+#: inc/design-seite.php:157
+msgid "Design wählen"
+msgstr ""
+
+#: inc/design-seite.php:164
+msgid "aktiv"
+msgstr ""
+
+#. translators: %d: Anzahl Farben
+#: inc/design-seite.php:173
+#, php-format
+msgid "Gespeichert: %d angepasste Farbe."
+msgid_plural "Gespeichert: %d angepasste Farben."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/design-seite.php:182
+msgid "Meine gespeicherten Farben für dieses Design verwenden (falls vorhanden)"
+msgstr ""
+
+#: inc/design-seite.php:186
+msgid "Wählen Sie ein anderes Design, wird beim Speichern nur das Design gewechselt. Farben und Textkarte können Sie danach anpassen."
+msgstr ""
+
+#: inc/design-seite.php:189
+msgid "Farben"
+msgstr ""
+
+#: inc/design-seite.php:190
+msgid "Die wichtigsten Farben des aktiven Designs. Alle Farben finden Sie auch im Website-Editor unter Stile → Farben → Palette."
+msgstr ""
+
+#: inc/design-seite.php:200
+msgid "Bitte prüfen Sie die Lesbarkeit:"
+msgstr ""
+
+#: inc/design-seite.php:209
+msgid "Vorlagenfarben wiederherstellen"
+msgstr ""
+
+#: inc/design-seite.php:211
+msgid "Gespeicherte Farben wiederherstellen"
+msgstr ""
+
+#: inc/design-seite.php:215
+msgid "Für dieses Design sind Farben gespeichert, die Sie früher angepasst hatten (zum Beispiel vor einem Designwechsel im Website-Editor)."
+msgstr ""
+
+#: inc/design-seite.php:218
+msgid "Einstieg auf der Startseite"
+msgstr ""
+
+#: inc/design-seite.php:235
+msgid "Jedes Design bringt eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent)."
+msgstr ""
+
+#: inc/design-seite.php:242
+msgid "Wird bei der Variante „Farbig“ verwendet. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“)."
+msgstr ""
+
+#: inc/design-seite.php:246
+msgid "Lesbarkeit"
+msgstr ""
+
+#: inc/design-seite.php:254
+msgid "Änderungen speichern"
+msgstr ""
+
+#: inc/design-seite.php:274
+msgid "gut lesbar"
+msgstr ""
+
+#: inc/design-seite.php:274
+msgid "zu wenig Kontrast (mindestens 4,5 : 1)"
+msgstr ""
+
+#: inc/design-seite.php:278
+msgid "Die Werte beziehen sich auf die angezeigte Auswahl und werden nach dem Speichern aktualisiert."
+msgstr ""
+
+#: inc/design-seite.php:286
+msgid "Sie dürfen die Gestaltung nicht ändern."
+msgstr ""
+
+#: inc/schnittstelle.php:33
+msgid "Hauptfarbe (Schaltflächen, Links)"
+msgstr ""
+
+#: inc/schnittstelle.php:34
+msgid "Hauptfarbe bei Berührung"
+msgstr ""
+
+#: inc/schnittstelle.php:35
+msgid "Akzentfarbe (Linien, Haken)"
+msgstr ""
+
+#: inc/schnittstelle.php:36
+msgid "Akzentfläche (z. B. hinter dem Einstieg)"
+msgstr ""
+
+#: inc/schnittstelle.php:37
+msgid "Helle Abschnittsfläche"
+msgstr ""
+
+#: inc/schnittstelle.php:90
+msgid "Dieses Design gibt es nicht."
+msgstr ""
+
+#: inc/schnittstelle.php:104
+msgid "Für dieses Design sind keine Farben gespeichert."
+msgstr ""
+
+#: inc/schnittstelle.php:194
+msgid "Schrift auf Schaltflächen"
+msgstr ""
+
+#: inc/schnittstelle.php:195
+msgid "Links auf hellem Hintergrund"
+msgstr ""
+
+#: inc/schnittstelle.php:196
+msgid "Schaltflächen bei Berührung"
+msgstr ""
+
+#: inc/schnittstelle.php:197
+msgid "Überschriften auf der Akzentfläche"
+msgstr ""
+
+#: inc/schnittstelle.php:198
+msgid "Text auf der Abschnittsfläche"
+msgstr ""
+
+#: inc/schnittstelle.php:199
+msgid "Akzentlinien und Haken"
+msgstr ""
+
+#. translators: 1: Bereich, 2: Kontrast, 3: Mindestwert
+#: inc/schnittstelle.php:206
+#, php-format
+msgid "%1$s: Kontrast %2$s : 1 (mindestens %3$s : 1 empfohlen)."
+msgstr ""
+
+#: inc/setup.php:46
+msgid "Hundegesundheit – Abschnitte"
+msgstr ""
+
+#: inc/setup.php:47
+msgid "Fertig gestaltete Abschnitte. Texte und Bilder sind bearbeitbar, Layout und Abstände geschützt."
+msgstr ""
+
+#: inc/setup.php:53
+msgid "Hundegesundheit – Ganze Seiten"
+msgstr ""
+
+#: inc/setup.php:62
+msgid "Abschnittsfläche"
+msgstr ""
+
+#: inc/setup.php:69
+msgid "Akzentfläche"
+msgstr ""
+
+#: inc/setup.php:76
+msgid "Kontrastfläche"
+msgstr ""
+
+#: inc/setup.php:83
+msgid "Textlink"
+msgstr ""
+
+#: patterns/ablauf.php:3
+msgctxt "Pattern title"
+msgid "Ablauf in drei Schritten"
+msgstr ""
+
+#: patterns/ablauf.php:8
+msgctxt "Pattern description"
+msgid "Abschnittskopf und drei nummerierte Schritte. Die Nummern entstehen automatisch."
+msgstr ""
+
+#: patterns/ablauf.php:16
+msgid "Kennenlernen"
+msgstr ""
+
+#: patterns/ablauf.php:16
+msgid "Im ersten Gespräch erzählen Sie mir von Ihrem Hund, seinem Alltag und Ihren Zielen."
+msgstr ""
+
+#: patterns/ablauf.php:17
+msgid "Einschätzen und planen"
+msgstr ""
+
+#: patterns/ablauf.php:17
+msgid "Gemeinsam schauen wir auf Bewegung, Fütterung und Gewohnheiten. Daraus entsteht ein Plan, der zu Ihnen beiden passt."
+msgstr ""
+
+#: patterns/ablauf.php:18
+msgid "Umsetzen und begleiten"
+msgstr ""
+
+#: patterns/ablauf.php:18
+msgid "Sie erhalten klare Anleitungen für zu Hause. Auf Wunsch begleite ich Sie bei den nächsten Schritten."
+msgstr ""
+
+#: patterns/ablauf.php:21
+msgid "Ablauf"
+msgstr ""
+
+#: patterns/ablauf.php:24
+msgid "So arbeiten wir zusammen"
+msgstr ""
+
+#: patterns/ablauf.php:28
+msgid "In drei Schritten zum passenden Plan"
+msgstr ""
+
+#: patterns/angebote.php:3
+msgctxt "Pattern title"
+msgid "Angebote als Karten"
+msgstr ""
+
+#: patterns/angebote.php:8
+msgctxt "Pattern description"
+msgid "Abschnittskopf und die aktiven Angebote aus dem Plugin „Hundegesundheit Praxis“. Ohne Plugin oder ohne veröffentlichte Angebote wird der Abschnitt nicht angezeigt."
+msgstr ""
+
+#: patterns/angebote.php:15
+#: patterns/angebote.php:18
+#: patterns/vorlage-angebot.php:45
+msgid "Angebote"
+msgstr ""
+
+#: patterns/angebote.php:22
+msgid "Was Ihrem Hund guttut"
+msgstr ""
+
+#: patterns/angebote.php:26
+msgid "Von der ersten Bewegungseinschätzung bis zum passenden Futterplan – wählen Sie das Angebot, das zu Ihrem Hund und Ihrem Alltag passt."
+msgstr ""
+
+#: patterns/angebote.php:34
+msgid "Alle Angebote im Überblick"
+msgstr ""
+
+#: patterns/artikel-raster.php:3
+msgctxt "Pattern title"
+msgid "Artikel als Karten"
+msgstr ""
+
+#: patterns/artikel-raster.php:7
+msgctxt "Pattern description"
+msgid "Die neuesten Beiträge als Karten (Bild, Kategorie, Titel, Auszug)."
+msgstr ""
+
+#: patterns/einstieg.php:3
+msgctxt "Pattern title"
+msgid "Einstieg mit großem Foto"
+msgstr ""
+
+#: patterns/einstieg.php:8
+msgctxt "Pattern description"
+msgid "Großes Foto mit Dachzeile, Hauptüberschrift, Einleitung und zwei Schaltflächen. Die Bildanordnung richtet sich nach der Designvorlage."
+msgstr ""
+
+#: patterns/einstieg.php:15
+msgid "Einstieg"
+msgstr ""
+
+#: patterns/einstieg.php:23
+msgid "Hundegesundheit & Bewegung"
+msgstr ""
+
+#: patterns/einstieg.php:27
+msgid "Gesund in Bewegung – ein ganzes Hundeleben lang"
+msgstr ""
+
+#: patterns/einstieg.php:31
+msgid "Gesundheitstraining, Ernährungsberatung und Seniorenfitness für Ihren Hund: individuell geplant, verständlich erklärt und mit Freude im Alltag umgesetzt."
+msgstr ""
+
+#: patterns/einstieg.php:36
+msgid "Angebote entdecken"
+msgstr ""
+
+#: patterns/einstieg.php:40
+#: patterns/fehlerseite.php:36
+#: patterns/vorlage-suche.php:55
+msgid "Kontakt aufnehmen"
+msgstr ""
+
+#: patterns/faq.php:3
+msgctxt "Pattern title"
+msgid "Häufige Fragen"
+msgstr ""
+
+#: patterns/faq.php:8
+msgctxt "Pattern description"
+msgid "Fragen und Antworten zum Aufklappen. Funktioniert ohne JavaScript und mit Tastatur."
+msgstr ""
+
+#: patterns/faq.php:16
+msgid "Ist meine Anfrage verbindlich?"
+msgstr ""
+
+#: patterns/faq.php:16
+msgid "Nein. Ihre Anfrage ist unverbindlich. Wir klären gemeinsam, ob und wie es weitergeht."
+msgstr ""
+
+#: patterns/faq.php:17
+msgid "Wie schnell erhalte ich eine Antwort?"
+msgstr ""
+
+#: patterns/faq.php:17
+msgid "So bald wie möglich. Wenn es eilt, rufen Sie am besten an."
+msgstr ""
+
+#: patterns/faq.php:18
+msgid "Was sollte ich vorbereiten?"
+msgstr ""
+
+#: patterns/faq.php:18
+msgid "Notieren Sie kurz, was Ihnen an Ihrem Hund aufgefallen ist und welche Fragen Sie haben. Unterlagen von Ihrer Tierarztpraxis können hilfreich sein."
+msgstr ""
+
+#: patterns/faq.php:21
+#: patterns/faq.php:29
+msgid "Häufige Fragen"
+msgstr ""
+
+#: patterns/faq.php:25
+#: patterns/wissen-teaser.php:22
+msgid "Gut zu wissen"
+msgstr ""
+
+#: patterns/fehlerseite.php:3
+msgctxt "Pattern title"
+msgid "Fehlerseite (nicht gefunden)"
+msgstr ""
+
+#: patterns/fehlerseite.php:16
+msgid "Seite nicht gefunden"
+msgstr ""
+
+#: patterns/fehlerseite.php:20
+msgid "Diese Seite gibt es leider nicht (mehr)."
+msgstr ""
+
+#: patterns/fehlerseite.php:24
+msgid "Vielleicht hilft Ihnen die Suche weiter – oder Sie nehmen direkt Kontakt auf."
+msgstr ""
+
+#: patterns/fehlerseite.php:28
+#: patterns/vorlage-suche.php:22
+msgid "Webseite durchsuchen"
+msgstr ""
+
+#: patterns/fehlerseite.php:28
+#: patterns/vorlage-suche.php:22
+msgid "Suchen"
+msgstr ""
+
+#: patterns/fehlerseite.php:32
+msgid "Zu den Angeboten"
+msgstr ""
+
+#: patterns/fussbereich.php:3
+msgctxt "Pattern title"
+msgid "Fußbereich"
+msgstr ""
+
+#: patterns/fussbereich.php:28
+msgctxt "Überschrift im Fußbereich"
+msgid "Kontakt"
+msgstr ""
+
+#: patterns/fussbereich.php:41
+msgctxt "Link im Fußbereich"
+msgid "Anfrageformular"
+msgstr ""
+
+#: patterns/fussbereich.php:48
+msgctxt "Überschrift im Fußbereich"
+msgid "Rechtliches"
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:3
+msgctxt "Pattern title"
+msgid "Galerieausschnitt (Bild-Mosaik)"
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:8
+msgctxt "Pattern description"
+msgid "Fünf Bilder in einem Mosaik mit Verweis zur Galerie. Ohne Bilder wird der Abschnitt nicht angezeigt."
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:15
+msgid "Galerieausschnitt"
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:18
+msgid "Einblicke"
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:22
+msgid "Momente aus dem Hundealltag"
+msgstr ""
+
+#: patterns/galerie-ausschnitt.php:38
+msgid "Zur Galerie"
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:3
+msgctxt "Pattern title"
+msgid "Kontakt-Aufruf"
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:8
+msgctxt "Pattern description"
+msgid "Auffälliger Abschluss mit Anfrage-Schaltfläche, Telefon und E-Mail aus den Plugin-Einstellungen. Nicht hinterlegte Kontaktwege entfallen."
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:15
+msgid "Kontakt-Aufruf"
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:19
+msgid "Sie möchten mehr erfahren?"
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:23
+msgid "Erzählen Sie mir von Ihrem Hund. Ich melde mich so bald wie möglich bei Ihnen."
+msgstr ""
+
+#: patterns/kontakt-aufruf.php:29
+#: patterns/kontakt-bereich.php:19
+msgid "Anfrage stellen"
+msgstr ""
+
+#: patterns/kontakt-bereich.php:3
+msgctxt "Pattern title"
+msgid "Kontaktbereich mit Formular"
+msgstr ""
+
+#: patterns/kontakt-bereich.php:8
+msgctxt "Pattern description"
+msgid "Anfrageformular und direkte Kontaktwege nebeneinander. Ohne Plugin entfällt der Bereich."
+msgstr ""
+
+#: patterns/kontakt-bereich.php:15
+msgid "Kontaktbereich"
+msgstr ""
+
+#: patterns/kontakt-bereich.php:27
+msgid "Direkter Kontakt"
+msgstr ""
+
+#: patterns/kopfbereich.php:3
+msgctxt "Pattern title"
+msgid "Kopfbereich"
+msgstr ""
+
+#: patterns/kopfbereich.php:30
+msgctxt "Schaltfläche im Kopfbereich"
+msgid "Anfrage stellen"
+msgstr ""
+
+#: patterns/kurse.php:3
+msgctxt "Pattern title"
+msgid "Kurse mit kommenden Terminen"
+msgstr ""
+
+#: patterns/kurse.php:8
+msgctxt "Pattern description"
+msgid "Abschnittskopf und Kurse mit kommenden Terminen. Ohne Plugin oder ohne kommende Termine wird der Abschnitt nicht angezeigt."
+msgstr ""
+
+#: patterns/kurse.php:15
+#: patterns/kurse.php:18
+msgid "Kurse"
+msgstr ""
+
+#: patterns/kurse.php:22
+msgid "Gemeinsam lernen"
+msgstr ""
+
+#: patterns/kurse.php:30
+msgid "Alle Kurse und Termine"
+msgstr ""
+
+#: patterns/merkmale.php:3
+msgctxt "Pattern title"
+msgid "Drei Merkmale"
+msgstr ""
+
+#: patterns/merkmale.php:8
+msgctxt "Pattern description"
+msgid "Drei kurze Aussagen zur Arbeitsweise, z. B. direkt unter dem Einstieg."
+msgstr ""
+
+#: patterns/merkmale.php:16
+msgid "Individuell"
+msgstr ""
+
+#: patterns/merkmale.php:16
+msgid "Jeder Plan richtet sich nach Alter, Konstitution und Alltag Ihres Hundes."
+msgstr ""
+
+#: patterns/merkmale.php:17
+msgid "Verständlich"
+msgstr ""
+
+#: patterns/merkmale.php:17
+msgid "Sie erfahren, warum eine Übung oder Futterumstellung sinnvoll ist – und wie Sie sie umsetzen."
+msgstr ""
+
+#: patterns/merkmale.php:18
+msgid "Alltagstauglich"
+msgstr ""
+
+#: patterns/merkmale.php:18
+msgid "Kleine, machbare Schritte statt komplizierter Programme."
+msgstr ""
+
+#: patterns/merkmale.php:21
+msgid "Merkmale"
+msgstr ""
+
+#: patterns/preise.php:3
+msgctxt "Pattern title"
+msgid "Preise im Überblick"
+msgstr ""
+
+#: patterns/preise.php:8
+msgctxt "Pattern description"
+msgid "Tabelle aller aktiven Angebote mit Dauer und Preis. Ohne Plugin oder ohne Angebote mit Preis oder Dauer wird der Abschnitt nicht angezeigt."
+msgstr ""
+
+#: patterns/preise.php:15
+#: patterns/preise.php:19
+msgid "Preise"
+msgstr ""
+
+#: patterns/preise.php:23
+msgid "Dauer und Preise im Überblick"
+msgstr ""
+
+#: patterns/preise.php:27
+msgid "Alle Angaben auf einen Blick. Fragen Sie gern nach, wenn Sie unsicher sind, welches Angebot passt."
+msgstr ""
+
+#: patterns/seite-startseite.php:3
+msgctxt "Pattern title"
+msgid "Startseite (vollständig)"
+msgstr ""
+
+#: patterns/seite-startseite.php:9
+msgctxt "Pattern description"
+msgid "Komplette Startseite aus Einstieg, Merkmalen, Angeboten, Vorstellung, Ablauf, Galerieausschnitt und Kontakt-Aufruf."
+msgstr ""
+
+#: patterns/seitenkopf.php:3
+msgctxt "Pattern title"
+msgid "Seitenkopf"
+msgstr ""
+
+#: patterns/seitenkopf.php:8
+msgctxt "Pattern description"
+msgid "Dachzeile, Seitenüberschrift und Einleitung am Anfang einer Seite."
+msgstr ""
+
+#: patterns/seitenkopf.php:15
+msgid "Seitenkopf"
+msgstr ""
+
+#: patterns/seitenkopf.php:18
+msgid "Dachzeile"
+msgstr ""
+
+#: patterns/seitenkopf.php:22
+msgid "Überschrift der Seite"
+msgstr ""
+
+#: patterns/seitenkopf.php:26
+msgid "Ein bis zwei Sätze, worum es auf dieser Seite geht."
+msgstr ""
+
+#: patterns/ueber-mich.php:3
+msgctxt "Pattern title"
+msgid "Über mich – Bild und Text"
+msgstr ""
+
+#: patterns/ueber-mich.php:8
+msgctxt "Pattern description"
+msgid "Persönliche Vorstellung mit Hochformat-Foto. Ergänzen Sie Ihren Werdegang mit eigenen, zutreffenden Angaben."
+msgstr ""
+
+#: patterns/ueber-mich.php:15
+#: patterns/ueber-mich.php:23
+msgid "Über mich"
+msgstr ""
+
+#: patterns/ueber-mich.php:27
+msgid "Mit Ruhe, Wissen und viel Gefühl für Hunde"
+msgstr ""
+
+#: patterns/ueber-mich.php:31
+msgid "Hunde zeigen uns jeden Tag, was ihnen guttut – wenn wir genau hinsehen. In meiner Arbeit verbinde ich Bewegung, Ernährung und Achtsamkeit zu einem Plan, der zu Ihrem Hund passt."
+msgstr ""
+
+#: patterns/ueber-mich.php:35
+msgid "Ich nehme mir Zeit für Ihre Fragen und begleite Sie Schritt für Schritt – vom ersten Kennenlernen bis zu dem Moment, in dem die neuen Routinen ganz selbstverständlich zum Alltag gehören."
+msgstr ""
+
+#: patterns/ueber-mich.php:40
+msgid "Mehr über mich"
+msgstr ""
+
+#: patterns/vorlage-angebot.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Einzelnes Angebot"
+msgstr ""
+
+#: patterns/vorlage-angebot.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für die Seite eines Angebots. Kopf mit Fakten und Bild, Inhalt mit Ablauf und Leistungsumfang, weitere Angebote, Kontakt-Aufruf."
+msgstr ""
+
+#: patterns/vorlage-angebot.php:18
+msgid "Angebot"
+msgstr ""
+
+#: patterns/vorlage-angebot.php:49
+msgid "Das könnte Sie auch interessieren"
+msgstr ""
+
+#: patterns/vorlage-angebot.php:59
+#: patterns/vorlage-artikelliste.php:17
+#: patterns/wissen-teaser.php:15
+#: patterns/wissen-teaser.php:18
+msgid "Wissen"
+msgstr ""
+
+#: patterns/vorlage-angebot.php:63
+msgid "Zum Weiterlesen"
+msgstr ""
+
+#: patterns/vorlage-angebote.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Angebotsübersicht"
+msgstr ""
+
+#: patterns/vorlage-angebote.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für die Übersicht aller Angebote: Seitenkopf, Karten, Preise, Kontakt-Aufruf."
+msgstr ""
+
+#: patterns/vorlage-angebote.php:17
+msgid "Überblick"
+msgstr ""
+
+#: patterns/vorlage-angebote.php:25
+msgid "Wählen Sie ein Angebot, um mehr über Ablauf, Dauer und Preis zu erfahren."
+msgstr ""
+
+#: patterns/vorlage-artikel.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Einzelner Artikel"
+msgstr ""
+
+#: patterns/vorlage-artikel.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für einen Artikel: Kopf, Bild, Text in Lesebreite, passende Angebote, Kontakt-Aufruf."
+msgstr ""
+
+#: patterns/vorlage-artikel.php:35
+msgid "Passende Angebote"
+msgstr ""
+
+#: patterns/vorlage-artikel.php:39
+msgid "Unterstützung für Ihren Hund"
+msgstr ""
+
+#: patterns/vorlage-artikelliste.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Artikelliste"
+msgstr ""
+
+#: patterns/vorlage-artikelliste.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlagen für Beitragsübersicht und Archive (Kategorie, Schlagwort, Datum)."
+msgstr ""
+
+#: patterns/vorlage-artikelliste.php:43
+msgid "Neuere"
+msgstr ""
+
+#: patterns/vorlage-artikelliste.php:47
+msgid "Ältere"
+msgstr ""
+
+#: patterns/vorlage-artikelliste.php:52
+msgid "Hier gibt es noch keine Artikel."
+msgstr ""
+
+#: patterns/vorlage-kurs.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Einzelner Kurs"
+msgstr ""
+
+#: patterns/vorlage-kurs.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für die Seite eines Kurses: Kopf mit Fakten und Bild, Beschreibung und Termine."
+msgstr ""
+
+#: patterns/vorlage-kurs.php:18
+msgid "Kurs"
+msgstr ""
+
+#: patterns/vorlage-kurse.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Kursübersicht"
+msgstr ""
+
+#: patterns/vorlage-kurse.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für die Übersicht aller Kurse mit kommenden Terminen."
+msgstr ""
+
+#: patterns/vorlage-kurse.php:17
+msgid "Termine"
+msgstr ""
+
+#: patterns/vorlage-kurse.php:23
+msgid "Kurse und Workshops mit festen Terminen. Eine Anfrage ist noch keine verbindliche Anmeldung."
+msgstr ""
+
+#: patterns/vorlage-kurse.php:29
+msgid "Derzeit sind keine Termine geplant. Fragen Sie gern nach – neue Termine werden hier veröffentlicht."
+msgstr ""
+
+#: patterns/vorlage-suche.php:3
+msgctxt "Pattern title"
+msgid "Vorlage: Suchergebnisse"
+msgstr ""
+
+#: patterns/vorlage-suche.php:7
+msgctxt "Pattern description"
+msgid "Inhalt der Vorlage für Suchergebnisse mit Typkennzeichnung."
+msgstr ""
+
+#: patterns/vorlage-suche.php:17
+msgid "Suche"
+msgstr ""
+
+#: patterns/vorlage-suche.php:41
+msgid "Vorherige"
+msgstr ""
+
+#: patterns/vorlage-suche.php:45
+msgid "Nächste"
+msgstr ""
+
+#: patterns/vorlage-suche.php:50
+msgid "Zu Ihrer Suche wurde leider nichts gefunden. Versuchen Sie einen anderen Begriff oder nehmen Sie direkt Kontakt auf."
+msgstr ""
+
+#: patterns/wissen-teaser.php:3
+msgctxt "Pattern title"
+msgid "Neues aus dem Wissensbereich"
+msgstr ""
+
+#: patterns/wissen-teaser.php:8
+msgctxt "Pattern description"
+msgid "Die drei neuesten Artikel. Der Abschnitt erscheint erst, wenn ein echter Artikel veröffentlicht ist."
+msgstr ""
+
+#: patterns/wissen-teaser.php:30
+msgid "Alle Artikel"
+msgstr ""
+
+#: patterns/zitat.php:3
+msgctxt "Pattern title"
+msgid "Leitsatz"
+msgstr ""
+
+#: patterns/zitat.php:8
+msgctxt "Pattern description"
+msgid "Ein persönlicher Leitsatz, groß gesetzt. Bitte keine erfundenen Kundenstimmen verwenden."
+msgstr ""
+
+#: patterns/zitat.php:15
+msgid "Leitsatz"
+msgstr ""
+
+#: patterns/zitat.php:18
+msgid "Jeder Hund bringt seine eigene Geschichte mit. Ich höre zu, schaue genau hin – und suche gemeinsam mit Ihnen den Weg, der zu Ihnen beiden passt."
+msgstr ""
+
+#: theme.json
+#: styles/klar.json
+msgctxt "Style variation name"
+msgid "Klar"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Hintergrund"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Abschnittsfläche"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Akzentfläche (Salbei)"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Kontrastfläche"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Überschriften"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Fließtext"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Gedämpfter Text"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Text auf Kontrastfläche"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Hauptfarbe (Schaltflächen, Links)"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Hauptfarbe bei Berührung"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Akzentfarbe"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Schrift auf Schaltflächen"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Kartenhintergrund"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Textkarte im Einstieg (Variante „Farbig“)"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Rahmen und Linien"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Kopfbereich Hintergrund"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Kopfbereich Text"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Fußbereich Hintergrund"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Fußbereich Text"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Fokusrahmen"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Warnung und Fehler"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Fließtext (Inter)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Überschriften (Inter)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Klein"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Mittel"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Sehr groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Riesig"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XXS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XXL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XXXL"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Shadow name"
+msgid "Karte"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Shadow name"
+msgid "Schwebend"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Kopfbereich"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Fußbereich"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Volle Breite ohne Seitentitel"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Rechtlicher Text (schmale Spalte)"
+msgstr ""
+
+#: styles/hell.json
+msgctxt "Style variation name"
+msgid "Hell"
+msgstr ""
+
+#: styles/hell.json
+msgctxt "Style variation description"
+msgid "Luftig und ruhig: viel Weißraum, Graublau und ein großes Foto über die volle Breite."
+msgstr ""
+
+#: styles/hell.json
+msgctxt "Color name"
+msgid "Akzentfläche (Graublau)"
+msgstr ""
+
+#: styles/hell.json
+msgctxt "Font family name"
+msgid "Fließtext (Source Sans 3)"
+msgstr ""
+
+#: styles/hell.json
+msgctxt "Font family name"
+msgid "Überschriften (Fraunces)"
+msgstr ""
+
+#: styles/klar.json
+msgctxt "Style variation description"
+msgid "Modern, sachlich und übersichtlich: Petrol, Salbeigrün und helle graugrüne Karten."
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Style variation name"
+msgid "Warm"
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Style variation description"
+msgid "Freundlich und weich: Cremeweiß, Sand und gedecktes Grün mit runden, organischen Formen."
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Akzentfläche (Sand)"
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Font family name"
+msgid "Fließtext (Nunito Sans)"
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Font family name"
+msgid "Überschriften (Nunito)"
+msgstr ""

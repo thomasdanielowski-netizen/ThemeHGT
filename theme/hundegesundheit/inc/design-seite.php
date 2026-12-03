@@ -168,8 +168,9 @@ function hgt_design_seite(): void {
 								<?php echo esc_html( $design['beschreibung'] ); ?>
 								<?php if ( ! empty( $design['gespeicherte_farben'] ) ) : ?>
 									<?php
+									$anzahl = count( (array) $design['gespeicherte_farben'] );
 									/* translators: %d: Anzahl Farben */
-									echo esc_html( sprintf( _n( 'Gespeichert: %d angepasste Farbe.', 'Gespeichert: %d angepasste Farben.', count( $design['gespeicherte_farben'] ), 'hundegesundheit' ), count( $design['gespeicherte_farben'] ) ) );
+									echo esc_html( sprintf( _n( 'Gespeichert: %d angepasste Farbe.', 'Gespeichert: %d angepasste Farben.', $anzahl, 'hundegesundheit' ), $anzahl ) );
 									?>
 								<?php endif; ?>
 							</span>

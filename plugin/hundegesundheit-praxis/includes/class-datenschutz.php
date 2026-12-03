@@ -162,8 +162,11 @@ final class Datenschutz {
 			. '<p>' . esc_html__( 'Wenn Sie uns über das Anfrageformular kontaktieren, speichern wir Ihren Namen, Ihre E-Mail-Adresse, optional Ihre Telefonnummer, das gewählte Thema und Ihre Nachricht, um Ihre Anfrage zu beantworten. Ihre IP-Adresse wird nicht gespeichert; zum Schutz vor Missbrauch wird sie für kurze Zeit nur in nicht umkehrbar verschlüsselter Form verwendet.', 'hundegesundheit-praxis' ) . '</p>'
 			. '<p>' . esc_html(
 				$tage > 0
-					/* translators: %d: Tage */
-					? sprintf( __( 'Erledigte Anfragen werden nach %d Tagen automatisch gelöscht.', 'hundegesundheit-praxis' ), $tage )
+					? sprintf(
+						/* translators: %d: Tage */
+						__( 'Erledigte Anfragen werden nach %d Tagen automatisch gelöscht.', 'hundegesundheit-praxis' ),
+						$tage
+					)
 					: __( 'Anfragen werden gelöscht, sobald sie für die Bearbeitung nicht mehr benötigt werden.', 'hundegesundheit-praxis' )
 			) . '</p>';
 		wp_add_privacy_policy_content( __( 'Hundegesundheit Praxis', 'hundegesundheit-praxis' ), wp_kses_post( $text ) );

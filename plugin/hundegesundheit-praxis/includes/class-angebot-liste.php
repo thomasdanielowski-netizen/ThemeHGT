@@ -65,11 +65,14 @@ final class Angebot_Liste {
 					? '<strong>' . esc_html__( 'Aktiv', 'hundegesundheit-praxis' ) . '</strong>'
 					: esc_html__( 'Inaktiv', 'hundegesundheit-praxis' );
 				if ( current_user_can( 'edit_post', $post_id ) && current_user_can( get_post_type_object( Angebot_Typ::TYP )->cap->publish_posts ) ) {
+					/* translators: %s: Titel des Angebots */
+					$aus = __( '„%s“ deaktivieren', 'hundegesundheit-praxis' );
+					/* translators: %s: Titel des Angebots */
+					$ein = __( '„%s“ aktivieren', 'hundegesundheit-praxis' );
 					printf(
 						'<br><a href="%1$s" aria-label="%2$s">%3$s</a>',
 						esc_url( self::aktion_url( 'hgp_angebot_aktiv', $post_id ) ),
-						/* translators: %s: Titel des Angebots */
-						esc_attr( sprintf( $aktiv ? __( '„%s“ deaktivieren', 'hundegesundheit-praxis' ) : __( '„%s“ aktivieren', 'hundegesundheit-praxis' ), $titel ) ),
+						esc_attr( sprintf( $aktiv ? $aus : $ein, $titel ) ),
 						$aktiv ? esc_html__( 'Deaktivieren', 'hundegesundheit-praxis' ) : esc_html__( 'Aktivieren', 'hundegesundheit-praxis' )
 					);
 				}

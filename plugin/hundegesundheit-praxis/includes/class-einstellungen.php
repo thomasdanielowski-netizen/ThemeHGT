@@ -44,6 +44,7 @@ final class Einstellungen {
 			'wissen_seite'        => 0,
 			'datenschutz_text'    => '',
 			'datenschutz_pflicht' => false,
+			'daten_loeschen'      => false,
 		);
 	}
 
@@ -130,7 +131,7 @@ final class Einstellungen {
 			}
 		}
 		// Kontrollkästchen: Formulare senden ein verstecktes Feld „…_gesendet“ mit.
-		foreach ( array( 'testmodus', 'datenschutz_pflicht' ) as $feld ) {
+		foreach ( array( 'testmodus', 'datenschutz_pflicht', 'daten_loeschen' ) as $feld ) {
 			if ( isset( $eingabe[ $feld ] ) ) {
 				$werte[ $feld ] = rest_sanitize_boolean( $eingabe[ $feld ] );
 			} elseif ( isset( $eingabe[ $feld . '_gesendet' ] ) ) {
