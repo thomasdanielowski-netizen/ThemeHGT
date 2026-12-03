@@ -53,4 +53,18 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:hgp/angebote {"anzahl":3,"ohneAktuelles":true,"align":"wide"} /--></section>
 <!-- /wp:group -->
 
+<!-- wp:group {"tagName":"section","align":"full","className":"hgt-abschnitt hgt-braucht-praxis","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull hgt-abschnitt hgt-braucht-praxis"><!-- wp:group {"align":"wide","className":"hgt-kopf","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide hgt-kopf"><!-- wp:paragraph {"className":"hgt-dachzeile"} -->
+<p class="hgt-dachzeile"><?php esc_html_e( 'Wissen', 'hundegesundheit' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Zum Weiterlesen', 'hundegesundheit' ); ?></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:hgp/passende-artikel {"align":"wide"} /--></section>
+<!-- /wp:group -->
+
 <!-- wp:pattern {"slug":"hundegesundheit/kontakt-aufruf"} /-->

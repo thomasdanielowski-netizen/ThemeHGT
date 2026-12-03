@@ -1530,6 +1530,287 @@ h3.hgt-merkmal__titel {
 }
 
 /* ---------------------------------------------------------------
+ * Kurse und Termine
+ * ------------------------------------------------------------- */
+.hgp-kurs-karte__termin {
+	order: -1;
+	margin: 0;
+	color: var(--wp--preset--color--primaer);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 650;
+	letter-spacing: 0.04em;
+}
+
+.hgp-kurse-leer {
+	max-width: 40rem;
+	margin: 0;
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--custom--layout--karte--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+.hgt-kurs-inhalt .hgp-angebot-details--inhalt {
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.hgp-kurs-termine {
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--custom--layout--karte--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+}
+
+.hgp-kurs-termine__titel {
+	font-size: var(--wp--preset--font-size--gross);
+	margin-block: 0 var(--wp--preset--spacing--30);
+}
+
+.hgp-terminliste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.hgp-termin {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	padding-block: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+}
+
+.hgp-termin__angaben > p {
+	margin: 0;
+}
+
+.hgp-termin__zeit {
+	color: var(--wp--preset--color--ueberschrift);
+	font-weight: 600;
+}
+
+.hgp-termin__ort,
+.hgp-termin__hinweis {
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.hgp-termin__status {
+	margin-block-start: 0.25rem !important;
+	color: var(--wp--preset--color--primaer);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 600;
+}
+
+.hgp-termin--ausgebucht .hgp-termin__status,
+.hgp-termin--abgesagt .hgp-termin__status {
+	color: var(--wp--preset--color--warnung);
+}
+
+.hgp-termin__aktion .wp-block-button__link {
+	padding: 0.55em 1.1em;
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.hgp-kurs-termine__hinweis {
+	margin: var(--wp--preset--spacing--30) 0 0;
+	padding-block-start: var(--wp--preset--spacing--30);
+	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+@media (min-width: 600px) {
+	.hgp-termin {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+	}
+
+	/* In der schmalen Spalte der Kursseite: Schaltfläche unter den Angaben. */
+	.hgt-kurs-inhalt .hgp-termin {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Wissen: Artikelkarten, Artikelseite
+ * ------------------------------------------------------------- */
+.hgt-artikel__liste {
+	gap: var(--wp--preset--spacing--50) !important;
+}
+
+@media (max-width: 781px) {
+	.hgt-artikel__liste.is-layout-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+.hgt-artikel__karte {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--wp--custom--layout--karte--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hgt-artikel__karte:hover {
+	transform: translateY(var(--wp--custom--layout--karte--anheben-hover));
+	box-shadow: var(--wp--custom--layout--karte--schatten-hover);
+}
+
+.hgt-artikel__karte:has(a:focus-visible) {
+	outline: 3px solid var(--hgt-fokus);
+	outline-offset: 3px;
+}
+
+.hgt-artikel__bild {
+	margin: 0;
+}
+
+.hgt-artikel__bild img {
+	display: block;
+}
+
+.hgt-artikel__inhalt {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+	padding: var(--wp--custom--layout--karte--innenabstand);
+}
+
+.hgt-artikel__inhalt > * {
+	margin: 0;
+}
+
+.hgt-artikel__kategorie,
+.hgt-artikel__kategorie a {
+	color: var(--wp--preset--color--primaer);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 650;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+/* Die Kategorie-Links liegen über der klickbaren Karte. */
+.hgt-artikel__kategorie a {
+	position: relative;
+	z-index: 1;
+}
+
+.hgt-artikel__titel {
+	font-size: var(--wp--preset--font-size--mittel);
+	line-height: 1.3;
+}
+
+.hgt-artikel__titel a {
+	color: var(--wp--preset--color--ueberschrift);
+	text-decoration: none;
+}
+
+.hgt-artikel__titel a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.hgt-artikel__karte:hover .hgt-artikel__titel a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.hgt-artikel__text,
+.hgt-artikel__text p {
+	margin: 0;
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: 0.975rem;
+}
+
+.hgt-artikel__text .wp-block-post-excerpt__more-text {
+	display: none;
+}
+
+.hgt-artikel-seite__datum {
+	color: var(--wp--preset--color--text-gedaempft);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.hgt-artikel-seite .hgt-seitenkopf-abschnitt h1 {
+	font-size: var(--wp--preset--font-size--sehr-gross);
+}
+
+.hgt-artikel-seite .hgt-dachzeile a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.hgt-artikel-seite__bild {
+	margin-block: 0 var(--wp--preset--spacing--60);
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--gross);
+}
+
+.hgt-artikel-seite__inhalt .wp-block-post-content {
+	font-size: var(--wp--preset--font-size--mittel);
+	line-height: 1.7;
+}
+
+.hgt-artikel-seite__inhalt .wp-block-post-content h2 {
+	font-size: var(--wp--preset--font-size--gross);
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+/* Passende Artikel (Plugin-Block auf Angebotsseiten) */
+.hgp-artikel-liste {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: var(--wp--preset--spacing--40);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.hgp-artikel-karte {
+	position: relative;
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--custom--layout--karte--hintergrund);
+	border: var(--wp--custom--layout--karte--rahmen);
+	border-radius: var(--wp--custom--layout--karte--radius);
+}
+
+.hgp-artikel-karte__titel {
+	margin: 0 0 var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--mittel);
+}
+
+.hgp-artikel-karte__titel a {
+	color: var(--wp--preset--color--ueberschrift);
+}
+
+.hgp-artikel-karte__text {
+	margin: 0;
+	color: var(--wp--preset--color--text-gedaempft);
+}
+
+/* Hinweis für Redakteure auf der noch verborgenen Wissensseite */
+.hgp-wissen-hinweis {
+	padding: var(--wp--preset--spacing--30) var(--hgt-rand);
+	background: var(--wp--preset--color--ueberschrift);
+	color: var(--wp--preset--color--hintergrund);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.hgp-wissen-hinweis p {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------
  * Hinweise, Hilfsklassen
  * ------------------------------------------------------------- */
 .hgp-hinweis-redaktion {

@@ -61,6 +61,9 @@ if ( isset( $_GET['anfrage'] ) && 'danke' === $_GET['anfrage'] && null === Anfra
 			<?php else : ?>
 				<p><?php echo esc_html( $hgp_bestaetigung ); ?></p>
 			<?php endif; ?>
+			<?php if ( isset( $_GET['art'] ) && 'kurs' === $_GET['art'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige. ?>
+				<p><?php esc_html_e( 'Ihre Anfrage ist noch keine verbindliche Anmeldung. Sie erhalten eine Rückmeldung, ob ein Platz für Sie frei ist.', 'hundegesundheit-praxis' ); ?></p>
+			<?php endif; ?>
 			<p><a href="<?php echo esc_url( $hgp_ziel ); ?>"><?php esc_html_e( 'Weitere Anfrage stellen', 'hundegesundheit-praxis' ); ?></a></p>
 		</div>
 	</div>
@@ -73,10 +76,25 @@ $hgp_werte   = $hgp_zustand['werte'] ?? array();
 $hgp_fehler  = $hgp_zustand['fehler'] ?? array();
 $hgp_bezuege = Anfrage_Formular::bezuege();
 
-// Vorauswahl aus einem Link „Anfrage stellen“ eines Angebots.
-if ( ! isset( $hgp_werte['bezug'] ) && isset( $_GET['angebot'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Vorauswahl.
-	$hgp_werte['bezug'] = 'angebot:' . absint( $_GET['angebot'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Vorauswahl.
+// Vorauswahl aus einem Link „Anfrage stellen“ eines Angebots oder Kurstermins.
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- nur Vorauswahl.
+if ( ! isset( $hgp_werte['bezug'] ) && isset( $_GET['angebot'] ) ) {
+	$hgp_werte['bezug'] = 'angebot:' . absint( $_GET['angebot'] );
+} elseif ( ! isset( $hgp_werte['bezug'] ) && isset( $_GET['kurs'] ) ) {
+	$hgp_kurs_id        = absint( $_GET['kurs'] );
+	$hgp_termin         = isset( $_GET['termin'] ) ? sanitize_key( wp_unslash( $_GET['termin'] ) ) : '';
+	$hgp_werte['bezug'] = 'kurs:' . $hgp_kurs_id . ':' . $hgp_termin;
+	// Ohne gültigen Termin: ersten anfragbaren Termin dieses Kurses vorauswählen.
+	if ( ! isset( $hgp_bezuege[ $hgp_werte['bezug'] ] ) ) {
+		foreach ( array_keys( $hgp_bezuege ) as $hgp_schluessel ) {
+			if ( str_starts_with( $hgp_schluessel, 'kurs:' . $hgp_kurs_id . ':' ) ) {
+				$hgp_werte['bezug'] = $hgp_schluessel;
+				break;
+			}
+		}
+	}
 }
+// phpcs:enable
 $hgp_bezug = isset( $hgp_bezuege[ $hgp_werte['bezug'] ?? '' ] ) ? $hgp_werte['bezug'] : 'allgemein';
 
 $hgp_felder = array(
@@ -170,11 +188,15 @@ if ( '' === $hgp_schaltflaeche ) {
 
 		<div class="hgp-feld">
 			<label for="hgp-feld-bezug"><?php echo esc_html( $hgp_felder['bezug'] ); ?></label>
-			<select id="hgp-feld-bezug" name="hgp_bezug">
+			<?php $hgp_mit_kursen = (bool) array_filter( array_keys( $hgp_bezuege ), static fn( $k ) => str_starts_with( (string) $k, 'kurs:' ) ); ?>
+			<select id="hgp-feld-bezug" name="hgp_bezug"<?php echo $hgp_mit_kursen ? ' aria-describedby="hgp-hinweis-bezug"' : ''; ?>>
 				<?php foreach ( $hgp_bezuege as $hgp_wert => $hgp_text ) : ?>
 					<option value="<?php echo esc_attr( $hgp_wert ); ?>" <?php selected( $hgp_bezug, $hgp_wert ); ?>><?php echo esc_html( $hgp_text ); ?></option>
 				<?php endforeach; ?>
 			</select>
+			<?php if ( $hgp_mit_kursen ) : ?>
+				<p class="hgp-feld__hinweis" id="hgp-hinweis-bezug"><?php esc_html_e( 'Eine Anfrage zu einem Kurstermin ist noch keine verbindliche Anmeldung.', 'hundegesundheit-praxis' ); ?></p>
+			<?php endif; ?>
 		</div>
 
 		<div class="hgp-feld hgp-feld--breit">

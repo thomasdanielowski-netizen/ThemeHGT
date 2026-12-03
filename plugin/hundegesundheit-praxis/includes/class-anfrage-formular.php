@@ -96,7 +96,12 @@ final class Anfrage_Formular {
 			return;
 		}
 		nocache_headers();
-		wp_safe_redirect( add_query_arg( 'anfrage', 'danke', get_permalink( $seite ) ) . '#anfrage', 303 );
+		$ziel = array( 'anfrage' => 'danke' );
+		// Bei Kursanfragen ergänzt die Bestätigung, dass dies keine verbindliche Anmeldung ist.
+		if ( str_starts_with( (string) sanitize_text_field( $eingabe['bezug'] ), 'kurs:' ) ) {
+			$ziel['art'] = 'kurs';
+		}
+		wp_safe_redirect( add_query_arg( $ziel, get_permalink( $seite ) ) . '#anfrage', 303 );
 		exit;
 	}
 

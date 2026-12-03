@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/passende-artikel",
+  "version": "0.4.0",
+  "title": "Passende Artikel",
+  "category": "widgets",
+  "icon": "welcome-learn-more",
+  "description": "Veröffentlichte Artikel, die auf das aktuelle Angebot verweisen.",
+  "keywords": [ "Wissen", "Artikel", "Ratgeber" ],
+  "textdomain": "hundegesundheit-praxis",
+  "usesContext": [ "postId" ],
+  "attributes": {
+    "anzahl": { "type": "integer", "default": 3 },
+    "ueberschriftEbene": { "type": "integer", "default": 3, "enum": [ 2, 3, 4 ] }
+  },
+  "supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "render": "file:./render.php"
+}

@@ -59,6 +59,41 @@ final class Vorlagen {
 				),
 			)
 		);
+		self::kursvorlagen();
+	}
+
+	/**
+	 * Vorlagen für Kurse.
+	 */
+	public static function kursvorlagen(): void {
+		register_block_template(
+			'hundegesundheit-praxis//single-' . Kurs_Typ::TYP,
+			array(
+				'title'       => __( 'Einzelner Kurs', 'hundegesundheit-praxis' ),
+				'description' => __( 'Seite eines Kurses mit Terminen.', 'hundegesundheit-praxis' ),
+				'post_types'  => array( Kurs_Typ::TYP ),
+				'content'     => self::rahmen(
+					'<!-- wp:post-title {"level":1} /-->
+<!-- wp:post-featured-image {"aspectRatio":"3/2"} /-->
+<!-- wp:hgp/angebot-details {"teil":"fakten"} /-->
+<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+<!-- wp:hgp/kurs-termine /-->'
+				),
+			)
+		);
+		register_block_template(
+			'hundegesundheit-praxis//archive-' . Kurs_Typ::TYP,
+			array(
+				'title'       => __( 'Kursübersicht', 'hundegesundheit-praxis' ),
+				'description' => __( 'Übersicht der Kurse mit kommenden Terminen.', 'hundegesundheit-praxis' ),
+				'content'     => self::rahmen(
+					'<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">' . esc_html__( 'Kurse', 'hundegesundheit-praxis' ) . '</h1>
+<!-- /wp:heading -->
+<!-- wp:hgp/kurse {"align":"wide","leerHinweis":"' . esc_attr__( 'Derzeit sind keine Termine geplant.', 'hundegesundheit-praxis' ) . '"} /-->'
+				),
+			)
+		);
 	}
 
 	/**
@@ -80,9 +115,13 @@ final class Vorlagen {
 	 * @param string $inhalt Inhalt.
 	 */
 	public static function klassisches_theme( $inhalt ) {
-		if ( wp_is_block_theme() || ! is_singular( Angebot_Typ::TYP ) || ! in_the_loop() || ! is_main_query() ) {
+		if ( wp_is_block_theme() || ! is_singular( array( Angebot_Typ::TYP, Kurs_Typ::TYP ) ) || ! in_the_loop() || ! is_main_query() ) {
 			return $inhalt;
 		}
-		return $inhalt . do_blocks( '<!-- wp:hgp/angebot-details /-->' );
+		$zusatz = '<!-- wp:hgp/angebot-details /-->';
+		if ( is_singular( Kurs_Typ::TYP ) ) {
+			$zusatz .= '<!-- wp:hgp/kurs-termine /-->';
+		}
+		return $inhalt . do_blocks( $zusatz );
 	}
 }

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { BASIS } from './hilfen.js';
 
-export const SEITEN = [ '/', '/ueber-mich/', '/galerie/', '/kontakt/', '/impressum/', '/datenschutz/', '/angebote/', '/angebote/gesundheitstraining/', '/?s=hund', '/?s=gibtesnicht', '/gibtsnicht/' ];
+export const SEITEN = [ '/', '/ueber-mich/', '/galerie/', '/kontakt/', '/impressum/', '/datenschutz/', '/angebote/', '/angebote/gesundheitstraining/', '/kurse/', '/kurse/fit-im-alltag-bewegungskurs/', '/category/bewegung/', '/?s=hund', '/?s=gibtesnicht', '/gibtsnicht/' ];
 
 for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
 	test.describe( `${ viewport.width }px`, () => {

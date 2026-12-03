@@ -59,6 +59,13 @@ final class Demo_Import {
 		foreach ( $daten['angebote'] as $angebot ) {
 			$this->angebot_importieren( $angebot );
 		}
+		foreach ( (array) ( $daten['kurse'] ?? array() ) as $kurs ) {
+			$this->angebot_importieren( $kurs, Kurs_Typ::TYP, 'Kurs' );
+		}
+		// Beispielartikel bleiben Entwürfe und zählen nie als „echte“ Artikel (Demo-Kennung).
+		foreach ( (array) ( $daten['artikel'] ?? array() ) as $artikel ) {
+			$this->angebot_importieren( $artikel, 'post', 'Artikel' );
+		}
 		// Seiten zweimal durchlaufen: zuerst anlegen (IDs/URLs), dann Verweise zwischen Seiten auflösen.
 		foreach ( $daten['seiten'] as $seite ) {
 			$this->seite_anlegen( $seite );
@@ -331,37 +338,66 @@ final class Demo_Import {
 	}
 
 	/**
-	 * Ein Angebot anlegen.
+	 * Ein Angebot, einen Kurs oder einen Beispielartikel anlegen.
 	 *
 	 * @param array<string, mixed> $angebot Daten.
+	 * @param string               $typ     Beitragstyp.
+	 * @param string               $art     Bezeichnung für den Bericht.
 	 */
-	private function angebot_importieren( array $angebot ): void {
+	private function angebot_importieren( array $angebot, string $typ = Angebot_Typ::TYP, string $art = 'Angebot' ): void {
 		$vorhanden = self::finden( $angebot['id'] );
 		if ( $vorhanden ) {
 			$this->ids[ $angebot['id'] ]      = $vorhanden;
-			$this->bericht['uebersprungen'][] = sprintf( 'Angebot „%s“ (bereits vorhanden)', $angebot['titel'] );
+			$this->bericht['uebersprungen'][] = sprintf( '%s „%s“ (bereits vorhanden)', $art, $angebot['titel'] );
 			return;
 		}
-		$inhalt = "<!-- wp:paragraph -->\n<p>" . esc_html( $angebot['inhalt'] ) . "</p>\n<!-- /wp:paragraph -->";
+		$inhalt = '';
+		if ( ! empty( $angebot['hinweis'] ) ) {
+			$inhalt .= '<!-- wp:hgp/demo-hinweis ' . wp_json_encode( array( 'text' => $angebot['hinweis'] ), JSON_UNESCAPED_UNICODE ) . " /-->\n\n";
+		}
+		foreach ( (array) $angebot['inhalt'] as $absatz ) {
+			$inhalt .= str_starts_with( $absatz, '## ' )
+				? "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( substr( $absatz, 3 ) ) . "</h2>\n<!-- /wp:heading -->\n\n"
+				: "<!-- wp:paragraph -->\n<p>" . esc_html( $absatz ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+		$inhalt = trim( $inhalt );
 		$id     = wp_insert_post(
 			wp_slash(
 				array(
-					'post_type'    => Angebot_Typ::TYP,
+					'post_type'    => $typ,
 					'post_status'  => $angebot['status'],
 					'post_title'   => $angebot['titel'],
 					'post_excerpt' => $angebot['auszug'],
 					'post_content' => $inhalt,
-					'menu_order'   => (int) $angebot['reihenfolge'],
+					'menu_order'   => (int) ( $angebot['reihenfolge'] ?? 0 ),
 				)
 			),
 			true
 		);
 		if ( is_wp_error( $id ) ) {
-			$this->bericht['fehler'][] = sprintf( 'Angebot „%s“: %s', $angebot['titel'], $id->get_error_message() );
+			$this->bericht['fehler'][] = sprintf( '%s „%s“: %s', $art, $angebot['titel'], $id->get_error_message() );
 			return;
 		}
 		foreach ( (array) ( $angebot['meta'] ?? array() ) as $schluessel => $wert ) {
 			update_post_meta( $id, $schluessel, $wert );
+		}
+		if ( ! empty( $angebot['termine'] ) ) {
+			update_post_meta( $id, 'hgp_termine', self::termine_aus_vorlage( (array) $angebot['termine'] ) );
+		}
+		if ( ! empty( $angebot['kategorie'] ) ) {
+			$term = term_exists( $angebot['kategorie'], 'category' );
+			if ( ! $term ) {
+				$term = wp_insert_term( $angebot['kategorie'], 'category' );
+			}
+			if ( ! is_wp_error( $term ) ) {
+				wp_set_post_categories( (int) $id, array( (int) $term['term_id'] ) );
+			}
+		}
+		foreach ( (array) ( $angebot['passende_angebote'] ?? array() ) as $verweis ) {
+			$ziel = $this->ids[ $verweis ] ?? 0;
+			if ( $ziel ) {
+				add_post_meta( (int) $id, Wissen::VERWEIS, $ziel );
+			}
 		}
 		$bild = $this->ids[ 'bild-' . ( $angebot['bild'] ?? '' ) ] ?? 0;
 		if ( $bild ) {
@@ -369,7 +405,39 @@ final class Demo_Import {
 		}
 		$this->markieren( (int) $id, $angebot['id'] );
 		$this->ids[ $angebot['id'] ] = (int) $id;
-		$this->bericht['erstellt'][] = sprintf( 'Angebot „%s“ (%s)', $angebot['titel'], 'publish' === $angebot['status'] ? 'aktiv' : 'Entwurf' );
+		$this->bericht['erstellt'][] = sprintf( '%s „%s“ (%s)', $art, $angebot['titel'], 'publish' === $angebot['status'] ? 'veröffentlicht' : 'Entwurf' );
+	}
+
+	/**
+	 * Relative Termine („in 21 Tagen um 18:00“) in absolute Termine umrechnen.
+	 *
+	 * @param array<int, array<string, mixed>> $vorlagen Vorlagen.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function termine_aus_vorlage( array $vorlagen ): array {
+		$heute   = new \DateTimeImmutable( 'today', wp_timezone() );
+		$termine = array();
+		foreach ( $vorlagen as $nr => $v ) {
+			[ $stunde, $minute ] = array_map( 'intval', explode( ':', (string) ( $v['uhrzeit'] ?? '18:00' ) ) );
+			$tag                 = $heute->modify( '+' . (int) $v['in_tagen'] . ' days' );
+			// Optional auf einen festen Wochentag legen (z. B. Kursabende immer dienstags).
+			if ( ! empty( $v['wochentag'] ) && strtolower( $tag->format( 'l' ) ) !== $v['wochentag'] ) {
+				$tag = $tag->modify( 'next ' . $v['wochentag'] );
+			}
+			$beginn    = $tag->setTime( $stunde, $minute );
+			$termine[] = array(
+				'schluessel'     => 't' . ( $nr + 1 ),
+				'beginn'         => $beginn->format( 'Y-m-d\TH:i' ),
+				'ende'           => $beginn->modify( '+' . (int) ( $v['dauer_min'] ?? 60 ) . ' minutes' )->format( 'Y-m-d\TH:i' ),
+				'ort'            => '',
+				'verfuegbarkeit' => (string) ( $v['verfuegbarkeit'] ?? 'offen' ),
+				'plaetze'        => $v['plaetze'] ?? null,
+				'stand'          => $heute->format( 'Y-m-d' ),
+				'hinweis'        => '',
+				'extern_id'      => '',
+			);
+		}
+		return $termine;
 	}
 
 	/**
@@ -502,8 +570,8 @@ final class Demo_Import {
 							'label'     => $eintrag['label'],
 							'url'       => $url,
 							'kind'      => 'custom',
-							// Das Theme blendet den Link aus, solange es keine veröffentlichten Angebote gibt.
-							'className' => 'hgt-braucht-angebote',
+							// Das Theme blendet den Link aus, solange es keine passenden Inhalte gibt.
+							'className' => (string) ( $eintrag['klasse'] ?? 'hgt-braucht-angebote' ),
 						),
 						JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
 					) . ' /-->';

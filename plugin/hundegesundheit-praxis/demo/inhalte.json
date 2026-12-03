@@ -31,6 +31,13 @@
       "vorlage": "page-ohne-titel"
     },
     {
+      "id": "seite-wissen",
+      "titel": "Wissen",
+      "slug": "wissen",
+      "datei": "wissen.html",
+      "vorlage": "page-ohne-titel"
+    },
+    {
       "id": "seite-impressum",
       "titel": "Impressum",
       "slug": "impressum",
@@ -130,8 +137,17 @@
           "archiv": "hgp_angebot"
         },
         {
+          "label": "Kurse",
+          "archiv": "hgp_kurs",
+          "klasse": "hgt-braucht-kurse"
+        },
+        {
           "label": "Über mich",
           "seite": "seite-ueber-mich"
+        },
+        {
+          "label": "Wissen",
+          "seite": "seite-wissen"
         },
         {
           "label": "Galerie",
@@ -162,5 +178,119 @@
   "einstellungen": {
     "kontaktseite": "seite-kontakt"
   },
-  "startseite": "seite-startseite"
+  "startseite": "seite-startseite",
+  "kurse": [
+    {
+      "id": "kurs-bewegung",
+      "titel": "Fit im Alltag – Bewegungskurs",
+      "status": "publish",
+      "reihenfolge": 1,
+      "bild": "angebot-kurse.jpg",
+      "auszug": "Vier Abende mit einfachen Übungen für Kraft und Koordination, die Sie danach allein weiterführen können.",
+      "inhalt": [
+        "In kleiner Gruppe lernen Sie Übungen kennen, die Ihr Hund mit Freude mitmacht. Jede Einheit baut auf der vorherigen auf.",
+        "Sie erhalten nach jedem Abend eine kurze Übersicht der Übungen zum Weiterüben."
+      ],
+      "meta": {
+        "hgp_dauer": "4 Termine à 75 Minuten",
+        "hgp_preisart": "anfrage",
+        "hgp_zielgruppe": "Erwachsene Hunde, die gern in Bewegung sind.",
+        "hgp_voraussetzungen": "Ihr Hund kann entspannt in der Nähe anderer Hunde arbeiten."
+      },
+      "termine": [
+        {
+          "in_tagen": 21,
+          "wochentag": "tuesday",
+          "uhrzeit": "18:00",
+          "dauer_min": 75,
+          "verfuegbarkeit": "offen",
+          "plaetze": 4
+        },
+        {
+          "in_tagen": 28,
+          "wochentag": "tuesday",
+          "uhrzeit": "18:00",
+          "dauer_min": 75,
+          "verfuegbarkeit": "offen",
+          "plaetze": 4
+        },
+        {
+          "in_tagen": 49,
+          "wochentag": "saturday",
+          "uhrzeit": "10:00",
+          "dauer_min": 75,
+          "verfuegbarkeit": "wenige",
+          "plaetze": null
+        }
+      ]
+    },
+    {
+      "id": "kurs-ernaehrung",
+      "titel": "Ernährung verstehen – Workshop",
+      "status": "publish",
+      "reihenfolge": 2,
+      "bild": "angebot-ernaehrung.jpg",
+      "auszug": "Ein Nachmittag rund um Futterarten, Mengen und Gewohnheiten – mit Zeit für Ihre Fragen.",
+      "inhalt": [
+        "Im Workshop sprechen wir über die Grundlagen der Hundefütterung und wie Sie Futteretiketten lesen. Es bleibt viel Zeit für Ihre Fragen."
+      ],
+      "meta": {
+        "hgp_dauer": "1 Termin, etwa 3 Stunden",
+        "hgp_preisart": "anfrage",
+        "hgp_zielgruppe": "Alle, die die Fütterung ihres Hundes besser verstehen möchten.",
+        "hgp_voraussetzungen": "Keine. Der Workshop findet ohne Hunde statt."
+      },
+      "termine": [
+        {
+          "in_tagen": 35,
+          "uhrzeit": "14:00",
+          "dauer_min": 180,
+          "verfuegbarkeit": "offen",
+          "plaetze": null,
+          "wochentag": "saturday"
+        }
+      ]
+    }
+  ],
+  "artikel": [
+    {
+      "id": "artikel-bewegung",
+      "titel": "Beispiel: Kleine Bewegungsideen für jeden Tag",
+      "status": "draft",
+      "kategorie": "Bewegung",
+      "bild": "galerie-strand.jpg",
+      "hinweis": "Beispielartikel – als Entwurf importiert. Er zählt nicht als echter Artikel: Der Wissensbereich bleibt verborgen, bis Sie einen eigenen Artikel veröffentlichen.",
+      "auszug": "Mit wenigen Minuten am Tag lässt sich viel für Beweglichkeit und Körpergefühl tun.",
+      "inhalt": [
+        "Bewegung muss nicht kompliziert sein. Schon kleine Abwechslungen auf dem gewohnten Spaziergang fordern Ihren Hund auf neue Weise.",
+        "## Ideen für unterwegs",
+        "Gehen Sie ein Stück über weichen Waldboden, steigen Sie über einen liegenden Ast oder üben Sie ein paar ruhige Wendungen. Achten Sie dabei auf das Tempo Ihres Hundes.",
+        "## Pausen gehören dazu",
+        "Ruhepausen sind genauso wichtig wie die Übungen selbst. Beenden Sie eine Einheit, solange Ihr Hund noch Freude daran hat."
+      ],
+      "passende_angebote": [
+        "angebot-gesundheitstraining",
+        "angebot-senioren"
+      ]
+    },
+    {
+      "id": "artikel-fuetterung",
+      "titel": "Beispiel: Fütterung umstellen – worauf es ankommt",
+      "status": "draft",
+      "kategorie": "Ernährung",
+      "bild": "angebot-ernaehrung.jpg",
+      "hinweis": "Beispielartikel – als Entwurf importiert. Er zählt nicht als echter Artikel: Der Wissensbereich bleibt verborgen, bis Sie einen eigenen Artikel veröffentlichen.",
+      "auszug": "Eine Futterumstellung gelingt am besten Schritt für Schritt und mit genauem Hinsehen.",
+      "inhalt": [
+        "Ob neues Futter oder geänderte Mengen: Viele Hunde kommen mit einer langsamen Umstellung gut zurecht.",
+        "## Schritt für Schritt",
+        "Mischen Sie das neue Futter über mehrere Tage in steigendem Anteil unter das gewohnte. Beobachten Sie dabei Appetit, Verdauung und Wohlbefinden.",
+        "## Bei Unsicherheit nachfragen",
+        "Besprechen Sie Umstellungen bei Vorerkrankungen immer mit Ihrer Tierarztpraxis."
+      ],
+      "passende_angebote": [
+        "angebot-ernaehrung"
+      ]
+    }
+  ]
 }

@@ -127,6 +127,26 @@ final class Admin_Einstellungen {
 					</tr>
 				</table>
 
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="hgp-wissen-seite"><?php esc_html_e( 'Wissensbereich-Seite', 'hundegesundheit-praxis' ); ?></label></th>
+						<td>
+							<?php
+							wp_dropdown_pages(
+								array(
+									'name'              => esc_attr( $name ) . '[wissen_seite]',
+									'id'                => 'hgp-wissen-seite',
+									'selected'          => (int) $e['wissen_seite'],
+									'show_option_none'  => esc_html__( '— Automatisch (Beitragsseite bzw. Beispielseite „Wissen“) —', 'hundegesundheit-praxis' ),
+									'option_none_value' => '0',
+								)
+							);
+							?>
+							<p class="description"><?php esc_html_e( 'Diese Seite und ihre Menülinks werden Besuchern erst angezeigt, wenn mindestens ein echter Artikel veröffentlicht ist. Beispielartikel zählen nicht.', 'hundegesundheit-praxis' ); ?></p>
+						</td>
+					</tr>
+				</table>
+
 				<h2 id="hgp-anfragen-einstellungen"><?php esc_html_e( 'Anfragen', 'hundegesundheit-praxis' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>

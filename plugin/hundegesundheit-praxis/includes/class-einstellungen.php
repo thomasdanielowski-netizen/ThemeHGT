@@ -41,6 +41,7 @@ final class Einstellungen {
 			'testmodus'           => false,
 			'loeschfrist_tage'    => 180,
 			'loeschfrist_umfang'  => 'erledigt',
+			'wissen_seite'        => 0,
 			'datenschutz_text'    => '',
 			'datenschutz_pflicht' => false,
 		);
@@ -123,8 +124,10 @@ final class Einstellungen {
 		if ( isset( $eingabe['arbeitsweise'] ) && in_array( $eingabe['arbeitsweise'], self::ARBEITSWEISEN, true ) ) {
 			$werte['arbeitsweise'] = $eingabe['arbeitsweise'];
 		}
-		if ( isset( $eingabe['kontaktseite'] ) ) {
-			$werte['kontaktseite'] = absint( $eingabe['kontaktseite'] );
+		foreach ( array( 'kontaktseite', 'wissen_seite' ) as $feld ) {
+			if ( isset( $eingabe[ $feld ] ) ) {
+				$werte[ $feld ] = absint( $eingabe[ $feld ] );
+			}
 		}
 		// Kontrollkästchen: Formulare senden ein verstecktes Feld „…_gesendet“ mit.
 		foreach ( array( 'testmodus', 'datenschutz_pflicht' ) as $feld ) {

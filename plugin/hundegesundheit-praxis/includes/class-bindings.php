@@ -78,9 +78,15 @@ final class Bindings {
 			$angebote_url = (string) get_post_type_archive_link( Angebot_Typ::TYP );
 		}
 
+		$kurse_url = Kurs_Typ::kommende_kurse( 1 ) ? (string) get_post_type_archive_link( Kurs_Typ::TYP ) : '';
+		$wissen_id = Wissen::seite_id();
+		$wissen    = ( $wissen_id && ! Wissen::verborgen() && 'publish' === get_post_status( $wissen_id ) ) ? (string) get_permalink( $wissen_id ) : '';
+
 		return array(
 			'kontakt_url'  => $kontakt_url,
 			'angebote_url' => $angebote_url,
+			'kurse_url'    => $kurse_url,
+			'wissen_url'   => $wissen,
 		);
 	}
 

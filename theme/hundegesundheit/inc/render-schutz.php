@@ -12,8 +12,8 @@
  * 4. Schaltflächen ohne Ziel entfallen (keine funktionslosen Schaltflächen).
  * 5. Leere Hüllen entfallen: Schaltflächengruppen ohne Schaltfläche, Gruppen mit „hgt-leer-entfernen“
  *    ohne Inhalt, mit „hgt-braucht-bild“ ohne Bild und mit „hgt-braucht-link“ ohne Link.
- * 6. Elemente mit „hgt-braucht-angebote“ (z. B. Menülink zur Angebotsübersicht) entfallen, solange es
- *    keine veröffentlichten Angebote gibt.
+ * 6. Elemente mit „hgt-braucht-angebote“ bzw. „hgt-braucht-kurse“ (z. B. Menülinks zu Übersichten)
+ *    entfallen, solange es keine veröffentlichten Angebote bzw. keine Kurse mit kommenden Terminen gibt.
  *
  * @package Hundegesundheit\Theme
  */
@@ -51,6 +51,17 @@ function hgt_hat_angebote(): bool {
 }
 
 /**
+ * Gibt es Kurse mit kommenden Terminen (Plugin aktiv)?
+ */
+function hgt_hat_kurse(): bool {
+	static $ergebnis = null;
+	if ( null === $ergebnis ) {
+		$ergebnis = class_exists( '\\Hundegesundheit\\Praxis\\Kurs_Typ' ) && (bool) \Hundegesundheit\Praxis\Kurs_Typ::kommende_kurse( 1 );
+	}
+	return $ergebnis;
+}
+
+/**
  * Hauptfilter des Render-Schutzes.
  *
  * @param string               $inhalt Ausgabe des Blocks.
@@ -69,6 +80,10 @@ function hgt_render_schutz( $inhalt, $block ) {
 	}
 
 	if ( str_contains( $klasse, 'hgt-braucht-angebote' ) && ! hgt_hat_angebote() ) {
+		return '';
+	}
+
+	if ( str_contains( $klasse, 'hgt-braucht-kurse' ) && ! hgt_hat_kurse() ) {
 		return '';
 	}
 

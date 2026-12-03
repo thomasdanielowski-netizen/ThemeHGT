@@ -35,6 +35,15 @@ if ( ! empty( $attributes['bereich'] ) ) {
 		),
 	);
 }
+// „passend“: nur die Angebote, auf die der aktuelle Artikel verweist.
+if ( 'passend' === ( $attributes['auswahl'] ?? 'alle' ) ) {
+	$hgp_passend = \Hundegesundheit\Praxis\Wissen::passende_angebote( (int) ( $block->context['postId'] ?? get_the_ID() ) );
+	if ( ! $hgp_passend ) {
+		return;
+	}
+	$hgp_abfrage['post__in'] = $hgp_passend;
+	$hgp_abfrage['orderby']  = 'post__in';
+}
 if ( ! empty( $attributes['ohneAktuelles'] ) ) {
 	$hgp_aktuell = (int) ( $block->context['postId'] ?? get_the_ID() );
 	if ( $hgp_aktuell ) {

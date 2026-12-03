@@ -31,6 +31,17 @@
 								props.setAttributes( { anzahl: wert || 0 } );
 							},
 						} ),
+						el( c.SelectControl, {
+							label: __( 'Welche Angebote?', 'hundegesundheit-praxis' ),
+							value: a.auswahl,
+							options: [
+								{ label: __( 'Alle aktiven Angebote', 'hundegesundheit-praxis' ), value: 'alle' },
+								{ label: __( 'Nur die zum Artikel passenden', 'hundegesundheit-praxis' ), value: 'passend' },
+							],
+							onChange: function ( wert ) {
+								props.setAttributes( { auswahl: wert } );
+							},
+						} ),
 						el( c.ToggleControl, {
 							label: __( 'Aktuelles Angebot auslassen (für „Weitere Angebote“)', 'hundegesundheit-praxis' ),
 							checked: a.ohneAktuelles,

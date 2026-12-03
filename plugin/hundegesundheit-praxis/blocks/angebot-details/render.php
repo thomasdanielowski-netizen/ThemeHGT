@@ -10,29 +10,39 @@
 
 use Hundegesundheit\Praxis\Angebot_Typ;
 use Hundegesundheit\Praxis\Bloecke;
+use Hundegesundheit\Praxis\Kurs_Typ;
 
 defined( 'ABSPATH' ) || exit;
 
-$hgp_id = (int) ( $block->context['postId'] ?? get_the_ID() );
-if ( ! $hgp_id || Angebot_Typ::TYP !== get_post_type( $hgp_id ) ) {
-	Bloecke::redaktionshinweis( __( 'Die Angebotsdetails erscheinen nur auf der Seite eines Angebots.', 'hundegesundheit-praxis' ) );
+$hgp_id       = (int) ( $block->context['postId'] ?? get_the_ID() );
+$hgp_ist_kurs = Kurs_Typ::TYP === get_post_type( $hgp_id );
+if ( ! $hgp_id || ( Angebot_Typ::TYP !== get_post_type( $hgp_id ) && ! $hgp_ist_kurs ) ) {
+	Bloecke::redaktionshinweis( __( 'Die Details erscheinen nur auf der Seite eines Angebots oder Kurses.', 'hundegesundheit-praxis' ) );
 	return;
 }
 
 $hgp_teil         = in_array( $attributes['teil'] ?? 'alle', array( 'alle', 'fakten', 'inhalt', 'anfrage' ), true ) ? (string) $attributes['teil'] : 'alle';
 $hgp_ebene        = in_array( (int) ( $attributes['ueberschriftEbene'] ?? 2 ), array( 2, 3, 4 ), true ) ? (int) $attributes['ueberschriftEbene'] : 2;
 $hgp_fakten       = array_filter(
-	array(
-		__( 'Dauer', 'hundegesundheit-praxis' )   => trim( (string) get_post_meta( $hgp_id, 'hgp_dauer', true ) ),
-		__( 'Preis', 'hundegesundheit-praxis' )   => Angebot_Typ::preis_text( $hgp_id ),
-		__( 'Ort', 'hundegesundheit-praxis' )     => Angebot_Typ::ort_text( $hgp_id ),
-		__( 'Für wen', 'hundegesundheit-praxis' ) => trim( (string) get_post_meta( $hgp_id, 'hgp_zielgruppe', true ) ),
-	),
+	$hgp_ist_kurs
+		? array(
+			__( 'Umfang', 'hundegesundheit-praxis' )  => trim( (string) get_post_meta( $hgp_id, 'hgp_dauer', true ) ),
+			__( 'Preis', 'hundegesundheit-praxis' )   => Angebot_Typ::preis_text( $hgp_id ),
+			__( 'Kursort', 'hundegesundheit-praxis' ) => trim( (string) get_post_meta( $hgp_id, 'hgp_kursort', true ) ),
+			__( 'Für wen', 'hundegesundheit-praxis' ) => trim( (string) get_post_meta( $hgp_id, 'hgp_zielgruppe', true ) ),
+			__( 'Voraussetzungen', 'hundegesundheit-praxis' ) => trim( (string) get_post_meta( $hgp_id, 'hgp_voraussetzungen', true ) ),
+		)
+		: array(
+			__( 'Dauer', 'hundegesundheit-praxis' )   => trim( (string) get_post_meta( $hgp_id, 'hgp_dauer', true ) ),
+			__( 'Preis', 'hundegesundheit-praxis' )   => Angebot_Typ::preis_text( $hgp_id ),
+			__( 'Ort', 'hundegesundheit-praxis' )     => Angebot_Typ::ort_text( $hgp_id ),
+			__( 'Für wen', 'hundegesundheit-praxis' ) => trim( (string) get_post_meta( $hgp_id, 'hgp_zielgruppe', true ) ),
+		),
 	'strlen'
 );
 $hgp_ablauf       = Angebot_Typ::zeilen( $hgp_id, 'hgp_ablauf' );
 $hgp_umfang       = Angebot_Typ::zeilen( $hgp_id, 'hgp_leistungsumfang' );
-$hgp_anfrage      = ( $attributes['anfrageZeigen'] ?? true ) && Angebot_Typ::anfrage_anzeigen( $hgp_id ) ? Angebot_Typ::anfrage_url( $hgp_id ) : '';
+$hgp_anfrage      = ( $attributes['anfrageZeigen'] ?? true ) && Angebot_Typ::anfrage_anzeigen( $hgp_id ) ? ( $hgp_ist_kurs ? Kurs_Typ::anfrage_url( $hgp_id ) : Angebot_Typ::anfrage_url( $hgp_id ) ) : '';
 $hgp_beschriftung = trim( (string) get_post_meta( $hgp_id, 'hgp_anfrage_text', true ) );
 if ( '' === $hgp_beschriftung ) {
 	$hgp_beschriftung = __( 'Anfrage stellen', 'hundegesundheit-praxis' );

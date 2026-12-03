@@ -74,6 +74,26 @@
 			];
 		},
 		'hgp/einsatzgebiet': null,
+		'hgp/passende-artikel': function ( props ) {
+			return [ ebene( props ) ];
+		},
+		'hgp/kurs-termine': function ( props ) {
+			return [ ebene( props ) ];
+		},
+		'hgp/kurse': function ( props ) {
+			return [
+				el( c.RangeControl, {
+					label: __( 'Anzahl der Kurse (0 = alle)', 'hundegesundheit-praxis' ),
+					value: props.attributes.anzahl,
+					min: 0,
+					max: 12,
+					onChange: function ( wert ) {
+						props.setAttributes( { anzahl: wert || 0 } );
+					},
+				} ),
+				ebene( props ),
+			];
+		},
 		'hgp/anfrageformular': function ( props ) {
 			return [
 				el( c.TextControl, {
