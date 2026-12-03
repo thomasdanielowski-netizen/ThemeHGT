@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Klar",
+  "description": "Modern, sachlich und übersichtlich: Petrol, Salbeigrün und helle graugrüne Karten.",
+  "settings": {
+    "custom": {
+      "design": "klar"
+    }
+  }
+}
