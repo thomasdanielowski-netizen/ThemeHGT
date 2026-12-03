@@ -127,6 +127,19 @@ final class Demo_Verwaltung {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
 				<input type="hidden" name="action" value="hgp_beispielinhalte">
 				<?php wp_nonce_field( 'hgp_beispielinhalte' ); ?>
+				<?php $hgp_startseite_frei = self::startseite_frei(); ?>
+				<p style="flex-basis:100%;margin:0">
+					<label><input type="checkbox" name="startseite" value="1" aria-describedby="hgp-startseite-hinweis" <?php checked( $hgp_startseite_frei ); ?> <?php disabled( ! $hgp_startseite_frei ); ?>> <?php esc_html_e( 'Beispiel-Startseite als Startseite festlegen', 'hundegesundheit-praxis' ); ?></label>
+					<br><span class="description" id="hgp-startseite-hinweis">
+						<?php
+						echo esc_html(
+							$hgp_startseite_frei
+								? __( 'Wirkt auch, wenn alle Beispielinhalte schon vorhanden sind. Sonst zeigt die Startseite die neuesten Beiträge.', 'hundegesundheit-praxis' )
+								: __( 'Es ist bereits eine Startseite festgelegt – sie bleibt unverändert (Einstellungen → Lesen).', 'hundegesundheit-praxis' )
+						);
+						?>
+					</span>
+				</p>
 				<button class="button button-primary" name="aufgabe" value="importieren"><?php esc_html_e( 'Fehlende Beispielinhalte anlegen', 'hundegesundheit-praxis' ); ?></button>
 				<button class="button" name="aufgabe" value="aktualisieren"><?php esc_html_e( 'Unveränderte auf den neuesten Stand bringen', 'hundegesundheit-praxis' ); ?></button>
 			</form>
@@ -147,6 +160,13 @@ final class Demo_Verwaltung {
 	}
 
 	/**
+	 * Ist noch keine statische Startseite festgelegt (WordPress zeigt die neuesten Beiträge)?
+	 */
+	public static function startseite_frei(): bool {
+		return ! ( 'page' === get_option( 'show_on_front' ) && get_option( 'page_on_front' ) );
+	}
+
+	/**
 	 * Aktion ausführen.
 	 */
 	public static function aktion(): void {
@@ -158,7 +178,7 @@ final class Demo_Verwaltung {
 		$zeilen  = array();
 		switch ( $aufgabe ) {
 			case 'importieren':
-				$b      = ( new Demo_Import() )->importieren();
+				$b      = ( new Demo_Import() )->importieren( array( 'startseite_setzen' => ! empty( $_POST['startseite'] ) ) );
 				$titel  = sprintf( /* translators: %d: Anzahl */ __( '%d Beispielelemente angelegt.', 'hundegesundheit-praxis' ), count( $b['erstellt'] ) );
 				$zeilen = array_merge( $b['erstellt'], $b['fehler'] );
 				break;

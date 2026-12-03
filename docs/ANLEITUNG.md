@@ -123,7 +123,11 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 
 ## 9. Beispielinhalte
 
-- Import über das Angebot nach dem ersten Aktivieren, im Assistenten oder unter **Praxis → Beispielinhalte**. Bereits vorhandene Elemente werden übersprungen;
+- Import über das Angebot nach dem ersten Aktivieren, im Assistenten oder unter **Praxis → Beispielinhalte**.
+  Das Häkchen **„Beispiel-Startseite als Startseite festlegen“** steht an allen drei Stellen zur Verfügung, solange
+  noch keine Startseite festgelegt ist. Es wirkt auch, wenn die Beispielinhalte schon vorhanden sind. Ohne
+  festgelegte Startseite zeigt WordPress auf der Startseite die neuesten Beiträge. Umstellen lässt sich das
+  jederzeit unter **Einstellungen → Lesen → „Eine statische Seite“**. Bereits vorhandene Elemente werden übersprungen;
   eine eigene Seite mit gleichem Namen bleibt unverändert und wird gemeldet.
 - Die Liste zeigt je Element „unverändert“ oder „bearbeitet“. **Entfernen** verschiebt in den Papierkorb.
   Bearbeitete Elemente werden nur mit Zusatzbestätigung entfernt, Bilder nur, wenn sie nirgends mehr verwendet werden.

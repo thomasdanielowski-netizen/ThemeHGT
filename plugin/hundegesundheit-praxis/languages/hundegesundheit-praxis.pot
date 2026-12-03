@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T21:30:02+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:48:07+00:00\n"
 "Project-Id-Version: Hundegesundheit Praxis 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
 "X-Domain: hundegesundheit-praxis\n"
@@ -1283,6 +1283,7 @@ msgstr ""
 
 #: includes/class-assistent.php:386
 #: includes/class-beispiel-angebot.php:90
+#: includes/class-demo-verwaltung.php:132
 msgid "Beispiel-Startseite als Startseite festlegen"
 msgstr ""
 
@@ -1377,7 +1378,7 @@ msgid "Erst die Einrichtung starten"
 msgstr ""
 
 #: includes/class-beispiel-angebot.php:126
-#: includes/class-demo-verwaltung.php:154
+#: includes/class-demo-verwaltung.php:174
 msgid "Keine Berechtigung."
 msgstr ""
 
@@ -1494,54 +1495,62 @@ msgstr ""
 msgid "Aktionen"
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:130
+#: includes/class-demo-verwaltung.php:137
+msgid "Wirkt auch, wenn alle Beispielinhalte schon vorhanden sind. Sonst zeigt die Startseite die neuesten Beiträge."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:138
+msgid "Es ist bereits eine Startseite festgelegt – sie bleibt unverändert (Einstellungen → Lesen)."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:143
 msgid "Fehlende Beispielinhalte anlegen"
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:131
+#: includes/class-demo-verwaltung.php:144
 msgid "Unveränderte auf den neuesten Stand bringen"
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:134
-#: includes/class-demo-verwaltung.php:143
+#: includes/class-demo-verwaltung.php:147
+#: includes/class-demo-verwaltung.php:156
 msgid "Beispielinhalte entfernen"
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:139
+#: includes/class-demo-verwaltung.php:152
 msgid "Seiten, Angebote, Kurse und Artikel kommen in den Papierkorb, Menüs und Galerien werden gelöscht. Beispielbilder werden nur gelöscht, wenn sie nirgends mehr verwendet werden."
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:140
+#: includes/class-demo-verwaltung.php:153
 msgid "Auch von mir bearbeitete Beispielinhalte entfernen"
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:141
+#: includes/class-demo-verwaltung.php:154
 msgid "Dazu zur Bestätigung unten „ENTFERNEN“ eingeben."
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:142
+#: includes/class-demo-verwaltung.php:155
 msgid "Bestätigung (nur für bearbeitete Inhalte nötig)"
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-demo-verwaltung.php:162
+#: includes/class-demo-verwaltung.php:182
 #, php-format
 msgid "%d Beispielelemente angelegt."
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-demo-verwaltung.php:167
+#: includes/class-demo-verwaltung.php:187
 #, php-format
 msgid "%d Beispielelemente aktualisiert."
 msgstr ""
 
 #. translators: %d: Anzahl
-#: includes/class-demo-verwaltung.php:173
+#: includes/class-demo-verwaltung.php:193
 #, php-format
 msgid "%d Beispielelemente entfernt."
 msgstr ""
 
-#: includes/class-demo-verwaltung.php:176
+#: includes/class-demo-verwaltung.php:196
 msgid "Bearbeitete Inhalte wurden behalten, weil die Bestätigung fehlte."
 msgstr ""
 

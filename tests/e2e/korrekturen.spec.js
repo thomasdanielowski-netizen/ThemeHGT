@@ -36,3 +36,27 @@ test( 'Sammelaktion ohne Auswahl: Hinweis statt Fehlerseite', async ( { page } )
 	await page.locator( '#hgp-uebernehmen-top' ).click();
 	await expect( page.locator( '.notice-warning', { hasText: 'Bitte wählen Sie mindestens eine Anfrage' } ) ).toBeVisible();
 } );
+
+test( 'Beispielinhalte: Häkchen setzt die Startseite, auch wenn alles schon vorhanden ist', async ( { page } ) => {
+	const vorher = wpPhp( "echo get_option( 'show_on_front' ) . '|' . (int) get_option( 'page_on_front' );" );
+	const startseite = wpPhp( "echo Hundegesundheit\\Praxis\\Demo_Import::finden( 'seite-startseite' );" );
+	expect( Number( startseite ) ).toBeGreaterThan( 0 );
+	wpPhp( "update_option( 'show_on_front', 'posts' ); update_option( 'page_on_front', 0 );" );
+	try {
+		await anmelden( page );
+		await page.goto( BASIS + '/wp-admin/admin.php?page=hgp-beispielinhalte' );
+		const haken = page.getByLabel( 'Beispiel-Startseite als Startseite festlegen' );
+		await expect( haken ).toBeChecked();
+		await expect( haken ).toBeEnabled();
+		await page.getByRole( 'button', { name: 'Fehlende Beispielinhalte anlegen' } ).click();
+		await expect( page.locator( '.notice' ).filter( { hasText: 'Einstellung „Startseite“' } ) ).toBeVisible();
+		expect( wpPhp( "echo get_option( 'show_on_front' ) . '|' . (int) get_option( 'page_on_front' );" ) ).toBe( `page|${ startseite }` );
+
+		// Ist eine Startseite festgelegt, ist das Häkchen gesperrt.
+		await page.goto( BASIS + '/wp-admin/admin.php?page=hgp-beispielinhalte' );
+		await expect( page.getByLabel( 'Beispiel-Startseite als Startseite festlegen' ) ).toBeDisabled();
+	} finally {
+		const [ zeigt, seite ] = vorher.split( '|' );
+		wpPhp( `update_option( 'show_on_front', '${ zeigt }' ); update_option( 'page_on_front', ${ Number( seite ) } );` );
+	}
+} );
