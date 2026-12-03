@@ -21,7 +21,8 @@ final class Bloecke {
 		$asset = include HGP_PFAD . 'assets/js/ssr-bloecke.asset.php';
 		wp_register_script( 'hgp-ssr-bloecke', HGP_URL . 'assets/js/ssr-bloecke.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'hgp-ssr-bloecke', 'hundegesundheit-praxis' );
-		wp_register_style( 'hgp-bloecke', HGP_URL . 'assets/css/bloecke.css', array(), (string) filemtime( HGP_PFAD . 'assets/css/bloecke.css' ) );
+		$css = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! file_exists( HGP_PFAD . 'assets/css/bloecke.min.css' ) ? 'assets/css/bloecke.css' : 'assets/css/bloecke.min.css';
+		wp_register_style( 'hgp-bloecke', HGP_URL . $css, array(), (string) filemtime( HGP_PFAD . $css ) );
 
 		$dateien = glob( HGP_PFAD . 'blocks/*/block.json' );
 		foreach ( is_array( $dateien ) ? $dateien : array() as $datei ) {

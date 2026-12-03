@@ -9,10 +9,13 @@
     "screenshots": "node tools/screenshots.mjs",
     "test:e2e": "playwright test --trace off",
     "zip": "bash tools/zip-bauen.sh",
-    "kontraste": "node tools/kontraste-pruefen.mjs"
+    "kontraste": "node tools/kontraste-pruefen.mjs",
+    "css": "lightningcss --minify theme/hundegesundheit/assets/css/komponenten.css -o theme/hundegesundheit/assets/css/komponenten.min.css && lightningcss --minify plugin/hundegesundheit-praxis/assets/css/bloecke.css -o plugin/hundegesundheit-praxis/assets/css/bloecke.min.css",
+    "lighthouse": "bash tools/lighthouse.sh"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "lightningcss-cli": "^1.30.2"
   }
 }

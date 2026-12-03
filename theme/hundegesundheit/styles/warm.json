@@ -140,7 +140,7 @@
               "fontWeight": "200 1000",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/nunito-sans/nunito-sans-latin-standard-normal.woff2"
+                "file:./assets/fonts/nunito-sans/nunito-sans-latin-wght-normal.woff2"
               ]
             },
             {
@@ -149,7 +149,7 @@
               "fontWeight": "200 1000",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/nunito-sans/nunito-sans-latin-standard-italic.woff2"
+                "file:./assets/fonts/nunito-sans/nunito-sans-latin-wght-italic.woff2"
               ]
             }
           ]

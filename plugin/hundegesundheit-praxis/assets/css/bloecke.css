@@ -262,6 +262,14 @@
 .hgp-galerie__filter[hidden] {
 	display: none;
 }
+/* Mit JavaScript: Platz von Anfang an freihalten, damit die Bilder beim Einblenden nicht springen.
+   visibility: hidden hält die noch wirkungslosen Knöpfe von Fokus und Hilfstechnik fern. */
+@media (scripting: enabled) {
+	.hgp-galerie__filter[hidden] {
+		display: flex;
+		visibility: hidden;
+	}
+}
 :where(.hgp-galerie__filter) {
 	display: flex;
 	flex-wrap: wrap;

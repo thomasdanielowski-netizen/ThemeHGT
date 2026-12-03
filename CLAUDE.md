@@ -39,5 +39,9 @@ Erster Einsatz: „Eefje – Hundegesundheit“. Anbieterdaten stehen **nie** im
 - `composer lint` – PHPCS (WordPress Coding Standards)
 - `composer test` – PHPUnit (Datenbank `wptests`)
 - `npm run farben` – Prüfung auf feste Farbwerte
+- `npm run kontraste` – Kontrastprüfung aller Paletten (AA)
+- `npm run css` – minifizierte CSS-Dateien erzeugen (nach jeder Änderung an `komponenten.css` / `bloecke.css`;
+  ausgeliefert wird `*.min.css`, mit `SCRIPT_DEBUG` die Quelle)
+- `npm run lighthouse` – Lighthouse mobil je Design nach `artefakte/lighthouse/`
 - `npm run screenshots` – Screenshots Desktop/Mobil/Editor nach `artefakte/`
 - `npm run zip` – installierbare ZIPs nach `dist/`
