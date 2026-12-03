@@ -38,7 +38,7 @@ jobs:
       - run: npm run farben
       - run: npm run kontraste
       - name: Minifiziertes CSS aktuell
-        run: npm run css && git diff --exit-code -- "*.min.css"
+        run: npm rebuild lightningcss-cli && npm run css && git diff --exit-code -- "*.min.css"
       - name: WordPress herunterladen
         run: |
           curl -sSL "https://wordpress.org/wordpress-${{ matrix.wp }}.tar.gz" | tar -xz -C "$RUNNER_TEMP"
