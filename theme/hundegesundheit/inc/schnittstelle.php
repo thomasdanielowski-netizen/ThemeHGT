@@ -1,0 +1,181 @@
+<?php
+/**
+ * Schnittstelle für den Einrichtungsassistenten des Plugins (oder anderer Erweiterungen).
+ *
+ * Alle Änderungen laufen über den Farbdienst (globale Stile, Konfliktschutz). Ist ein anderes Theme
+ * aktiv, gibt es diese Filter nicht und der Assistent blendet die Gestaltungsschritte aus.
+ *
+ * Filter:
+ * - hgt_designs: Liste der Designs (Stilvariationen) mit aktivem Design.
+ * - hgt_design_anwenden: Design wählen ( $ergebnis, $slug, $kennung ) → true|WP_Error.
+ * - hgt_farben: wichtigste Farben mit aktuellem Wert, Vorlagenwert und Kennung.
+ * - hgt_farben_speichern: Farben speichern ( $ergebnis, $farben, $kennung ) → true|WP_Error.
+ * - hgt_farben_zuruecksetzen: Vorlagenfarben wiederherstellen ( $ergebnis, $kennung ) → true|WP_Error.
+ * - hgt_farb_hinweise: Kontrastwarnungen für eine Farbauswahl ( $hinweise, $farben ) → string[].
+ *
+ * @package Hundegesundheit\Theme
+ */
+
+use Hundegesundheit\Theme\Globale_Stile;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Farben, die im Assistenten und unter „Design & Farben“ einfach änderbar sind.
+ *
+ * @return array<string, string> Slug => Beschriftung.
+ */
+function hgt_einfache_farben(): array {
+	return array(
+		'primaer'        => __( 'Hauptfarbe (Schaltflächen, Links)', 'hundegesundheit' ),
+		'primaer-hover'  => __( 'Hauptfarbe bei Berührung', 'hundegesundheit' ),
+		'akzent'         => __( 'Akzentfarbe (Linien, Haken)', 'hundegesundheit' ),
+		'flaeche-akzent' => __( 'Akzentfläche (z. B. hinter dem Einstieg)', 'hundegesundheit' ),
+		'flaeche'        => __( 'Helle Abschnittsfläche', 'hundegesundheit' ),
+	);
+}
+
+/**
+ * Designs = Stilvariationen des Themes.
+ *
+ * @param array<int, array<string, mixed>> $liste Bisherige Liste.
+ * @return array<int, array<string, mixed>>
+ */
+function hgt_designs( $liste ) {
+	$aktiv = (string) wp_get_global_settings( array( 'custom', 'design' ) );
+	foreach ( WP_Theme_JSON_Resolver::get_style_variations() as $variation ) {
+		$slug = (string) ( $variation['settings']['custom']['design'] ?? sanitize_title( $variation['title'] ?? '' ) );
+		if ( '' === $slug ) {
+			continue;
+		}
+		$liste[] = array(
+			'slug'         => $slug,
+			'titel'        => (string) ( $variation['title'] ?? $slug ),
+			'beschreibung' => (string) ( $variation['description'] ?? '' ),
+			'aktiv'        => $slug === $aktiv,
+		);
+	}
+	return $liste;
+}
+add_filter( 'hgt_designs', 'hgt_designs' );
+
+/**
+ * Design anwenden: Einstellungen und Stile der Variation übernehmen (wie im Website-Editor).
+ *
+ * @param mixed  $ergebnis Vorheriges Ergebnis.
+ * @param string $slug     Design.
+ * @param string $kennung  Kennung beim Laden des Formulars.
+ * @return true|WP_Error
+ */
+function hgt_design_anwenden( $ergebnis, $slug, $kennung ) {
+	foreach ( WP_Theme_JSON_Resolver::get_style_variations() as $variation ) {
+		if ( ( $variation['settings']['custom']['design'] ?? '' ) !== $slug ) {
+			continue;
+		}
+		$daten             = Globale_Stile::daten();
+		$daten['title']    = (string) ( $variation['title'] ?? '' );
+		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
+		$daten['styles']   = (array) ( $variation['styles'] ?? array() );
+		return Globale_Stile::speichern( $daten, (string) $kennung );
+	}
+	return new WP_Error( 'hgt_unbekanntes_design', __( 'Dieses Design gibt es nicht.', 'hundegesundheit' ) );
+}
+add_filter( 'hgt_design_anwenden', 'hgt_design_anwenden', 10, 3 );
+
+/**
+ * Aktuelle und Vorlagenwerte der einfachen Farben.
+ *
+ * @return array{kennung: string, farben: array<string, array{name: string, farbe: string, vorlage: string}>}
+ */
+function hgt_farben(): array {
+	$vorlage = array();
+	foreach ( (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ), array( 'origin' => 'base' ) ) as $eintrag ) {
+		$vorlage[ $eintrag['slug'] ] = $eintrag['color'];
+	}
+	$farben = array();
+	foreach ( hgt_einfache_farben() as $slug => $name ) {
+		$farben[ $slug ] = array(
+			'name'    => $name,
+			'farbe'   => Globale_Stile::farbe( $slug ),
+			'vorlage' => (string) ( $vorlage[ $slug ] ?? '' ),
+		);
+	}
+	return array(
+		'kennung' => Globale_Stile::kennung(),
+		'farben'  => $farben,
+	);
+}
+add_filter( 'hgt_farben', 'hgt_farben' );
+
+/**
+ * Farben speichern (nur bekannte Slugs, nur gültige Hex-Werte).
+ *
+ * @param mixed                 $ergebnis Vorheriges Ergebnis.
+ * @param array<string, string> $farben   Slug => Farbe.
+ * @param string                $kennung  Kennung beim Laden.
+ * @return true|WP_Error
+ */
+function hgt_farben_speichern( $ergebnis, $farben, $kennung ) {
+	$daten     = Globale_Stile::daten();
+	$geaendert = false;
+	foreach ( (array) $farben as $slug => $farbe ) {
+		$farbe = sanitize_hex_color( (string) $farbe );
+		if ( ! $farbe || ! array_key_exists( $slug, hgt_einfache_farben() ) || strtolower( $farbe ) === strtolower( Globale_Stile::farbe( $slug ) ) ) {
+			continue;
+		}
+		Globale_Stile::palette_setzen( $daten, (string) $slug, $farbe );
+		$geaendert = true;
+	}
+	return $geaendert ? Globale_Stile::speichern( $daten, (string) $kennung ) : true;
+}
+add_filter( 'hgt_farben_speichern', 'hgt_farben_speichern', 10, 3 );
+
+/**
+ * Vorlagenfarben des aktiven Designs wiederherstellen (andere Anpassungen bleiben).
+ *
+ * @param mixed  $ergebnis Vorheriges Ergebnis.
+ * @param string $kennung  Kennung beim Laden.
+ * @return true|WP_Error
+ */
+function hgt_farben_zuruecksetzen( $ergebnis, $kennung ) {
+	$daten = Globale_Stile::daten();
+	unset( $daten['settings']['color']['palette'] );
+	return Globale_Stile::speichern( $daten, (string) $kennung );
+}
+add_filter( 'hgt_farben_zuruecksetzen', 'hgt_farben_zuruecksetzen', 10, 2 );
+
+/**
+ * Kontrastwarnungen für eine Farbauswahl (fehlende Werte: aktuelle Palette).
+ *
+ * @param string[]              $hinweise Bisherige Hinweise.
+ * @param array<string, string> $farben   Slug => Farbe.
+ * @return string[]
+ */
+function hgt_farb_hinweise( $hinweise, $farben ) {
+	$wert   = static function ( string $slug ) use ( $farben ): string {
+		$farbe = (string) ( $farben[ $slug ] ?? '' );
+		return '' !== $farbe ? $farbe : Globale_Stile::farbe( $slug );
+	};
+	$pruefe = array(
+		array( 'primaer', 'schaltflaeche-text', 4.5, __( 'Schrift auf Schaltflächen', 'hundegesundheit' ) ),
+		array( 'primaer', 'hintergrund', 4.5, __( 'Links auf hellem Hintergrund', 'hundegesundheit' ) ),
+		array( 'primaer-hover', 'schaltflaeche-text', 4.5, __( 'Schaltflächen bei Berührung', 'hundegesundheit' ) ),
+		array( 'flaeche-akzent', 'ueberschrift', 4.5, __( 'Überschriften auf der Akzentfläche', 'hundegesundheit' ) ),
+		array( 'flaeche', 'text', 4.5, __( 'Text auf der Abschnittsfläche', 'hundegesundheit' ) ),
+		array( 'akzent', 'hintergrund', 3.0, __( 'Akzentlinien und Haken', 'hundegesundheit' ) ),
+	);
+	foreach ( $pruefe as [ $a, $b, $mindestens, $text ] ) {
+		$verhaeltnis = Globale_Stile::kontrast( $wert( $a ), $wert( $b ) );
+		if ( $verhaeltnis > 0 && $verhaeltnis < $mindestens ) {
+			$hinweise[] = sprintf(
+				/* translators: 1: Bereich, 2: Kontrast, 3: Mindestwert */
+				__( '%1$s: Kontrast %2$s : 1 (mindestens %3$s : 1 empfohlen).', 'hundegesundheit' ),
+				$text,
+				number_format_i18n( $verhaeltnis, 2 ),
+				number_format_i18n( $mindestens, 1 )
+			);
+		}
+	}
+	return $hinweise;
+}
+add_filter( 'hgt_farb_hinweise', 'hgt_farb_hinweise', 10, 2 );

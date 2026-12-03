@@ -40,6 +40,8 @@ final class Plugin {
 			Admin_Einstellungen::registrieren();
 			Angebot_Liste::registrieren();
 			Hinweise::registrieren();
+			Assistent::registrieren();
+			Demo_Verwaltung::registrieren();
 		}
 
 		add_filter( 'render_block', array( Bindings::class, 'leere_bloecke_entfernen' ), 9, 3 );
