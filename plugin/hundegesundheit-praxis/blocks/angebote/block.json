@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/angebote",
+  "title": "Angebote",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "Zeigt die aktiven Angebote als Karten. Reihenfolge und Inhalte pflegen Sie unter „Angebote“.",
+  "keywords": [ "Leistungen", "Preise", "Karten" ],
+  "textdomain": "hundegesundheit-praxis",
+  "attributes": {
+    "anzahl": { "type": "integer", "default": 0 },
+    "bereich": { "type": "integer", "default": 0 },
+    "ueberschriftEbene": { "type": "integer", "default": 3, "enum": [ 2, 3, 4 ] },
+    "bilderZeigen": { "type": "boolean", "default": true }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "margin": true }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

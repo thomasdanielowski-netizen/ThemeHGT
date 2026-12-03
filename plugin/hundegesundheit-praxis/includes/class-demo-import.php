@@ -1,0 +1,529 @@
+<?php
+/**
+ * Import und Entfernen von Beispielinhalten.
+ *
+ * Grundsätze:
+ * - Jedes importierte Element trägt einen stabilen Schlüssel (_hgp_demo_id) und einen Inhalts-Hash
+ *   (_hgp_demo_hash). Existiert der Schlüssel bereits, wird das Element übersprungen – nie überschrieben.
+ * - Eine vorhandene Seite mit gleicher Kurzadresse, die nicht aus dem Import stammt, bleibt unberührt.
+ * - Startseite, Menüs und Kontaktseite werden nur gesetzt, wenn noch nichts eingerichtet ist.
+ * - Der Testmodus für Anfragen wird hier nie verändert.
+ *
+ * @package Hundegesundheit\Praxis
+ */
+
+namespace Hundegesundheit\Praxis;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Importiert Seiten, Angebote, Bilder und Menüs aus demo/.
+ */
+final class Demo_Import {
+
+	public const SCHLUESSEL = '_hgp_demo_id';
+	public const HASH       = '_hgp_demo_hash';
+
+	/**
+	 * Bericht des letzten Laufs.
+	 *
+	 * @var array{erstellt: string[], uebersprungen: string[], fehler: string[]}
+	 */
+	private array $bericht = array(
+		'erstellt'      => array(),
+		'uebersprungen' => array(),
+		'fehler'        => array(),
+	);
+
+	/**
+	 * Zuordnung Demo-Schlüssel => Beitrags-ID (vorhanden oder neu).
+	 *
+	 * @var array<string, int>
+	 */
+	private array $ids = array();
+
+	/**
+	 * Führt den Import aus.
+	 *
+	 * @param array{startseite_setzen?: bool} $optionen Optionen.
+	 * @return array{erstellt: string[], uebersprungen: string[], fehler: string[]}
+	 */
+	public function importieren( array $optionen = array() ): array {
+		$daten = self::daten();
+		if ( ! $daten ) {
+			$this->bericht['fehler'][] = __( 'Die Beispieldaten konnten nicht gelesen werden.', 'hundegesundheit-praxis' );
+			return $this->bericht;
+		}
+
+		$this->bilder_importieren();
+		foreach ( $daten['angebote'] as $angebot ) {
+			$this->angebot_importieren( $angebot );
+		}
+		// Seiten zweimal durchlaufen: zuerst anlegen (IDs/URLs), dann Verweise zwischen Seiten auflösen.
+		foreach ( $daten['seiten'] as $seite ) {
+			$this->seite_anlegen( $seite );
+		}
+		foreach ( $daten['seiten'] as $seite ) {
+			$this->seite_inhalt_setzen( $seite );
+		}
+		foreach ( $daten['menues'] as $menue ) {
+			$this->menue_importieren( $menue );
+		}
+		$this->einstellungen_ergaenzen( $daten );
+
+		if ( ! empty( $optionen['startseite_setzen'] ) ) {
+			$this->startseite_setzen( (string) $daten['startseite'] );
+		}
+
+		flush_rewrite_rules( false );
+		return $this->bericht;
+	}
+
+	/**
+	 * Entfernt importierte Beispielinhalte (in den Papierkorb, Bilder endgültig, wenn unbenutzt).
+	 *
+	 * @param bool $auch_bearbeitete Auch Elemente entfernen, die nach dem Import bearbeitet wurden.
+	 * @return array{entfernt: string[], behalten: string[]}
+	 */
+	public static function entfernen( bool $auch_bearbeitete = false ): array {
+		$bericht    = array(
+			'entfernt' => array(),
+			'behalten' => array(),
+		);
+		$posten     = get_posts(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
+			)
+		);
+		$navigation = get_posts(
+			array(
+				'post_type'      => array( 'wp_navigation', 'attachment' ),
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
+			)
+		);
+		$bilder     = array();
+		foreach ( array_merge( $posten, $navigation ) as $post ) {
+			if ( 'attachment' === $post->post_type ) {
+				$bilder[ $post->ID ] = $post;
+				continue;
+			}
+			$titel = sprintf( '%s „%s“', $post->post_type, $post->post_title );
+			if ( ! $auch_bearbeitete && self::wurde_bearbeitet( $post ) ) {
+				$bericht['behalten'][] = $titel . ' (' . __( 'nach dem Import bearbeitet', 'hundegesundheit-praxis' ) . ')';
+				continue;
+			}
+			if ( 'wp_navigation' === $post->post_type ) {
+				wp_delete_post( $post->ID, true );
+			} else {
+				wp_trash_post( $post->ID );
+			}
+			$bericht['entfernt'][] = $titel;
+		}
+		foreach ( $bilder as $id => $bild ) {
+			if ( self::bild_wird_verwendet( (int) $id ) ) {
+				$bericht['behalten'][] = sprintf( 'Bild „%s“ (%s)', $bild->post_title, __( 'wird noch verwendet', 'hundegesundheit-praxis' ) );
+				continue;
+			}
+			wp_delete_attachment( (int) $id, true );
+			$bericht['entfernt'][] = sprintf( 'Bild „%s“', $bild->post_title );
+		}
+		return $bericht;
+	}
+
+	/**
+	 * Wurde ein importiertes Element nachträglich verändert?
+	 *
+	 * @param \WP_Post $post Beitrag.
+	 */
+	public static function wurde_bearbeitet( \WP_Post $post ): bool {
+		$hash = (string) get_post_meta( $post->ID, self::HASH, true );
+		return '' !== $hash && ! hash_equals( $hash, self::inhalts_hash( $post->post_title, $post->post_content ) );
+	}
+
+	/**
+	 * Hash über Titel und Inhalt.
+	 *
+	 * @param string $titel  Titel.
+	 * @param string $inhalt Inhalt.
+	 */
+	public static function inhalts_hash( string $titel, string $inhalt ): string {
+		return md5( $titel . "\n" . $inhalt );
+	}
+
+	/**
+	 * Liest demo/inhalte.json.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	public static function daten(): ?array {
+		$json  = file_get_contents( HGP_PFAD . 'demo/inhalte.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei.
+		$daten = json_decode( (string) $json, true );
+		return is_array( $daten ) ? $daten : null;
+	}
+
+	/**
+	 * Vorhandenes Element mit Demo-Schlüssel finden.
+	 *
+	 * @param string $schluessel Demo-Schlüssel.
+	 */
+	public static function finden( string $schluessel ): int {
+		$treffer = get_posts(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'inherit' ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
+				'meta_value'     => $schluessel, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- einmalige Verwaltungsaktion.
+			)
+		);
+		if ( ! $treffer ) {
+			// Navigationsmenüs sind nicht in „any“ enthalten.
+			$treffer = get_posts(
+				array(
+					'post_type'      => array( 'wp_navigation' ),
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => self::SCHLUESSEL, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmalige Verwaltungsaktion.
+					'meta_value'     => $schluessel, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- einmalige Verwaltungsaktion.
+				)
+			);
+		}
+		return $treffer ? (int) $treffer[0] : 0;
+	}
+
+	/**
+	 * Bilder aus demo/bilder/ in die Mediathek übernehmen.
+	 */
+	private function bilder_importieren(): void {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$json      = file_get_contents( HGP_PFAD . 'demo/bilder/nachweis.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei.
+		$nachweise = json_decode( (string) $json, true );
+		foreach ( is_array( $nachweise ) ? $nachweise : array() as $bild ) {
+			$schluessel = 'bild-' . $bild['datei'];
+			$vorhanden  = self::finden( $schluessel );
+			if ( $vorhanden ) {
+				$this->ids[ $schluessel ]         = $vorhanden;
+				$this->bericht['uebersprungen'][] = sprintf( 'Bild %s (bereits vorhanden)', $bild['datei'] );
+				continue;
+			}
+			$quelle = HGP_PFAD . 'demo/bilder/' . $bild['datei'];
+			$temp   = wp_tempnam( $bild['datei'] );
+			if ( ! $temp || ! copy( $quelle, $temp ) ) {
+				$this->bericht['fehler'][] = sprintf( 'Bild %s konnte nicht kopiert werden.', $bild['datei'] );
+				continue;
+			}
+			$beschreibung = sprintf(
+				/* translators: 1: Urheber, 2: Lizenz, 3: Quelle */
+				__( 'Beispielbild. Foto: %1$s, Lizenz: %2$s, Quelle: %3$s', 'hundegesundheit-praxis' ),
+				$bild['urheber'],
+				$bild['lizenz'],
+				$bild['quelle']
+			);
+			$id = media_handle_sideload(
+				array(
+					'name'     => $bild['datei'],
+					'tmp_name' => $temp,
+				),
+				0,
+				null,
+				array(
+					'post_title'   => $bild['alt'],
+					'post_content' => $beschreibung,
+				)
+			);
+			if ( is_wp_error( $id ) ) {
+				wp_delete_file( $temp );
+				$this->bericht['fehler'][] = sprintf( 'Bild %s: %s', $bild['datei'], $id->get_error_message() );
+				continue;
+			}
+			update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $bild['alt'] ) );
+			update_post_meta( $id, self::SCHLUESSEL, $schluessel );
+			$this->ids[ $schluessel ]    = (int) $id;
+			$this->bericht['erstellt'][] = sprintf( 'Bild %s', $bild['datei'] );
+		}
+	}
+
+	/**
+	 * Ein Angebot anlegen.
+	 *
+	 * @param array<string, mixed> $angebot Daten.
+	 */
+	private function angebot_importieren( array $angebot ): void {
+		$vorhanden = self::finden( $angebot['id'] );
+		if ( $vorhanden ) {
+			$this->ids[ $angebot['id'] ]      = $vorhanden;
+			$this->bericht['uebersprungen'][] = sprintf( 'Angebot „%s“ (bereits vorhanden)', $angebot['titel'] );
+			return;
+		}
+		$inhalt = "<!-- wp:paragraph -->\n<p>" . esc_html( $angebot['inhalt'] ) . "</p>\n<!-- /wp:paragraph -->";
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => Angebot_Typ::TYP,
+					'post_status'  => $angebot['status'],
+					'post_title'   => $angebot['titel'],
+					'post_excerpt' => $angebot['auszug'],
+					'post_content' => $inhalt,
+					'menu_order'   => (int) $angebot['reihenfolge'],
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			$this->bericht['fehler'][] = sprintf( 'Angebot „%s“: %s', $angebot['titel'], $id->get_error_message() );
+			return;
+		}
+		foreach ( (array) ( $angebot['meta'] ?? array() ) as $schluessel => $wert ) {
+			update_post_meta( $id, $schluessel, $wert );
+		}
+		$bild = $this->ids[ 'bild-' . ( $angebot['bild'] ?? '' ) ] ?? 0;
+		if ( $bild ) {
+			set_post_thumbnail( $id, $bild );
+		}
+		$this->markieren( (int) $id, $angebot['id'] );
+		$this->ids[ $angebot['id'] ] = (int) $id;
+		$this->bericht['erstellt'][] = sprintf( 'Angebot „%s“ (%s)', $angebot['titel'], 'publish' === $angebot['status'] ? 'aktiv' : 'Entwurf' );
+	}
+
+	/**
+	 * Seite (zunächst ohne Inhalt) anlegen, damit Verweise aufgelöst werden können.
+	 *
+	 * @param array<string, mixed> $seite Daten.
+	 */
+	private function seite_anlegen( array $seite ): void {
+		$vorhanden = self::finden( $seite['id'] );
+		if ( $vorhanden ) {
+			$this->ids[ $seite['id'] ]        = $vorhanden;
+			$this->bericht['uebersprungen'][] = sprintf( 'Seite „%s“ (bereits importiert)', $seite['titel'] );
+			return;
+		}
+		$fremde = get_page_by_path( $seite['slug'], OBJECT, 'page' );
+		if ( $fremde ) {
+			$this->bericht['uebersprungen'][] = sprintf( 'Seite „%s“ (eine eigene Seite mit der Adresse „%s“ existiert bereits und bleibt unverändert)', $seite['titel'], $seite['slug'] );
+			return;
+		}
+		$id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'   => 'page',
+					'post_status' => 'draft',
+					'post_title'  => $seite['titel'],
+					'post_name'   => $seite['slug'],
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			$this->bericht['fehler'][] = sprintf( 'Seite „%s“: %s', $seite['titel'], $id->get_error_message() );
+			return;
+		}
+		update_post_meta( $id, self::SCHLUESSEL, $seite['id'] );
+		update_post_meta( $id, '_hgp_demo_neu', 1 );
+		if ( ! empty( $seite['vorlage'] ) ) {
+			update_post_meta( $id, '_wp_page_template', sanitize_key( $seite['vorlage'] ) );
+		}
+		$this->ids[ $seite['id'] ] = (int) $id;
+	}
+
+	/**
+	 * Inhalt einer neu angelegten Seite setzen und veröffentlichen.
+	 *
+	 * @param array<string, mixed> $seite Daten.
+	 */
+	private function seite_inhalt_setzen( array $seite ): void {
+		$id = $this->ids[ $seite['id'] ] ?? 0;
+		if ( ! $id || ! get_post_meta( $id, '_hgp_demo_neu', true ) ) {
+			return;
+		}
+		$roh    = (string) file_get_contents( HGP_PFAD . 'demo/seiten/' . basename( $seite['datei'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei.
+		$inhalt = $this->platzhalter_ersetzen( $roh );
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $id,
+					'post_content' => $inhalt,
+					'post_status'  => 'publish',
+				)
+			)
+		);
+		delete_post_meta( $id, '_hgp_demo_neu' );
+		$post = get_post( $id );
+		update_post_meta( $id, self::HASH, self::inhalts_hash( $post->post_title, $post->post_content ) );
+		$this->bericht['erstellt'][] = sprintf( 'Seite „%s“', $seite['titel'] );
+	}
+
+	/**
+	 * Platzhalter in Seiteninhalten ersetzen.
+	 *
+	 * %%bild-id:name%%, %%bild-url:name%%, %%bild-url-large:name%%, %%bild-alt:name%%, %%seite-url:id%%
+	 *
+	 * @param string $inhalt Rohinhalt.
+	 */
+	private function platzhalter_ersetzen( string $inhalt ): string {
+		return (string) preg_replace_callback(
+			'/%%(bild-id|bild-url|bild-url-large|bild-alt|seite-url):([a-z0-9\-]+)%%/',
+			function ( array $t ): string {
+				[ , $art, $name ] = $t;
+				if ( 'seite-url' === $art ) {
+					$id = $this->ids[ $name ] ?? 0;
+					return $id ? (string) get_permalink( $id ) : '';
+				}
+				$bild = $this->ids[ 'bild-' . $name . '.jpg' ] ?? 0;
+				switch ( $art ) {
+					case 'bild-id':
+						return (string) $bild;
+					case 'bild-url':
+						return $bild ? (string) wp_get_attachment_image_url( $bild, 'full' ) : '';
+					case 'bild-url-large':
+						return $bild ? (string) wp_get_attachment_image_url( $bild, 'large' ) : '';
+					case 'bild-alt':
+						return $bild ? esc_attr( (string) get_post_meta( $bild, '_wp_attachment_image_alt', true ) ) : '';
+				}
+				return '';
+			},
+			$inhalt
+		);
+	}
+
+	/**
+	 * Navigationsmenü anlegen, wenn noch keines mit dieser Kurzbezeichnung existiert.
+	 *
+	 * @param array<string, mixed> $menue Daten.
+	 */
+	private function menue_importieren( array $menue ): void {
+		$fremd = get_posts(
+			array(
+				'post_type'      => 'wp_navigation',
+				'name'           => $menue['slug'],
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( $fremd || self::finden( $menue['id'] ) ) {
+			$this->bericht['uebersprungen'][] = sprintf( 'Menü „%s“ (existiert bereits)', $menue['titel'] );
+			return;
+		}
+		$bloecke = array();
+		foreach ( $menue['eintraege'] as $eintrag ) {
+			if ( ! empty( $eintrag['archiv'] ) ) {
+				$url = get_post_type_archive_link( $eintrag['archiv'] );
+				if ( $url ) {
+					$bloecke[] = '<!-- wp:navigation-link ' . wp_json_encode(
+						array(
+							'label'     => $eintrag['label'],
+							'url'       => $url,
+							'kind'      => 'custom',
+							// Das Theme blendet den Link aus, solange es keine veröffentlichten Angebote gibt.
+							'className' => 'hgt-braucht-angebote',
+						),
+						JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+					) . ' /-->';
+				}
+				continue;
+			}
+			$id = $this->ids[ $eintrag['seite'] ] ?? 0;
+			if ( ! $id ) {
+				continue;
+			}
+			$bloecke[] = '<!-- wp:navigation-link ' . wp_json_encode(
+				array(
+					'label' => $eintrag['label'],
+					'type'  => 'page',
+					'id'    => $id,
+					'url'   => get_permalink( $id ),
+					'kind'  => 'post-type',
+				),
+				JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+			) . ' /-->';
+		}
+		$inhalt = implode( "\n", $bloecke );
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'wp_navigation',
+					'post_status'  => 'publish',
+					'post_title'   => $menue['titel'],
+					'post_name'    => $menue['slug'],
+					'post_content' => $inhalt,
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			$this->bericht['fehler'][] = sprintf( 'Menü „%s“: %s', $menue['titel'], $id->get_error_message() );
+			return;
+		}
+		$this->markieren( (int) $id, $menue['id'] );
+		$this->bericht['erstellt'][] = sprintf( 'Menü „%s“', $menue['titel'] );
+	}
+
+	/**
+	 * Fehlende Einstellungen (z. B. Kontaktseite) ergänzen – vorhandene bleiben.
+	 *
+	 * @param array<string, mixed> $daten Demodaten.
+	 */
+	private function einstellungen_ergaenzen( array $daten ): void {
+		$werte = Einstellungen::alle();
+		if ( empty( $werte['kontaktseite'] ) && ! empty( $this->ids[ $daten['einstellungen']['kontaktseite'] ] ) ) {
+			$werte['kontaktseite'] = $this->ids[ $daten['einstellungen']['kontaktseite'] ];
+			update_option( Einstellungen::OPTION, $werte );
+			$this->bericht['erstellt'][] = 'Einstellung „Kontaktseite“';
+		}
+	}
+
+	/**
+	 * Startseite nur setzen, wenn noch keine statische Startseite eingerichtet ist.
+	 *
+	 * @param string $schluessel Demo-Schlüssel der Startseite.
+	 */
+	private function startseite_setzen( string $schluessel ): void {
+		$id = $this->ids[ $schluessel ] ?? 0;
+		if ( ! $id ) {
+			return;
+		}
+		if ( 'page' === get_option( 'show_on_front' ) && get_option( 'page_on_front' ) ) {
+			$this->bericht['uebersprungen'][] = 'Startseite (es ist bereits eine Startseite festgelegt)';
+			return;
+		}
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $id );
+		$this->bericht['erstellt'][] = 'Einstellung „Startseite“';
+	}
+
+	/**
+	 * Demo-Schlüssel und Hash setzen.
+	 *
+	 * @param int    $id         Beitrag.
+	 * @param string $schluessel Demo-Schlüssel.
+	 */
+	private function markieren( int $id, string $schluessel ): void {
+		$post = get_post( $id );
+		update_post_meta( $id, self::SCHLUESSEL, $schluessel );
+		update_post_meta( $id, self::HASH, self::inhalts_hash( $post->post_title, $post->post_content ) );
+	}
+
+	/**
+	 * Wird ein Bild noch verwendet (Beitragsbild oder im Inhalt)?
+	 *
+	 * @param int $id Anhang.
+	 */
+	private static function bild_wird_verwendet( int $id ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- einmalige Verwaltungsaktion.
+		$als_beitragsbild = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_thumbnail_id' AND pm.meta_value = %d AND p.post_status <> 'trash'", $id ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- einmalige Verwaltungsaktion.
+		$im_inhalt = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','inherit','auto-draft') AND post_content LIKE %s", '%wp-image-' . $wpdb->esc_like( (string) $id ) . '%' ) );
+		return $als_beitragsbild + $im_inhalt > 0;
+	}
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "hinweis": "Beispielinhalte. Keine erfundenen Qualifikationen, Bewertungen, Heilversprechen oder Arbeitsorte. Preise sind bewusst „auf Anfrage“.",
+  "seiten": [
+    { "id": "seite-startseite", "titel": "Startseite", "slug": "startseite", "datei": "startseite.html", "vorlage": "page-ohne-titel" },
+    { "id": "seite-ueber-mich", "titel": "Über mich", "slug": "ueber-mich", "datei": "ueber-mich.html", "vorlage": "page-ohne-titel" },
+    { "id": "seite-galerie", "titel": "Galerie", "slug": "galerie", "datei": "galerie.html", "vorlage": "page-ohne-titel" },
+    { "id": "seite-kontakt", "titel": "Kontakt", "slug": "kontakt", "datei": "kontakt.html", "vorlage": "page-ohne-titel" },
+    { "id": "seite-impressum", "titel": "Impressum", "slug": "impressum", "datei": "impressum.html", "vorlage": "page-ohne-titel" },
+    { "id": "seite-datenschutz", "titel": "Datenschutzerklärung", "slug": "datenschutz", "datei": "datenschutz.html", "vorlage": "page-ohne-titel" }
+  ],
+  "angebote": [
+    {
+      "id": "angebot-gesundheitstraining",
+      "titel": "Gesundheitstraining",
+      "status": "publish",
+      "reihenfolge": 1,
+      "bild": "angebot-gesundheitstraining.jpg",
+      "auszug": "Gezielte Übungen für Kraft, Koordination und Beweglichkeit – abgestimmt auf Ihren Hund und Ihren Alltag.",
+      "inhalt": "Im Gesundheitstraining arbeiten wir mit kleinen, gut dosierten Übungen. Sie stärken Muskulatur und Körpergefühl und lassen sich leicht in Spaziergänge und den Alltag einbauen.",
+      "meta": { "hgp_dauer": "60 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Hunde jeden Alters, die beweglich und ausgeglichen bleiben sollen." }
+    },
+    {
+      "id": "angebot-ernaehrung",
+      "titel": "Ernährungsberatung",
+      "status": "publish",
+      "reihenfolge": 2,
+      "bild": "angebot-ernaehrung.jpg",
+      "auszug": "Eine ausgewogene Fütterung, die zu Alter, Aktivität und Vorlieben Ihres Hundes passt – verständlich und praxisnah.",
+      "inhalt": "Gemeinsam schauen wir auf die aktuelle Fütterung, Gewohnheiten und Vorlieben Ihres Hundes. Sie erhalten Empfehlungen, die sich im Alltag gut umsetzen lassen.",
+      "meta": { "hgp_dauer": "75 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Halterinnen und Halter, die die Fütterung ihres Hundes überprüfen oder umstellen möchten." }
+    },
+    {
+      "id": "angebot-senioren",
+      "titel": "Seniorenfitness",
+      "status": "publish",
+      "reihenfolge": 3,
+      "bild": "angebot-senioren.jpg",
+      "auszug": "Sanfte Bewegung und Beschäftigung, damit ältere Hunde aktiv und ausgeglichen bleiben.",
+      "inhalt": "Mit zunehmendem Alter verändern sich Bewegung und Bedürfnisse. Ruhige, abwechslungsreiche Übungen helfen, Freude an Bewegung und Beschäftigung zu erhalten.",
+      "meta": { "hgp_dauer": "45 Minuten", "hgp_preisart": "anfrage", "hgp_zielgruppe": "Ältere Hunde und ihre Menschen." }
+    },
+    {
+      "id": "angebot-physiotherapie",
+      "titel": "Physiotherapie",
+      "status": "draft",
+      "reihenfolge": 4,
+      "bild": "angebot-physiotherapie.jpg",
+      "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
+      "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Nennen Sie nur zutreffende Qualifikationen.",
+      "meta": { "hgp_preisart": "keine" }
+    },
+    {
+      "id": "angebot-tierheilpraktik",
+      "titel": "Tierheilpraktik",
+      "status": "draft",
+      "reihenfolge": 5,
+      "bild": "angebot-tierheilpraktik.jpg",
+      "auszug": "Vorbereitet, aber nicht öffentlich: Veröffentlichen Sie dieses Angebot nur, wenn Sie es tatsächlich anbieten.",
+      "inhalt": "Beschreiben Sie hier Ihr Angebot, sobald Sie es tatsächlich anbieten. Vermeiden Sie Heilversprechen und nennen Sie nur zutreffende Qualifikationen.",
+      "meta": { "hgp_preisart": "keine" }
+    }
+  ],
+  "menues": [
+    {
+      "id": "menue-haupt",
+      "slug": "hauptmenue",
+      "titel": "Hauptmenü",
+      "eintraege": [
+        { "label": "Angebote", "archiv": "hgp_angebot" },
+        { "label": "Über mich", "seite": "seite-ueber-mich" },
+        { "label": "Galerie", "seite": "seite-galerie" },
+        { "label": "Kontakt", "seite": "seite-kontakt" }
+      ]
+    },
+    {
+      "id": "menue-rechtliches",
+      "slug": "rechtliches",
+      "titel": "Rechtliches",
+      "eintraege": [
+        { "label": "Impressum", "seite": "seite-impressum" },
+        { "label": "Datenschutz", "seite": "seite-datenschutz" }
+      ]
+    }
+  ],
+  "einstellungen": {
+    "kontaktseite": "seite-kontakt"
+  },
+  "startseite": "seite-startseite"
+}
