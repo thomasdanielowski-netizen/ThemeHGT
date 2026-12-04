@@ -129,8 +129,9 @@ und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfo
 ## 5. Design & Farben (Menü „Design → Design & Farben“)
 
 - **Design wählen:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. „Klar Schlicht“ zeigt im Einstieg kein Foto,
-  sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; der Kopfbereich erscheint
-  ohne Schaltfläche „Anfrage stellen“, der Fußbereich einzeilig (Urheberhinweis, Impressum,
+  sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; die Bilder der Angebotskacheln
+  sitzen mit etwas Abstand und runden Ecken in der Kachel, der Kopfbereich erscheint ohne Schaltfläche „Anfrage stellen“,
+  der Fußbereich einzeilig (Urheberhinweis, Impressum,
   Datenschutz, „Anmeldung für das Praxisteam“). Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
   Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
 - **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.

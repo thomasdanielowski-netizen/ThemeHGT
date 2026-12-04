@@ -360,6 +360,7 @@
           "anheben-hover": "-3px",
           "bild-verhaeltnis": "3 / 2",
           "bild-radius": "0",
+          "bild-abstand": "0px",
           "innenabstand": "var(--wp--preset--spacing--40)"
         },
         "ueber": {

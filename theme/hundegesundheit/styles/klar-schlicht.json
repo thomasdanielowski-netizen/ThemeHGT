@@ -2,13 +2,17 @@
   "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
   "version": 3,
   "title": "Klar Schlicht",
-  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Kopfbereich ohne Schaltfläche.",
+  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotsbilder mit Abstand zum Kartenrand und runden Ecken, Kopfbereich ohne Schaltfläche.",
   "settings": {
     "custom": {
       "design": "klar-schlicht",
       "layout": {
         "kopf": {
           "aktion-anzeige": "none"
+        },
+        "karte": {
+          "bild-abstand": "var(--wp--preset--spacing--20)",
+          "bild-radius": "calc(var(--wp--custom--radius--mittel) - 4px)"
         },
         "hero": {
           "bild-anzeige": "none",
