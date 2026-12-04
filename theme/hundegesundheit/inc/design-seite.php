@@ -10,6 +10,7 @@
  */
 
 use Hundegesundheit\Theme\Einstieg_Hintergrund;
+use Hundegesundheit\Theme\Einstieg_Logo;
 use Hundegesundheit\Theme\Farbgedaechtnis;
 use Hundegesundheit\Theme\Globale_Stile;
 use Hundegesundheit\Theme\Textkarte;
@@ -29,6 +30,21 @@ function hgt_design_menue(): void {
 	);
 }
 add_action( 'admin_menu', 'hgt_design_menue' );
+
+/**
+ * Medienauswahl und Regler für das Logo im Einstieg.
+ *
+ * @param string $seite Hook der Seite.
+ */
+function hgt_design_skripte( string $seite ): void {
+	if ( 'appearance_page_hgt-design' !== $seite ) {
+		return;
+	}
+	wp_enqueue_media();
+	$datei = get_theme_file_path( 'assets/js/design-seite.js' );
+	wp_enqueue_script( 'hgt-design-seite', get_theme_file_uri( 'assets/js/design-seite.js' ), array(), HGT_VERSION . '-' . ( file_exists( $datei ) ? (string) filemtime( $datei ) : '0' ), true );
+}
+add_action( 'admin_enqueue_scripts', 'hgt_design_skripte' );
 
 /**
  * Schlüssel für eine zurückgehaltene Eingabe nach einem Konflikt.
@@ -92,6 +108,8 @@ function hgt_design_seite(): void {
 	$schrift      = $eingabe['schrift'] ?? Textkarte::schriftfarbe();
 	$deckkraft    = (int) ( $eingabe['deckkraft'] ?? Textkarte::deckkraft() );
 	$hg_wahl      = $eingabe['hintergrund'] ?? Einstieg_Hintergrund::aktuell();
+	$logo         = isset( $eingabe['logo'] ) && is_array( $eingabe['logo'] ) ? $eingabe['logo'] : Einstieg_Logo::aktuell();
+	$logo_id      = $logo['id'] ? (int) $logo['id'] : Einstieg_Logo::website_logo();
 	$farbeingabe  = $eingabe['farben'] ?? array();
 	$wiederholbar = Farbgedaechtnis::wiederherstellen_moeglich();
 	$hinweise     = (array) apply_filters( 'hgt_farb_hinweise', array(), $farbeingabe );
@@ -121,6 +139,7 @@ function hgt_design_seite(): void {
 							<tr><th scope="row"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( $eingabe['farbe'] ); ?></code></td><td><code><?php echo esc_html( $kartenfarbe ); ?></code></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Schriftfarbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( (string) ( $eingabe['schrift'] ?? '' ) ); ?></code></td><td><code><?php echo esc_html( Textkarte::schriftfarbe() ); ?></code></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Deckkraft der Karte', 'hundegesundheit' ); ?></th><td><?php echo esc_html( (int) ( $eingabe['deckkraft'] ?? 100 ) . ' %' ); ?></td><td><?php echo esc_html( Textkarte::deckkraft() . ' %' ); ?></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Logo im Einstieg', 'hundegesundheit' ); ?></th><td><?php echo esc_html( ! empty( $eingabe['logo']['an'] ) ? __( 'an', 'hundegesundheit' ) : __( 'aus', 'hundegesundheit' ) ); ?></td><td><?php echo esc_html( Einstieg_Logo::aktuell()['an'] ? __( 'an', 'hundegesundheit' ) : __( 'aus', 'hundegesundheit' ) ); ?></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Hintergrund des Einstiegs', 'hundegesundheit' ); ?></th><td><?php echo esc_html( Einstieg_Hintergrund::wahlen()[ $eingabe['hintergrund'] ?? Einstieg_Hintergrund::DESIGN ]['titel'] ?? '' ); ?></td><td><?php echo esc_html( Einstieg_Hintergrund::wahlen()[ Einstieg_Hintergrund::aktuell() ]['titel'] ); ?></td></tr>
 							<?php foreach ( $farben['farben'] as $slug => $farbe ) : ?>
 								<?php if ( isset( $farbeingabe[ $slug ] ) && strtolower( $farbeingabe[ $slug ] ) !== strtolower( $farbe['farbe'] ) ) : ?>
@@ -133,6 +152,8 @@ function hgt_design_seite(): void {
 						<a href="<?php echo esc_url( admin_url( 'themes.php?page=hgt-design' ) ); ?>"><?php esc_html_e( 'Aktuellen Stand neu laden', 'hundegesundheit' ); ?></a></p>
 				<?php endif; ?>
 			</div>
+		<?php elseif ( 'logo_fehlt' === $meldung ) : ?>
+			<div class="notice notice-warning"><p><?php esc_html_e( 'Gespeichert – aber das Logo im Einstieg wird nicht angezeigt, weil kein Bild gewählt ist und die Website kein Logo hat. Bitte wählen Sie ein Bild aus der Mediathek.', 'hundegesundheit' ); ?></p></div>
 		<?php elseif ( 'fehler' === $meldung ) : ?>
 			<div class="notice notice-error"><p><?php esc_html_e( 'Die Gestaltung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.', 'hundegesundheit' ); ?></p></div>
 		<?php endif; ?>
@@ -242,6 +263,43 @@ function hgt_design_seite(): void {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Logo im Einstieg', 'hundegesundheit' ); ?></th>
+					<td class="hgt-logo-einstieg" data-hgt-logo>
+						<input type="hidden" name="logo_an_gesendet" value="1">
+						<p><label><input type="checkbox" name="logo_an" value="1" <?php checked( (bool) $logo['an'] ); ?> aria-describedby="hgt-logo-hinweis"> <?php esc_html_e( 'Logo auf dem Hintergrund des Einstiegs anzeigen', 'hundegesundheit' ); ?></label></p>
+						<p class="description" id="hgt-logo-hinweis"><?php esc_html_e( 'Auf der Fläche des Designs ebenso wie auf einem Foto. Die Textkarte liegt immer darüber. Der Name der Website im Kopfbereich bleibt unverändert.', 'hundegesundheit' ); ?></p>
+						<input type="hidden" name="logo_id" value="<?php echo esc_attr( (string) $logo_id ); ?>">
+						<div data-hgt-logo-vorschau style="margin:0.5rem 0;max-width:240px;padding:0.5rem;border:1px dashed currentColor"><?php echo $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'style' => 'display:block;max-width:100%;height:auto' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress maskiert. ?></div>
+						<p>
+							<button type="button" class="button" data-hgt-logo-waehlen><?php esc_html_e( 'Bild wählen', 'hundegesundheit' ); ?></button>
+							<?php if ( Einstieg_Logo::website_logo() ) : ?>
+								<button type="button" class="button-link" data-hgt-logo-website="<?php echo esc_attr( (string) Einstieg_Logo::website_logo() ); ?>"><?php esc_html_e( 'Website-Logo verwenden', 'hundegesundheit' ); ?></button>
+							<?php endif; ?>
+						</p>
+						<p class="description"><?php esc_html_e( 'Voreinstellung ist das Logo der Website. Für dunkle Fotos eignet sich oft eine helle Fassung des Logos.', 'hundegesundheit' ); ?></p>
+						<p>
+							<label for="hgt-logo-x"><?php esc_html_e( 'Position waagerecht', 'hundegesundheit' ); ?></label><br>
+							<input type="range" id="hgt-logo-x" name="logo_x" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $logo['x'] ); ?>" aria-describedby="hgt-logo-x-wert" data-hgt-ausgabe="hgt-logo-x-wert">
+							<output id="hgt-logo-x-wert" for="hgt-logo-x"><?php echo esc_html( $logo['x'] . ' %' ); ?></output>
+							<span class="description"><?php esc_html_e( '(0 % = links, 100 % = rechts)', 'hundegesundheit' ); ?></span>
+						</p>
+						<p>
+							<label for="hgt-logo-y"><?php esc_html_e( 'Position senkrecht', 'hundegesundheit' ); ?></label><br>
+							<input type="range" id="hgt-logo-y" name="logo_y" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $logo['y'] ); ?>" aria-describedby="hgt-logo-y-wert" data-hgt-ausgabe="hgt-logo-y-wert">
+							<output id="hgt-logo-y-wert" for="hgt-logo-y"><?php echo esc_html( $logo['y'] . ' %' ); ?></output>
+							<span class="description"><?php esc_html_e( '(0 % = oben, 100 % = unten)', 'hundegesundheit' ); ?></span>
+						</p>
+						<p>
+							<label for="hgt-logo-breite"><?php esc_html_e( 'Breite', 'hundegesundheit' ); ?></label>
+							<input type="number" id="hgt-logo-breite" name="logo_breite" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $logo['breite'] ); ?>"> px
+							&nbsp;
+							<label for="hgt-logo-breite-mobil"><?php esc_html_e( 'auf dem Handy', 'hundegesundheit' ); ?></label>
+							<input type="number" id="hgt-logo-breite-mobil" name="logo_breite_mobil" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $logo['breite_mobil'] ); ?>"> px
+						</p>
+						<p class="description"><?php esc_html_e( 'Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Wirkung ansehen: Website in einem zweiten Tab neu laden.', 'hundegesundheit' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Textkarte', 'hundegesundheit' ); ?></th>
 					<td>
 						<fieldset>
@@ -345,6 +403,17 @@ function hgt_design_speichern(): void {
 	if ( ! array_key_exists( $hintergrund, Einstieg_Hintergrund::wahlen() ) ) {
 		$hintergrund = Einstieg_Hintergrund::DESIGN;
 	}
+	$logo = Einstieg_Logo::aktuell();
+	if ( isset( $_POST['logo_an_gesendet'] ) ) {
+		$logo = array(
+			'an'           => ! empty( $_POST['logo_an'] ),
+			'id'           => absint( $_POST['logo_id'] ?? 0 ),
+			'x'            => absint( $_POST['logo_x'] ?? 100 ),
+			'y'            => absint( $_POST['logo_y'] ?? 0 ),
+			'breite'       => absint( $_POST['logo_breite'] ?? 220 ),
+			'breite_mobil' => absint( $_POST['logo_breite_mobil'] ?? 120 ),
+		);
+	}
 	$farben = array();
 	if ( isset( $_POST['farben'] ) && is_array( $_POST['farben'] ) ) {
 		foreach ( wp_unslash( $_POST['farben'] ) as $slug => $wert ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- einzeln bereinigt.
@@ -368,6 +437,10 @@ function hgt_design_speichern(): void {
 		$daten = Globale_Stile::daten();
 		Textkarte::eintragen( $daten, $variante, $deckkraft );
 		Einstieg_Hintergrund::eintragen( $daten, $hintergrund );
+		$logo_gesetzt = Einstieg_Logo::eintragen( $daten, (bool) $logo['an'], (int) $logo['id'], (int) $logo['x'], (int) $logo['y'], (int) $logo['breite'], (int) $logo['breite_mobil'] );
+		if ( $logo['an'] && ! $logo_gesetzt ) {
+			$neue_meldung = 'logo_fehlt';
+		}
 		foreach ( $farben as $slug => $wert ) {
 			if ( strtolower( $wert ) !== strtolower( Globale_Stile::farbe( $slug ) ) ) {
 				Globale_Stile::palette_setzen( $daten, $slug, $wert );
@@ -393,6 +466,7 @@ function hgt_design_speichern(): void {
 					'schrift'     => '' !== $schrift ? $schrift : Textkarte::schriftfarbe(),
 					'deckkraft'   => $deckkraft,
 					'hintergrund' => $hintergrund,
+					'logo'        => $logo,
 					'farben'      => $farben,
 				),
 				HOUR_IN_SECONDS

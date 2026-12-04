@@ -95,6 +95,11 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 - **Hintergrund des Einstiegs:** „Wie im Design“ oder **„Foto als Hintergrund“**: Das Foto des Einstiegs füllt
   dann den ganzen Bereich, die Karte liegt darauf. So lässt sich z. B. bei Klar Schlicht die grüne Fläche durch ein
   Foto ersetzen. Das Foto selbst wählen Sie auf der Startseite im Abschnitt „Einstieg“.
+- **Logo im Einstieg:** zeigt ein Logo auf dem Hintergrund des Einstiegs – auf der Fläche ebenso wie auf einem
+  Foto. Voreinstellung ist das Logo der Website; über „Bild wählen“ lässt sich ein anderes Bild nehmen (z. B. eine
+  helle Fassung für dunkle Fotos). Position waagerecht und senkrecht per Regler (0 % = links bzw. oben, 100 % =
+  rechts bzw. unten), Breite in Pixeln, für das Handy eine eigene, kleinere Breite. Die Textkarte liegt immer über
+  dem Logo; der Name im Kopfbereich bleibt. Beim Designwechsel bleibt das Logo erhalten.
 - **Textkarte im Einstieg:** Weiß, **Eigene Farben**, Transparent oder **Im Bild**.
   - **Eigene Farben:** Hintergrundfarbe, Schriftfarbe und Deckkraft (100 % bis 0 % = durchsichtig) frei wählbar.
     Die Lesbarkeitsprüfung rechnet mit dem, was unter der Karte liegt; liegt die Karte auf einem Foto, mit dem

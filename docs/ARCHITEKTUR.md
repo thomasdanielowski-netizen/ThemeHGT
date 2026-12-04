@@ -78,6 +78,14 @@ des aktiven Designs zurück. Der Fokusrahmen im Einstieg folgt dem Token `text-f
   Kartenfarbe mit dem Untergrund – Farben der Einstiegsfläche, auf Fotos die Extreme Weiß und Schwarz – und meldet
   den ungünstigsten Wert.
 
+### Logo im Einstieg
+
+`inc/class-einstieg-logo.php` speichert Bild (`logo-bild` als `url("…")` aus der Mediathek, Zeichen wie `"` und `)`
+kodiert), Position (`logo-x`, `logo-y` in %) und Breite (`logo-breite`, `logo-breite-mobil`). Ausgegeben wird es als
+Hintergrund von `.hgt-hero::after` (z-index 0) im Inhaltsbereich – über Fläche und Foto, unter der Textkarte
+(z-index 1). Es ist Schmuck und erscheint nicht im Bedienungsbaum. `hgt_design_anwenden()` übernimmt die Logo-Tokens
+beim Designwechsel.
+
 ### Bekannte Grenzen
 
 - Der Website-Editor hat keinen eigenen Konfliktschutz: Speichert er mit veraltetem Stand, gewinnt er.

@@ -310,6 +310,29 @@ main.wp-block-group {
 	background: var(--wp--custom--layout--hero--deko);
 }
 
+/*
+ * Logo im Einstieg („Design & Farben“): frei positioniert und skaliert über Fläche und Foto,
+ * unter der Textkarte (z-index 1). 0 %/0 % = oben links im Inhaltsbereich, 100 %/100 % = unten rechts.
+ */
+.hgt-hero::after {
+	content: "";
+	position: absolute;
+	inset-block: var(--wp--preset--spacing--40);
+	inset-inline: var(--hgt-rand);
+	z-index: 0;
+	pointer-events: none;
+	background-image: var(--wp--custom--layout--hero--logo-bild, none);
+	background-repeat: no-repeat;
+	background-position: var(--wp--custom--layout--hero--logo-x, 100%) var(--wp--custom--layout--hero--logo-y, 0%);
+	background-size: min(100%, var(--wp--custom--layout--hero--logo-breite-mobil, 120px)) auto;
+}
+
+@media (min-width: 900px) {
+	.hgt-hero::after {
+		background-size: min(100%, var(--wp--custom--layout--hero--logo-breite, 220px)) auto;
+	}
+}
+
 .hgt-hero__raster {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);

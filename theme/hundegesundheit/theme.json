@@ -344,7 +344,8 @@
           "text-max-breite": "none",
           "mobil-bild-bis-rand": "1",
           "text-ueberlappung-oben": "0px",
-          "bild-anzeige": "flex"
+          "bild-anzeige": "flex",
+          "logo-bild": "none"
         },
         "merkmale": {
           "flaeche": "var(--wp--preset--color--hintergrund)",

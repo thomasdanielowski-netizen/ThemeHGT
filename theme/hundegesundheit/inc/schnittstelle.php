@@ -81,6 +81,7 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 		}
 		$daten       = Globale_Stile::daten();
 		$eigenes_css = hgt_eigenes_css( (array) ( $daten['styles'] ?? array() ) );
+		$logo        = \Hundegesundheit\Theme\Einstieg_Logo::aus_daten( $daten );
 		// Designs mit derselben Farbvorlage (z. B. Klar und Klar Panorama): angepasste Farben mitnehmen.
 		$bisher            = Farbgedaechtnis::design_von( $daten );
 		$gleiche_vorlage   = Farbgedaechtnis::vorlage( $bisher ) === Farbgedaechtnis::vorlage( (string) $slug );
@@ -88,6 +89,10 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 		$daten['title']    = (string) ( $variation['title'] ?? '' );
 		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
 		$daten['styles']   = array_replace_recursive( (array) ( $variation['styles'] ?? array() ), $eigenes_css );
+		// Das Logo im Einstieg gehört zur Website, nicht zum Design: beim Wechsel übernehmen.
+		foreach ( $logo as $schluessel => $wert ) {
+			$daten['settings']['custom']['layout']['hero'][ $schluessel ] = $wert;
+		}
 		if ( $gespeicherte_farben && ! Farbgedaechtnis::eintragen( $daten, (string) $slug ) && $aktuelle_farben ) {
 			Farbgedaechtnis::eintragen( $daten, (string) $slug, $aktuelle_farben );
 		}

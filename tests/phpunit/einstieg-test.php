@@ -6,6 +6,7 @@
  */
 
 use Hundegesundheit\Theme\Einstieg_Hintergrund;
+use Hundegesundheit\Theme\Einstieg_Logo;
 use Hundegesundheit\Theme\Globale_Stile;
 use Hundegesundheit\Theme\Textkarte;
 
@@ -117,6 +118,55 @@ class Einstieg_Test extends WP_UnitTestCase {
 		$this->assertSame( '#123456', Textkarte::schriftfarbe() );
 		$eintrag = array_values( array_filter( Globale_Stile::palette(), static fn( $e ) => 'textkarte-text' === $e['slug'] ) )[0];
 		$this->assertStringContainsString( 'Schrift der Textkarte', $eintrag['name'] );
+	}
+
+	/**
+	 * Bild in der Mediathek anlegen.
+	 */
+	private function bild(): int {
+		add_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' );
+		return (int) self::factory()->attachment->create_upload_object( HGP_PFAD . 'demo/bilder/hero-beagle-wiese.jpg' );
+	}
+
+	public function test_logo_im_einstieg() {
+		$bild  = $this->bild();
+		$daten = Globale_Stile::daten();
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, $bild, 85, 30, 360, 140 ) );
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+
+		$logo = Einstieg_Logo::aktuell();
+		$this->assertTrue( $logo['an'] );
+		$this->assertSame( array( $bild, 85, 30, 360, 140 ), array( $logo['id'], $logo['x'], $logo['y'], $logo['breite'], $logo['breite_mobil'] ) );
+		$css = wp_get_global_stylesheet( array( 'variables' ) );
+		$this->assertStringContainsString( '--wp--custom--layout--hero--logo-breite: 360px', $css );
+		$this->assertMatchesRegularExpression( '/--wp--custom--layout--hero--logo-bild: url\("[^"()]+hero-beagle-wiese[^"()]*\.jpg"\)/', $css );
+
+		// Bleibt beim Designwechsel erhalten.
+		$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, 'warm', Globale_Stile::kennung() ) );
+		$this->assertSame( $bild, Einstieg_Logo::aktuell()['id'] );
+
+		// Grenzen und Ausschalten.
+		$daten = Globale_Stile::daten();
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, $bild, 150, -5, 5, 5000 ) );
+		$hero = $daten['settings']['custom']['layout']['hero'];
+		$this->assertSame( array( '100%', '0%', '40px', '800px' ), array( $hero['logo-x'], $hero['logo-y'], $hero['logo-breite'], $hero['logo-breite-mobil'] ) );
+		$this->assertFalse( Einstieg_Logo::eintragen( $daten, false, $bild, 50, 50, 200, 100 ) );
+		$this->assertArrayNotHasKey( 'logo-bild', $daten['settings']['custom']['layout']['hero'] );
+	}
+
+	public function test_logo_nur_aus_bildern_und_voreinstellung_website_logo() {
+		$daten = Globale_Stile::daten();
+		$seite = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$this->assertFalse( Einstieg_Logo::eintragen( $daten, true, $seite, 50, 50, 200, 100 ), 'Keine Seite als Bild.' );
+		delete_option( 'site_logo' );
+		remove_theme_mod( 'custom_logo' );
+		$this->assertFalse( Einstieg_Logo::eintragen( $daten, true, 0, 50, 50, 200, 100 ), 'Ohne Bild und ohne Website-Logo nichts.' );
+
+		$bild = $this->bild();
+		update_option( 'site_logo', $bild );
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, 0, 50, 50, 200, 100 ) );
+		$this->assertSame( (string) $bild, $daten['settings']['custom']['layout']['hero']['logo-id'] );
+		delete_option( 'site_logo' );
 	}
 
 	public function test_fussbereich_enthaelt_einzeilige_fassung() {

@@ -303,6 +303,58 @@ test( 'Design & Farben: Foto als Hintergrund, eigene Kartenfarben und Deckkraft'
 	}
 } );
 
+test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim Designwechsel', async ( { page } ) => {
+	designSetzen( 'klar-schlicht' );
+	const bild = wpPhp( "echo (int) get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'posts_per_page' => 1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) )[0];" );
+	const logo = () => page.evaluate( () => {
+		const nach = getComputedStyle( document.querySelector( '.hgt-hero' ), '::after' );
+		return { bild: nach.backgroundImage, groesse: nach.backgroundSize, lage: nach.backgroundPosition, ebene: nach.zIndex, karte: getComputedStyle( document.querySelector( '.hgt-hero__text' ) ).zIndex };
+	} );
+	try {
+		await anmelden( page );
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+		await page.check( 'input[name="logo_an"]' );
+		await page.locator( 'input[name="logo_id"]' ).evaluate( ( e, id ) => ( e.value = id ), bild );
+		await page.locator( '#hgt-logo-x' ).fill( '85' );
+		await page.locator( '#hgt-logo-y' ).fill( '30' );
+		await expect( page.locator( '#hgt-logo-x-wert' ) ).toHaveText( '85 %' );
+		await page.fill( '#hgt-logo-breite', '300' );
+		await page.fill( '#hgt-logo-breite-mobil', '100' );
+		await page.click( '#submit' );
+		await expect( page.locator( '.notice-success' ) ).toBeVisible();
+		await expect( page.locator( 'input[name="logo_an"]' ) ).toBeChecked();
+
+		await page.setViewportSize( { width: 1440, height: 900 } );
+		await page.goto( BASIS + '/' );
+		let l = await logo();
+		expect( l.bild ).toMatch( /^url\(/ );
+		expect( l.groesse ).toBe( 'min(100%, 300px) auto' );
+		expect( l.lage ).toBe( '85% 30%' );
+		expect( Number( l.karte ) ).toBeGreaterThan( Number( l.ebene ) );
+		const axe = await new AxeBuilder( { page } ).include( '.hgt-hero' ).withTags( [ 'wcag2a', 'wcag2aa' ] ).analyze();
+		expect( axe.violations.map( ( v ) => v.id ) ).toEqual( [] );
+
+		await page.setViewportSize( { width: 390, height: 844 } );
+		await page.goto( BASIS + '/' );
+		expect( ( await logo() ).groesse ).toBe( 'min(100%, 100px) auto' );
+
+		// Designwechsel: Logo bleibt.
+		designSetzen( 'warm' );
+		await page.setViewportSize( { width: 1440, height: 900 } );
+		await page.goto( BASIS + '/' );
+		expect( ( await logo() ).bild ).toMatch( /^url\(/ );
+
+		// Ausschalten.
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+		await page.uncheck( 'input[name="logo_an"]' );
+		await page.click( '#submit' );
+		await page.goto( BASIS + '/' );
+		expect( ( await logo() ).bild ).toBe( 'none' );
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
+
 test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
 	designSetzen( 'klar' );
 	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );
