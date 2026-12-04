@@ -11,10 +11,10 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (94 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (95 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Klar Panorama, Klar Schlicht, Hell, Warm: alle Paare in Ordnung |
-| End-to-End (Playwright, axe; 101 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
+| End-to-End (Playwright, axe; 102 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
 | Abnahme in frischer Installation aus den ZIPs | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |

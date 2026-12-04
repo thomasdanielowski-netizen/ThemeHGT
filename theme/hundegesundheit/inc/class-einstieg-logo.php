@@ -20,7 +20,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Einstieg_Logo {
 
-	public const SCHLUESSEL = array( 'logo-id', 'logo-bild', 'logo-x', 'logo-y', 'logo-breite', 'logo-x-mobil', 'logo-y-mobil', 'logo-breite-mobil' );
+	public const SCHLUESSEL = array( 'logo-id', 'logo-bild', 'logo-x', 'logo-y', 'logo-breite', 'logo-x-mobil', 'logo-y-mobil', 'logo-breite-mobil', 'logo-modus', 'logo-kreis-anteil', 'logo-oben', 'logo-unten', 'logo-links', 'logo-rechts', 'logo-box-breite', 'logo-box-hoehe', 'logo-lage', 'logo-groesse' );
+
+	/** Tokens, die nur „Mittig im Kreis“ setzt. */
+	private const KREIS_SCHLUESSEL = array( 'logo-oben', 'logo-unten', 'logo-links', 'logo-rechts', 'logo-box-breite', 'logo-box-hoehe', 'logo-lage', 'logo-groesse' );
+
+	public const FREI  = 'frei';
+	public const KREIS = 'kreis';
 
 	public const BREITE_MIN = 40;
 	public const BREITE_MAX = 800;
@@ -28,7 +34,7 @@ final class Einstieg_Logo {
 	/**
 	 * Aktuelle Einstellungen.
 	 *
-	 * @return array{an: bool, id: int, x: int, y: int, breite: int, x_mobil: int, y_mobil: int, breite_mobil: int}
+	 * @return array{an: bool, id: int, x: int, y: int, breite: int, x_mobil: int, y_mobil: int, breite_mobil: int, modus: string, kreis_anteil: int}
 	 */
 	public static function aktuell(): array {
 		$hero = (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
@@ -48,7 +54,56 @@ final class Einstieg_Logo {
 			'x_mobil'      => $zahl( 'logo-x-mobil', $x ),
 			'y_mobil'      => $zahl( 'logo-y-mobil', $y ),
 			'breite_mobil' => $zahl( 'logo-breite-mobil', 120 ),
+			'modus'        => self::KREIS === ( $hero['logo-modus'] ?? '' ) && self::kreis_verfuegbar() ? self::KREIS : self::FREI,
+			'kreis_anteil' => $zahl( 'logo-kreis-anteil', 70 ),
 		);
+	}
+
+	/**
+	 * Hat das aktive Design einen Kreis im Einstieg (Tokens kreis-x, kreis-y, kreis-radius)?
+	 *
+	 * @param array<string, mixed>|null $hero Einstieg-Tokens; Standard: die wirksamen Werte.
+	 */
+	public static function kreis_verfuegbar( ?array $hero = null ): bool {
+		$hero = $hero ?? (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
+		return ! empty( $hero['kreis-radius'] ) && ! empty( $hero['kreis-x'] ) && ! empty( $hero['kreis-y'] );
+	}
+
+	/**
+	 * Tokens für „Mittig im Kreis“: eine quadratische Box um den Kreismittelpunkt, das Bild darin eingepasst.
+	 * Kreis und Logo nutzen dieselben Werte und wachsen gemeinsam mit der Fensterbreite.
+	 *
+	 * @param int $anteil Größe des Logos in Prozent des Kreisdurchmessers.
+	 * @return array<string, string>
+	 */
+	public static function kreis_tokens( int $anteil ): array {
+		$k      = static fn( string $n ): string => 'var(--wp--custom--layout--hero--kreis-' . $n . ')';
+		$faktor = number_format( max( 20, min( 100, $anteil ) ) / 100, 2, '.', '' );
+		return array(
+			'logo-oben'       => 'calc(' . $k( 'y' ) . ' - ' . $k( 'radius' ) . ' * ' . $faktor . ')',
+			'logo-links'      => 'calc(' . $k( 'x' ) . ' - ' . $k( 'radius' ) . ' * ' . $faktor . ')',
+			'logo-unten'      => 'auto',
+			'logo-rechts'     => 'auto',
+			'logo-box-breite' => 'calc(' . $k( 'radius' ) . ' * 2 * ' . $faktor . ')',
+			'logo-box-hoehe'  => 'calc(' . $k( 'radius' ) . ' * 2 * ' . $faktor . ')',
+			'logo-lage'       => 'center',
+			'logo-groesse'    => 'contain',
+		);
+	}
+
+	/**
+	 * Logo-Tokens für ein anderes Design anpassen: ohne Kreis im Ziel wird „Mittig im Kreis“ zu „Frei“.
+	 *
+	 * @param array<string, string> $logo Logo-Tokens.
+	 * @param array<string, mixed>  $hero Einstieg-Tokens des Zieldesigns.
+	 * @return array<string, string>
+	 */
+	public static function fuer_design( array $logo, array $hero ): array {
+		if ( self::KREIS === ( $logo['logo-modus'] ?? '' ) && ! self::kreis_verfuegbar( $hero ) ) {
+			$logo               = array_diff_key( $logo, array_flip( self::KREIS_SCHLUESSEL ) );
+			$logo['logo-modus'] = self::FREI;
+		}
+		return $logo;
 	}
 
 	/**
@@ -92,9 +147,11 @@ final class Einstieg_Logo {
 	 * @param int                  $breite_mobil Breite in Pixeln auf schmalen Bildschirmen (unter 900 px).
 	 * @param int|null             $x_mobil      Waagerechte Position auf schmalen Bildschirmen (Standard: wie Desktop).
 	 * @param int|null             $y_mobil      Senkrechte Position auf schmalen Bildschirmen (Standard: wie Desktop).
+	 * @param string               $modus        Desktop: „frei“ oder „kreis“ (mittig im Kreis des Designs).
+	 * @param int                  $kreis_anteil Größe im Kreis in Prozent des Durchmessers.
 	 * @return bool Ob ein Logo eingetragen wurde (false: aus oder kein gültiges Bild).
 	 */
-	public static function eintragen( array &$daten, bool $an, int $id, int $x, int $y, int $breite, int $breite_mobil, ?int $x_mobil = null, ?int $y_mobil = null ): bool {
+	public static function eintragen( array &$daten, bool $an, int $id, int $x, int $y, int $breite, int $breite_mobil, ?int $x_mobil = null, ?int $y_mobil = null, string $modus = self::FREI, int $kreis_anteil = 70 ): bool {
 		foreach ( self::SCHLUESSEL as $schluessel ) {
 			unset( $daten['settings']['custom']['layout']['hero'][ $schluessel ] );
 		}
@@ -103,8 +160,8 @@ final class Einstieg_Logo {
 		if ( ! $an || '' === $bild ) {
 			return false;
 		}
-		$begrenzt = static fn( int $wert, int $min, int $max ): int => max( $min, min( $max, $wert ) );
-		$werte    = array(
+		$begrenzt   = static fn( int $wert, int $min, int $max ): int => max( $min, min( $max, $wert ) );
+		$werte      = array(
 			'logo-id'           => (string) $id,
 			'logo-bild'         => $bild,
 			'logo-x'            => $begrenzt( $x, 0, 100 ) . '%',
@@ -114,6 +171,17 @@ final class Einstieg_Logo {
 			'logo-y-mobil'      => $begrenzt( $y_mobil ?? $y, 0, 100 ) . '%',
 			'logo-breite-mobil' => $begrenzt( $breite_mobil, self::BREITE_MIN, self::BREITE_MAX ) . 'px',
 		);
+		$kreis_hero = array_merge(
+			Textkarte::design_werte( Farbgedaechtnis::design_von( $daten ) ),
+			(array) ( $daten['settings']['custom']['layout']['hero'] ?? array() )
+		);
+		if ( self::KREIS === $modus && self::kreis_verfuegbar( $kreis_hero ) ) {
+			$werte['logo-modus']        = self::KREIS;
+			$werte['logo-kreis-anteil'] = (string) max( 20, min( 100, $kreis_anteil ) );
+			$werte                      = array_merge( $werte, self::kreis_tokens( $kreis_anteil ) );
+		} else {
+			$werte['logo-modus'] = self::FREI;
+		}
 		foreach ( $werte as $schluessel => $wert ) {
 			$daten['settings']['custom']['layout']['hero'][ $schluessel ] = $wert;
 		}

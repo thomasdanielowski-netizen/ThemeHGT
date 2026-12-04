@@ -86,6 +86,11 @@ Hintergrund von `.hgt-hero::after` (z-index 0) im Inhaltsbereich – über Fläc
 (z-index 1). Es ist Schmuck und erscheint nicht im Bedienungsbaum. `hgt_design_anwenden()` übernimmt die Logo-Tokens
 beim Designwechsel.
 
+„Mittig im Kreis“: Klar Schlicht definiert seinen Kreis über die Tokens `kreis-x`, `kreis-y` und `kreis-radius`;
+derselbe Wert erzeugt den Kreis im Verlauf (`deko`) und die Logo-Box (`logo-oben`, `logo-links`, `logo-box-breite` …
+als `calc()` daraus, Bild per `contain` zentriert). Kreis und Logo bleiben dadurch bei jeder Fensterbreite
+deckungsgleich. Wechselt man zu einem Design ohne Kreis, wird daraus „frei“ (`Einstieg_Logo::fuer_design()`).
+
 ### Bekannte Grenzen
 
 - Der Website-Editor hat keinen eigenen Konfliktschutz: Speichert er mit veraltetem Stand, gewinnt er.

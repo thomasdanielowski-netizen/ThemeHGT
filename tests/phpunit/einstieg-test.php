@@ -163,6 +163,36 @@ class Einstieg_Test extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'logo-bild', $daten['settings']['custom']['layout']['hero'] );
 	}
 
+	public function test_logo_mittig_im_kreis() {
+		$bild = $this->bild();
+		$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, 'klar-schlicht', Globale_Stile::kennung() ) );
+		$this->assertTrue( Einstieg_Logo::kreis_verfuegbar() );
+
+		$daten = Globale_Stile::daten();
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, $bild, 71, 46, 400, 180, 50, 4, Einstieg_Logo::KREIS, 60 ) );
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+		$logo = Einstieg_Logo::aktuell();
+		$this->assertSame( Einstieg_Logo::KREIS, $logo['modus'] );
+		$this->assertSame( 60, $logo['kreis_anteil'] );
+		$css = wp_get_global_stylesheet( array( 'variables' ) );
+		$this->assertStringContainsString( '--wp--custom--layout--hero--logo-links: calc(var(--wp--custom--layout--hero--kreis-x) - var(--wp--custom--layout--hero--kreis-radius) * 0.60)', $css );
+		$this->assertStringContainsString( '--wp--custom--layout--hero--logo-groesse: contain', $css );
+
+		// Design ohne Kreis: wird zu „frei“, die Position bleibt.
+		$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, 'warm', Globale_Stile::kennung() ) );
+		$this->assertFalse( Einstieg_Logo::kreis_verfuegbar() );
+		$logo = Einstieg_Logo::aktuell();
+		$this->assertSame( Einstieg_Logo::FREI, $logo['modus'] );
+		$this->assertSame( array( 71, 46 ), array( $logo['x'], $logo['y'] ) );
+		$this->assertStringNotContainsString( 'logo-groesse: contain', wp_get_global_stylesheet( array( 'variables' ) ) );
+
+		// „Kreis“ angefordert in einem Design ohne Kreis: frei.
+		$daten = Globale_Stile::daten();
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, $bild, 10, 10, 200, 100, null, null, Einstieg_Logo::KREIS, 60 ) );
+		$this->assertSame( Einstieg_Logo::FREI, $daten['settings']['custom']['layout']['hero']['logo-modus'] );
+		$this->assertArrayNotHasKey( 'logo-oben', $daten['settings']['custom']['layout']['hero'] );
+	}
+
 	public function test_logo_nur_aus_bildern_und_voreinstellung_website_logo() {
 		$daten = Globale_Stile::daten();
 		$seite = self::factory()->post->create( array( 'post_type' => 'page' ) );

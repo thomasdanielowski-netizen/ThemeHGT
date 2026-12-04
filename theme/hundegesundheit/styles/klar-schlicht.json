@@ -16,7 +16,7 @@
         "hero": {
           "bild-anzeige": "none",
           "flaeche": "linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 85%, var(--wp--preset--color--hintergrund)) 0%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 25%, var(--wp--preset--color--akzent)) 100%)",
-          "deko": "radial-gradient(circle at 62% clamp(9rem, 25.2vw, 19rem), color-mix(in srgb, var(--wp--preset--color--hintergrund) 30%, transparent) 0 clamp(9rem, 18.4vw, 17rem), transparent calc(clamp(9rem, 18.4vw, 17rem) + 1px)), radial-gradient(ellipse 36% 55% at 30% 125%, color-mix(in srgb, var(--wp--preset--color--flaeche-kontrast) 32%, transparent) 0 99%, transparent 100%)",
+          "deko": "radial-gradient(circle at var(--wp--custom--layout--hero--kreis-x) var(--wp--custom--layout--hero--kreis-y), color-mix(in srgb, var(--wp--preset--color--hintergrund) 30%, transparent) 0 var(--wp--custom--layout--hero--kreis-radius), transparent calc(var(--wp--custom--layout--hero--kreis-radius) + 1px)), radial-gradient(ellipse 36% 55% at 30% 125%, color-mix(in srgb, var(--wp--preset--color--flaeche-kontrast) 32%, transparent) 0 99%, transparent 100%)",
           "abstand-oben": "clamp(4rem, 10vw, 9rem)",
           "abstand-unten": "clamp(1.5rem, 2.5vw, 2.5rem)",
           "spalten": "minmax(0, 51.5%) minmax(0, 1fr)",
@@ -26,7 +26,10 @@
           "text-radius": "var(--wp--custom--radius--mittel)",
           "text-innenabstand": "clamp(1.75rem, 3vw, 2.5rem)",
           "mobil-abstand-oben": "var(--wp--preset--spacing--60)",
-          "mobil-ueberlappung": "0px"
+          "mobil-ueberlappung": "0px",
+          "kreis-x": "62%",
+          "kreis-y": "clamp(9rem, 25.2vw, 19rem)",
+          "kreis-radius": "clamp(9rem, 18.4vw, 17rem)"
         },
         "fuss": {
           "abstand-oben": "var(--wp--preset--spacing--50)",

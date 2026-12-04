@@ -287,6 +287,19 @@ function hgt_design_seite(): void {
 							?>
 							<fieldset class="hgt-logo-gruppe">
 								<legend><strong><?php echo esc_html( $hgt_gruppe[0] ); ?></strong></legend>
+								<?php if ( '' === $hgt_endung && Einstieg_Logo::kreis_verfuegbar() ) : ?>
+									<p>
+										<label><input type="radio" name="logo_modus" value="<?php echo esc_attr( Einstieg_Logo::FREI ); ?>" <?php checked( Einstieg_Logo::KREIS !== ( $logo['modus'] ?? '' ) ); ?>> <?php esc_html_e( 'Frei platzieren (Regler unten)', 'hundegesundheit' ); ?></label><br>
+										<label><input type="radio" name="logo_modus" value="<?php echo esc_attr( Einstieg_Logo::KREIS ); ?>" <?php checked( Einstieg_Logo::KREIS === ( $logo['modus'] ?? '' ) ); ?> aria-describedby="hgt-logo-kreis-hinweis"> <?php esc_html_e( 'Mittig im Kreis des Designs', 'hundegesundheit' ); ?></label>
+										<br><span class="description" id="hgt-logo-kreis-hinweis"><?php esc_html_e( 'Das Logo steht bei jeder Bildschirmbreite mittig im hellen Kreis und wächst mit ihm. Die Regler für Position und Breite gelten dann nur auf dem Handy.', 'hundegesundheit' ); ?></span>
+									</p>
+									<p>
+										<label for="hgt-logo-kreis-anteil"><?php esc_html_e( 'Größe im Kreis', 'hundegesundheit' ); ?></label><br>
+										<input type="range" id="hgt-logo-kreis-anteil" name="logo_kreis_anteil" min="20" max="100" step="1" value="<?php echo esc_attr( (string) ( $logo['kreis_anteil'] ?? 70 ) ); ?>" aria-describedby="hgt-logo-kreis-anteil-wert" data-hgt-ausgabe="hgt-logo-kreis-anteil-wert">
+										<output id="hgt-logo-kreis-anteil-wert" for="hgt-logo-kreis-anteil"><?php echo esc_html( ( $logo['kreis_anteil'] ?? 70 ) . ' %' ); ?></output>
+										<span class="description"><?php esc_html_e( '(Anteil am Kreisdurchmesser)', 'hundegesundheit' ); ?></span>
+									</p>
+								<?php endif; ?>
 								<p>
 									<label for="<?php echo esc_attr( $hgt_id ); ?>-x"><?php esc_html_e( 'Position waagerecht', 'hundegesundheit' ); ?></label><br>
 									<input type="range" id="<?php echo esc_attr( $hgt_id ); ?>-x" name="logo_x<?php echo esc_attr( $hgt_endung ); ?>" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $hgt_gruppe[1] ); ?>" aria-describedby="<?php echo esc_attr( $hgt_id ); ?>-x-wert" data-hgt-ausgabe="<?php echo esc_attr( $hgt_id ); ?>-x-wert">
@@ -448,6 +461,8 @@ function hgt_design_speichern(): void {
 			'breite_mobil' => absint( $_POST['logo_breite_mobil'] ?? 120 ),
 			'x_mobil'      => absint( $_POST['logo_x_mobil'] ?? ( $_POST['logo_x'] ?? 100 ) ),
 			'y_mobil'      => absint( $_POST['logo_y_mobil'] ?? ( $_POST['logo_y'] ?? 0 ) ),
+			'modus'        => isset( $_POST['logo_modus'] ) && Einstieg_Logo::KREIS === sanitize_key( wp_unslash( $_POST['logo_modus'] ) ) ? Einstieg_Logo::KREIS : Einstieg_Logo::FREI,
+			'kreis_anteil' => absint( $_POST['logo_kreis_anteil'] ?? 70 ),
 		);
 	}
 	$farben = array();
@@ -473,7 +488,7 @@ function hgt_design_speichern(): void {
 		$daten = Globale_Stile::daten();
 		Textkarte::eintragen( $daten, $variante, $deckkraft );
 		Einstieg_Hintergrund::eintragen( $daten, $hintergrund );
-		$logo_gesetzt = Einstieg_Logo::eintragen( $daten, (bool) $logo['an'], (int) $logo['id'], (int) $logo['x'], (int) $logo['y'], (int) $logo['breite'], (int) $logo['breite_mobil'], (int) ( $logo['x_mobil'] ?? $logo['x'] ), (int) ( $logo['y_mobil'] ?? $logo['y'] ) );
+		$logo_gesetzt = Einstieg_Logo::eintragen( $daten, (bool) $logo['an'], (int) $logo['id'], (int) $logo['x'], (int) $logo['y'], (int) $logo['breite'], (int) $logo['breite_mobil'], (int) ( $logo['x_mobil'] ?? $logo['x'] ), (int) ( $logo['y_mobil'] ?? $logo['y'] ), (string) ( $logo['modus'] ?? Einstieg_Logo::FREI ), (int) ( $logo['kreis_anteil'] ?? 70 ) );
 		if ( $logo['an'] && ! $logo_gesetzt ) {
 			$neue_meldung = 'logo_fehlt';
 		}

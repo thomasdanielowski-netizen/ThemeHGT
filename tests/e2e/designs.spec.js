@@ -392,6 +392,61 @@ test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim D
 	}
 } );
 
+test( 'Logo mittig im Kreis: bei jeder Fensterbreite im Kreismittelpunkt, auch in der Vorschau', async ( { page } ) => {
+	designSetzen( 'klar-schlicht' );
+	const bild = wpPhp( "echo (int) get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'posts_per_page' => 1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) )[0];" );
+	// Logo-Box und Kreis (Formeln aus Klar Schlicht: Mitte 62 % / clamp(9rem, 25.2vw, 19rem), Radius clamp(9rem, 18.4vw, 17rem)).
+	const messen = ( dokument ) => {
+		const h = dokument.querySelector( '.hgt-hero' );
+		const breite = h.getBoundingClientRect().width;
+		const a = dokument.defaultView.getComputedStyle( h, '::after' );
+		const vw = dokument.documentElement.clientWidth / 100;
+		const zwischen = ( u, v, o ) => Math.min( Math.max( u, v ), o );
+		const radius = zwischen( 144, 18.4 * vw, 272 );
+		return {
+			logo: [ Math.round( parseFloat( a.left ) + parseFloat( a.width ) / 2 ), Math.round( parseFloat( a.top ) + parseFloat( a.height ) / 2 ) ],
+			kreis: [ Math.round( 0.62 * breite ), Math.round( zwischen( 144, 25.2 * vw, 304 ) ) ],
+			anteil: Math.round( ( parseFloat( a.width ) / ( 2 * radius ) ) * 100 ),
+		};
+	};
+	try {
+		await anmelden( page );
+		await page.setViewportSize( { width: 1440, height: 900 } );
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+		await page.check( 'input[name="logo_an"]' );
+		const bildUrl = wpPhp( `echo wp_get_attachment_image_url( ${ bild }, 'full' );` );
+		await page.locator( 'input[name="logo_id"]' ).evaluate( ( e, [ id, url ] ) => {
+			e.value = id;
+			e.dataset.hgtLogoUrl = url;
+		}, [ bild, bildUrl ] );
+		await page.check( 'input[name="logo_modus"][value="kreis"]' );
+		await page.locator( '#hgt-logo-kreis-anteil' ).fill( '60' );
+
+		// Vorschau vor dem Speichern.
+		const rahmen = page.frameLocator( '.hgt-vorschau__rahmen iframe' );
+		await rahmen.locator( '.hgt-hero' ).waitFor();
+		await page.locator( '#hgt-logo-kreis-anteil' ).dispatchEvent( 'input' );
+		const v = await rahmen.locator( 'body' ).evaluate( ( b, fn ) => new Function( 'd', `return (${ fn })(d)` )( b.ownerDocument ), messen.toString() );
+		expect( v.logo ).toEqual( v.kreis );
+		expect( v.anteil ).toBe( 60 );
+
+		await page.click( '#submit' );
+		await expect( page.locator( '.notice-success' ) ).toBeVisible();
+		await expect( page.locator( 'input[name="logo_modus"][value="kreis"]' ) ).toBeChecked();
+
+		for ( const breite of [ 1100, 1440, 1920, 2560 ] ) {
+			await page.setViewportSize( { width: breite, height: 1000 } );
+			await page.goto( BASIS + '/' );
+			const m = await page.evaluate( ( fn ) => new Function( 'd', `return (${ fn })(d)` )( document ), messen.toString() );
+			expect( m.logo, `${ breite } px` ).toEqual( m.kreis );
+			expect( m.anteil, `${ breite } px` ).toBe( 60 );
+		}
+	} finally {
+		wpPhp( "$d = Hundegesundheit\\Theme\\Globale_Stile::daten(); Hundegesundheit\\Theme\\Einstieg_Logo::eintragen( $d, false, 0, 0, 0, 0, 0 ); Hundegesundheit\\Theme\\Globale_Stile::speichern( $d, Hundegesundheit\\Theme\\Globale_Stile::kennung() );" );
+		designSetzen( 'klar' );
+	}
+} );
+
 test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
 	designSetzen( 'klar' );
 	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );

@@ -90,6 +90,7 @@ function hgt_design_anwenden( $ergebnis, $slug, $kennung, $gespeicherte_farben =
 		$daten['settings'] = (array) ( $variation['settings'] ?? array() );
 		$daten['styles']   = array_replace_recursive( (array) ( $variation['styles'] ?? array() ), $eigenes_css );
 		// Das Logo im Einstieg gehört zur Website, nicht zum Design: beim Wechsel übernehmen.
+		$logo = \Hundegesundheit\Theme\Einstieg_Logo::fuer_design( $logo, (array) ( $daten['settings']['custom']['layout']['hero'] ?? array() ) );
 		foreach ( $logo as $schluessel => $wert ) {
 			$daten['settings']['custom']['layout']['hero'][ $schluessel ] = $wert;
 		}

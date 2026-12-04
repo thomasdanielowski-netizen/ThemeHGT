@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T13:25:10+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:55:11+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -158,23 +158,23 @@ msgid "Design"
 msgstr ""
 
 #: inc/design-seite.php:138
-#: inc/design-seite.php:337
-#: inc/design-seite.php:340
+#: inc/design-seite.php:350
+#: inc/design-seite.php:353
 msgid "Textkarte"
 msgstr ""
 
 #: inc/design-seite.php:139
-#: inc/design-seite.php:355
+#: inc/design-seite.php:368
 msgid "Farbe der Karte"
 msgstr ""
 
 #: inc/design-seite.php:140
-#: inc/design-seite.php:362
+#: inc/design-seite.php:375
 msgid "Schriftfarbe der Karte"
 msgstr ""
 
 #: inc/design-seite.php:141
-#: inc/design-seite.php:369
+#: inc/design-seite.php:382
 msgid "Deckkraft der Karte"
 msgstr ""
 
@@ -313,95 +313,115 @@ msgstr ""
 msgid "Handy und Tablet hochkant (unter 900 px)"
 msgstr ""
 
-#: inc/design-seite.php:291
-msgid "Position waagerecht"
+#: inc/design-seite.php:292
+msgid "Frei platzieren (Regler unten)"
+msgstr ""
+
+#: inc/design-seite.php:293
+msgid "Mittig im Kreis des Designs"
 msgstr ""
 
 #: inc/design-seite.php:294
-msgid "(0 % = links, 100 % = rechts)"
+msgid "Das Logo steht bei jeder Bildschirmbreite mittig im hellen Kreis und wächst mit ihm. Die Regler für Position und Breite gelten dann nur auf dem Handy."
 msgstr ""
 
 #: inc/design-seite.php:297
-msgid "Position senkrecht"
+msgid "Größe im Kreis"
 msgstr ""
 
 #: inc/design-seite.php:300
-msgid "(0 % = oben, 100 % = unten)"
+msgid "(Anteil am Kreisdurchmesser)"
 msgstr ""
 
-#: inc/design-seite.php:303
-msgid "Breite"
+#: inc/design-seite.php:304
+msgid "Position waagerecht"
 msgstr ""
 
-#: inc/design-seite.php:308
-msgid "Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Die Position bezieht sich auf den Inhaltsbereich des Einstiegs; auf anderen Bildschirmbreiten rückt das Logo deshalb etwas mit."
+#: inc/design-seite.php:307
+msgid "(0 % = links, 100 % = rechts)"
 msgstr ""
 
-#: inc/design-seite.php:311
-msgid "Vorschau"
+#: inc/design-seite.php:310
+msgid "Position senkrecht"
 msgstr ""
 
 #: inc/design-seite.php:313
-msgid "Ihr Bildschirm"
+msgid "(0 % = oben, 100 % = unten)"
 msgstr ""
 
-#: inc/design-seite.php:314
-msgid "Laptop (1280 px)"
-msgstr ""
-
-#: inc/design-seite.php:315
-msgid "Handy (390 px)"
-msgstr ""
-
-#: inc/design-seite.php:319
-msgid "Vorschau: Einstieg der Startseite mit Logo"
+#: inc/design-seite.php:316
+msgid "Breite"
 msgstr ""
 
 #: inc/design-seite.php:321
+msgid "Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Die Position bezieht sich auf den Inhaltsbereich des Einstiegs; auf anderen Bildschirmbreiten rückt das Logo deshalb etwas mit."
+msgstr ""
+
+#: inc/design-seite.php:324
+msgid "Vorschau"
+msgstr ""
+
+#: inc/design-seite.php:326
+msgid "Ihr Bildschirm"
+msgstr ""
+
+#: inc/design-seite.php:327
+msgid "Laptop (1280 px)"
+msgstr ""
+
+#: inc/design-seite.php:328
+msgid "Handy (390 px)"
+msgstr ""
+
+#: inc/design-seite.php:332
+msgid "Vorschau: Einstieg der Startseite mit Logo"
+msgstr ""
+
+#: inc/design-seite.php:334
 msgid "Zeigt den Einstieg der Startseite mit Ihren Logo-Einstellungen sofort – gespeichert wird erst mit „Änderungen speichern“. Die übrigen Einstellungen (Design, Textkarte, Hintergrund) erscheinen in der Vorschau nach dem Speichern."
 msgstr ""
 
-#: inc/design-seite.php:351
+#: inc/design-seite.php:364
 msgid "Jedes Design bringt eine eigene Voreinstellung mit (Klar, Klar Panorama und Klar Schlicht: Weiß, Hell und Warm: Transparent)."
 msgstr ""
 
-#: inc/design-seite.php:358
+#: inc/design-seite.php:371
 msgid "Hintergrundfarbe bei der Variante „Eigene Farben“. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“)."
 msgstr ""
 
-#: inc/design-seite.php:365
+#: inc/design-seite.php:378
 msgid "Überschrift, Text und Dachzeile der Karte bei der Variante „Eigene Farben“."
 msgstr ""
 
-#: inc/design-seite.php:372
+#: inc/design-seite.php:385
 msgid "100 % = volle Kartenfarbe, 0 % = durchsichtig (nur Text). Bei der Variante „Eigene Farben“. Liegt die Karte auf einem Foto, warnt die Lesbarkeitsprüfung, sobald der Text nicht auf jedem Foto lesbar wäre."
 msgstr ""
 
-#: inc/design-seite.php:376
+#: inc/design-seite.php:389
 msgid "Lesbarkeit"
 msgstr ""
 
-#: inc/design-seite.php:384
+#: inc/design-seite.php:397
 msgid "Änderungen speichern"
 msgstr ""
 
-#: inc/design-seite.php:400
+#: inc/design-seite.php:413
 msgid "Die Karte liegt ganz oder teilweise auf dem Foto. Geprüft wird deshalb der ungünstigste Fall: ein sehr heller und ein sehr dunkler Bildbereich."
 msgstr ""
 
-#: inc/design-seite.php:409
+#: inc/design-seite.php:422
 msgid "gut lesbar"
 msgstr ""
 
-#: inc/design-seite.php:409
+#: inc/design-seite.php:422
 msgid "zu wenig Kontrast (mindestens 4,5 : 1)"
 msgstr ""
 
-#: inc/design-seite.php:413
+#: inc/design-seite.php:426
 msgid "Die Werte beziehen sich auf die angezeigte Auswahl und werden nach dem Speichern aktualisiert."
 msgstr ""
 
-#: inc/design-seite.php:421
+#: inc/design-seite.php:434
 msgid "Sie dürfen die Gestaltung nicht ändern."
 msgstr ""
 
@@ -425,40 +445,40 @@ msgstr ""
 msgid "Helle Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:101
+#: inc/schnittstelle.php:102
 msgid "Dieses Design gibt es nicht."
 msgstr ""
 
-#: inc/schnittstelle.php:135
+#: inc/schnittstelle.php:136
 msgid "Für dieses Design sind keine Farben gespeichert."
 msgstr ""
 
-#: inc/schnittstelle.php:225
+#: inc/schnittstelle.php:226
 msgid "Schrift auf Schaltflächen"
 msgstr ""
 
-#: inc/schnittstelle.php:226
+#: inc/schnittstelle.php:227
 msgid "Links auf hellem Hintergrund"
 msgstr ""
 
-#: inc/schnittstelle.php:227
+#: inc/schnittstelle.php:228
 msgid "Schaltflächen bei Berührung"
 msgstr ""
 
-#: inc/schnittstelle.php:228
+#: inc/schnittstelle.php:229
 msgid "Überschriften auf der Akzentfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:229
+#: inc/schnittstelle.php:230
 msgid "Text auf der Abschnittsfläche"
 msgstr ""
 
-#: inc/schnittstelle.php:230
+#: inc/schnittstelle.php:231
 msgid "Akzentlinien und Haken"
 msgstr ""
 
 #. translators: 1: Bereich, 2: Kontrast, 3: Mindestwert
-#: inc/schnittstelle.php:237
+#: inc/schnittstelle.php:238
 #, php-format
 msgid "%1$s: Kontrast %2$s : 1 (mindestens %3$s : 1 empfohlen)."
 msgstr ""

@@ -329,9 +329,16 @@ main.wp-block-group {
 }
 
 @media (min-width: 900px) {
+	/* Frei: Position im Inhaltsbereich. „Mittig im Kreis“: Box um den Kreismittelpunkt (Tokens logo-oben … logo-groesse). */
 	.hgt-hero::after {
-		background-position: var(--wp--custom--layout--hero--logo-x, 100%) var(--wp--custom--layout--hero--logo-y, 0%);
-		background-size: min(100%, var(--wp--custom--layout--hero--logo-breite, 220px)) auto;
+		top: var(--wp--custom--layout--hero--logo-oben, var(--wp--preset--spacing--40));
+		bottom: var(--wp--custom--layout--hero--logo-unten, var(--wp--preset--spacing--40));
+		left: var(--wp--custom--layout--hero--logo-links, var(--hgt-rand));
+		right: var(--wp--custom--layout--hero--logo-rechts, var(--hgt-rand));
+		width: var(--wp--custom--layout--hero--logo-box-breite, auto);
+		height: var(--wp--custom--layout--hero--logo-box-hoehe, auto);
+		background-position: var(--wp--custom--layout--hero--logo-lage, var(--wp--custom--layout--hero--logo-x, 100%) var(--wp--custom--layout--hero--logo-y, 0%));
+		background-size: var(--wp--custom--layout--hero--logo-groesse, min(100%, var(--wp--custom--layout--hero--logo-breite, 220px)) auto);
 	}
 }
 

@@ -38,6 +38,33 @@
 			'--wp--custom--layout--hero--logo-y-mobil': wert( 'logo_y_mobil' ) + '%',
 			'--wp--custom--layout--hero--logo-breite-mobil': wert( 'logo_breite_mobil' ) + 'px',
 		};
+		// Desktop: frei im Inhaltsbereich oder mittig im Kreis des Designs (gleiche Formeln wie im Theme).
+		const modus = bereich.querySelector( 'input[name="logo_modus"]:checked' );
+		const k = ( n ) => `var(--wp--custom--layout--hero--kreis-${ n })`;
+		if ( modus && 'kreis' === modus.value ) {
+			const f = ( Math.max( 20, Math.min( 100, Number( wert( 'logo_kreis_anteil' ) ) ) ) / 100 ).toFixed( 2 );
+			Object.assign( variablen, {
+				'--wp--custom--layout--hero--logo-oben': `calc(${ k( 'y' ) } - ${ k( 'radius' ) } * ${ f })`,
+				'--wp--custom--layout--hero--logo-links': `calc(${ k( 'x' ) } - ${ k( 'radius' ) } * ${ f })`,
+				'--wp--custom--layout--hero--logo-unten': 'auto',
+				'--wp--custom--layout--hero--logo-rechts': 'auto',
+				'--wp--custom--layout--hero--logo-box-breite': `calc(${ k( 'radius' ) } * 2 * ${ f })`,
+				'--wp--custom--layout--hero--logo-box-hoehe': `calc(${ k( 'radius' ) } * 2 * ${ f })`,
+				'--wp--custom--layout--hero--logo-lage': 'center',
+				'--wp--custom--layout--hero--logo-groesse': 'contain',
+			} );
+		} else {
+			Object.assign( variablen, {
+				'--wp--custom--layout--hero--logo-oben': 'var(--wp--preset--spacing--40)',
+				'--wp--custom--layout--hero--logo-links': 'var(--hgt-rand)',
+				'--wp--custom--layout--hero--logo-unten': 'var(--wp--preset--spacing--40)',
+				'--wp--custom--layout--hero--logo-rechts': 'var(--hgt-rand)',
+				'--wp--custom--layout--hero--logo-box-breite': 'auto',
+				'--wp--custom--layout--hero--logo-box-hoehe': 'auto',
+				'--wp--custom--layout--hero--logo-lage': `${ wert( 'logo_x' ) }% ${ wert( 'logo_y' ) }%`,
+				'--wp--custom--layout--hero--logo-groesse': `min(100%, ${ wert( 'logo_breite' ) }px) auto`,
+			} );
+		}
 		[ dokument.documentElement, dokument.body ].forEach( ( element ) => {
 			Object.entries( variablen ).forEach( ( [ name, inhalt ] ) => element.style.setProperty( name, inhalt ) );
 		} );

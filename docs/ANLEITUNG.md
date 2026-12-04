@@ -100,7 +100,10 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
   helle Fassung für dunkle Fotos). Position waagerecht und senkrecht per Regler (0 % = links bzw. oben, 100 % =
   rechts bzw. unten) und Breite in Pixeln – getrennt für **Desktop** (ab 900 px Fensterbreite) und **Handy/Tablet
   hochkant** (unter 900 px). Die Position bezieht sich auf den Inhaltsbereich; auf anderen Bildschirmbreiten rückt
-  das Logo deshalb etwas mit. Die Textkarte liegt immer über
+  das Logo deshalb etwas mit. In Designs mit einem Kreis im Einstieg (Klar Schlicht) gibt es für Desktop zusätzlich
+  **„Mittig im Kreis des Designs“**: Das Logo steht dann bei jeder Bildschirmbreite mittig im Kreis und wächst mit
+  ihm; „Größe im Kreis“ legt den Anteil am Kreisdurchmesser fest. Bei schmaleren Fenstern reicht die Karte in den
+  Kreis hinein – eine Größe um 50–60 % hält das Logo frei. Die Textkarte liegt immer über
   dem Logo; der Name im Kopfbereich bleibt. Beim Designwechsel bleibt das Logo erhalten.
   Die **Vorschau** darunter zeigt den Einstieg der Startseite – in der Breite Ihres Browserfensters („Ihr
   Bildschirm“, wie Sie die Website sehen), als Laptop (1280 px) oder als Handy (390 px) – und übernimmt jede
