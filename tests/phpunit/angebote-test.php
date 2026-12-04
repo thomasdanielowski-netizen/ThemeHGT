@@ -79,15 +79,9 @@ class Angebote_Test extends WP_UnitTestCase {
 		$bild    = self::factory()->attachment->create_object( 'karte.jpg', $angebot, array( 'post_mime_type' => 'image/jpeg' ) );
 		set_post_thumbnail( $angebot, $bild );
 
-		// Wie im Design: Bild wird ausgegeben, das Design entscheidet per CSS-Token.
-		$html = do_blocks( '<!-- wp:hgp/angebote /-->' );
-		$this->assertStringContainsString( 'hgp-angebot-karte__bild', $html );
-		$this->assertStringNotContainsString( 'hgp-angebote--mit-bildern', $html );
-
-		// Anzeigen: Kennklasse setzt sich über das Design hinweg.
-		$html = do_blocks( '<!-- wp:hgp/angebote {"bilder":"anzeigen"} /-->' );
-		$this->assertStringContainsString( 'hgp-angebot-karte__bild', $html );
-		$this->assertStringContainsString( 'hgp-angebote--mit-bildern', $html );
+		// Voreinstellung und „anzeigen“: Bild wird ausgegeben, in allen Designs gleich.
+		$this->assertStringContainsString( 'hgp-angebot-karte__bild', do_blocks( '<!-- wp:hgp/angebote /-->' ) );
+		$this->assertStringContainsString( 'hgp-angebot-karte__bild', do_blocks( '<!-- wp:hgp/angebote {"bilder":"anzeigen"} /-->' ) );
 
 		// Ausblenden: kein Bild im HTML.
 		$html = do_blocks( '<!-- wp:hgp/angebote {"bilder":"ausblenden"} /-->' );

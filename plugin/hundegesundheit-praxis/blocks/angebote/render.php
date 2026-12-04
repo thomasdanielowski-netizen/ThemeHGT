@@ -14,13 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 $hgp_anzahl = max( 0, (int) ( $attributes['anzahl'] ?? 0 ) );
 $hgp_ebene  = in_array( (int) ( $attributes['ueberschriftEbene'] ?? 3 ), array( 2, 3, 4 ), true ) ? (int) $attributes['ueberschriftEbene'] : 3;
-// Bilder: „design“ folgt dem Design (Token karte.bild-anzeige), „anzeigen“ setzt sich darüber hinweg,
-// „ausblenden“ gibt keine Bilder aus. Ältere Blöcke mit bilderZeigen = false gelten als „ausblenden“.
-$hgp_bildwahl = in_array( $attributes['bilder'] ?? '', array( 'design', 'anzeigen', 'ausblenden' ), true ) ? $attributes['bilder'] : 'design';
-if ( 'design' === $hgp_bildwahl && false === ( $attributes['bilderZeigen'] ?? true ) ) {
-	$hgp_bildwahl = 'ausblenden';
-}
-$hgp_bilder = 'ausblenden' !== $hgp_bildwahl;
+// Bilder je Block, in allen Designs gleich. Ältere Blöcke mit bilderZeigen = false bleiben ohne Bild.
+$hgp_bilder = 'ausblenden' !== ( $attributes['bilder'] ?? 'anzeigen' ) && false !== ( $attributes['bilderZeigen'] ?? true );
 
 $hgp_abfrage = array(
 	'post_type'           => Angebot_Typ::TYP,
@@ -74,7 +69,7 @@ if ( ! $hgp_angebote ) {
 
 $hgp_groessen = '(min-width: 75rem) 24rem, (min-width: 48rem) 45vw, 100vw';
 ?>
-<ul <?php echo get_block_wrapper_attributes( array( 'class' => 'hgp-angebote hgp-ausgabe' . ( 'anzeigen' === $hgp_bildwahl ? ' hgp-angebote--mit-bildern' : '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress escaped. ?> role="list">
+<ul <?php echo get_block_wrapper_attributes( array( 'class' => 'hgp-angebote hgp-ausgabe' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress escaped. ?> role="list">
 	<?php
 	foreach ( $hgp_angebote as $hgp_angebot ) :
 		$hgp_id    = (int) $hgp_angebot->ID;

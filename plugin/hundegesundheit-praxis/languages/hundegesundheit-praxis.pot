@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:01:36+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:43:24+00:00\n"
 "Project-Id-Version: Hundegesundheit Praxis 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
 "X-Domain: hundegesundheit-praxis\n"
@@ -167,7 +167,7 @@ msgstr ""
 
 #: blocks/angebot-details/render.php:30
 #: blocks/angebot-details/render.php:37
-#: blocks/angebote/render.php:124
+#: blocks/angebote/render.php:119
 #: blocks/kurse/render.php:84
 #: blocks/preisuebersicht/render.php:52
 #: includes/class-angebot-liste.php:46
@@ -190,7 +190,7 @@ msgid "Voraussetzungen"
 msgstr ""
 
 #: blocks/angebot-details/render.php:36
-#: blocks/angebote/render.php:118
+#: blocks/angebote/render.php:113
 #: blocks/preisuebersicht/render.php:51
 #: assets/js/angebot-panel.js:70
 msgid "Dauer"
@@ -218,15 +218,15 @@ msgstr ""
 msgid "Das ist enthalten"
 msgstr ""
 
-#: blocks/angebote/render.php:67
+#: blocks/angebote/render.php:62
 msgid "Nur für Sie sichtbar: Es sind noch keine Angebote veröffentlicht."
 msgstr ""
 
-#: blocks/angebote/render.php:69
+#: blocks/angebote/render.php:64
 msgid "Angebot anlegen"
 msgstr ""
 
-#: blocks/angebote/render.php:130
+#: blocks/angebote/render.php:125
 msgid "Mehr erfahren"
 msgstr ""
 
@@ -2198,51 +2198,47 @@ msgid "Bestätigung nach dem Absenden"
 msgstr ""
 
 #: blocks/angebote/index.js:18
-msgid "Wie im Design vorgesehen"
-msgstr ""
-
-#: blocks/angebote/index.js:19
 msgid "Bilder anzeigen"
 msgstr ""
 
-#: blocks/angebote/index.js:20
+#: blocks/angebote/index.js:19
 msgid "Bilder ausblenden"
 msgstr ""
 
-#: blocks/angebote/index.js:37
-#: blocks/angebote/index.js:86
+#: blocks/angebote/index.js:36
+#: blocks/angebote/index.js:85
 msgid "Bilder auf den Karten"
 msgstr ""
 
-#: blocks/angebote/index.js:55
+#: blocks/angebote/index.js:54
 msgid "Anzeige"
 msgstr ""
 
-#: blocks/angebote/index.js:57
+#: blocks/angebote/index.js:56
 msgid "Anzahl der Angebote (0 = alle)"
 msgstr ""
 
-#: blocks/angebote/index.js:66
+#: blocks/angebote/index.js:65
 msgid "Welche Angebote?"
 msgstr ""
 
-#: blocks/angebote/index.js:69
+#: blocks/angebote/index.js:68
 msgid "Alle aktiven Angebote"
 msgstr ""
 
-#: blocks/angebote/index.js:70
+#: blocks/angebote/index.js:69
 msgid "Nur die zum Artikel passenden"
 msgstr ""
 
-#: blocks/angebote/index.js:77
+#: blocks/angebote/index.js:76
 msgid "Aktuelles Angebot auslassen (für „Weitere Angebote“)"
 msgstr ""
 
-#: blocks/angebote/index.js:87
+#: blocks/angebote/index.js:86
 msgid "Das Bild einer Karte ist das Beitragsbild des Angebots. Angebote ohne Beitragsbild erscheinen ohne Bild."
 msgstr ""
 
-#: blocks/angebote/index.js:97
+#: blocks/angebote/index.js:96
 msgid "Überschriftenebene der Karten"
 msgstr ""
 

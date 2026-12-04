@@ -21,7 +21,7 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
 |---|---|---|---|
 | Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
 | Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
-| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Karten ohne Bild, Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
+| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
 | Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
 
@@ -30,13 +30,13 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
   sehen Editor und Frontend je Design gleich aus (E2E-Test `designs.spec.js` vergleicht berechnete Stile).
 - Fußbereich: Tokens `fuss.*` schalten zwischen Spalten (Standard) und einzeiliger Fassung (Klar Schlicht) um;
   beide Fassungen stehen im Muster, ausgeblendet wird per `display`.
-- Sichtbarkeit per Token: `hero.bild-anzeige`, `karte.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet
-  Einstiegsfoto, Kartenbilder bzw. die Schaltfläche im Kopf aus; das Markup bleibt gleich).
-- Kartenbilder je Block: Attribut `bilder` von `hgp/angebote` (`design` | `anzeigen` | `ausblenden`, Rolle `content`,
-  damit der Block in `contentOnly`-Abschnitten auswählbar bleibt). `anzeigen` setzt die Klasse `hgp-angebote--mit-bildern`,
-  die `karte.bild-anzeige` übersteuert; `ausblenden` gibt kein Bild aus. Die Wahl liegt in der Werkzeugleiste
-  (`BlockControls` Gruppe `other`, in gesperrten Abschnitten sichtbar) und in der Seitenleiste. Das ältere Attribut
-  `bilderZeigen = false` gilt weiter als `ausblenden`.
+- Sichtbarkeit per Token: `hero.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet Einstiegsfoto bzw. die
+  Schaltfläche im Kopf aus; das Markup bleibt gleich).
+- Kartenbilder hängen bewusst nicht vom Design ab, nur vom Attribut `bilder` des Blocks `hgp/angebote`
+  (`anzeigen` | `ausblenden`, Rolle `content`, damit der Block in `contentOnly`-Abschnitten auswählbar bleibt).
+  `ausblenden` gibt kein Bild aus. Die Wahl liegt in der Werkzeugleiste (`BlockControls` Gruppe `other`, in
+  gesperrten Abschnitten sichtbar) und in der Seitenleiste. Das ältere Attribut `bilderZeigen = false` gilt weiter
+  als `ausblenden`.
 - Alle Paletten haben dieselben Slugs. `npm run kontraste` prüft jede Palette gegen die verwendeten
   Farbpaare (AA: 4,5 : 1 für Text, 3 : 1 für Linien und Fokusrahmen).
 - Ein Wechsel ändert nur den Global-Styles-Eintrag. Kein Beitrag, keine Seite, kein Bild wird verändert

@@ -11,11 +11,10 @@
 
 	// Ältere Blöcke speichern „Bilder anzeigen: aus“ als bilderZeigen = false.
 	function bildwahl( a ) {
-		return 'design' === a.bilder && false === a.bilderZeigen ? 'ausblenden' : a.bilder;
+		return false === a.bilderZeigen ? 'ausblenden' : a.bilder;
 	}
 
 	var BILDWAHL = [
-		{ wert: 'design', label: __( 'Wie im Design vorgesehen', 'hundegesundheit-praxis' ) },
 		{ wert: 'anzeigen', label: __( 'Bilder anzeigen', 'hundegesundheit-praxis' ) },
 		{ wert: 'ausblenden', label: __( 'Bilder ausblenden', 'hundegesundheit-praxis' ) },
 	];

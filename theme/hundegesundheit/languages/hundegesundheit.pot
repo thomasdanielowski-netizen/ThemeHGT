@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:01:36+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:43:23+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -1825,7 +1825,7 @@ msgstr ""
 
 #: styles/klar-schlicht.json
 msgctxt "Style variation description"
-msgid "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotskarten ohne Bilder (je Block einschaltbar), Kopfbereich ohne Schaltfläche."
+msgid "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Kopfbereich ohne Schaltfläche."
 msgstr ""
 
 #: styles/klar.json

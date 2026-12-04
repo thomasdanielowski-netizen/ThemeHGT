@@ -193,7 +193,7 @@ test( 'Textkarte „Im Bild“: Text liegt im Foto, Fokus sichtbar, ohne axe-Bef
 	}
 } );
 
-test( 'Klar Schlicht: kein Foto, Karte links wie im Beispiel, Angebotskarten ohne Bild, Kopf ohne Schaltfläche', async ( { page } ) => {
+test( 'Klar Schlicht: kein Foto, Karte links wie im Beispiel, Angebotskarten mit Bild wie in allen Designs, Kopf ohne Schaltfläche', async ( { page } ) => {
 	designSetzen( 'klar-schlicht' );
 	try {
 		// Maße aus dem Beispielbild (1197 px breit): Karte 75 px vom Rand, 120 px unter dem Kopf, 538 px breit, 30 px Abstand unten.
@@ -217,7 +217,8 @@ test( 'Klar Schlicht: kein Foto, Karte links wie im Beispiel, Angebotskarten ohn
 
 		await page.goto( BASIS + '/angebote/' );
 		const bilder = await page.evaluate( () => [ ...document.querySelectorAll( '.hgp-angebot-karte__bild' ) ].filter( ( e ) => 'none' !== getComputedStyle( e ).display ).length );
-		expect( bilder ).toBe( 0 );
+		// Kartenbilder hängen nicht vom Design ab (nur von der Einstellung im Block).
+		expect( bilder ).toBeGreaterThan( 0 );
 	} finally {
 		designSetzen( 'klar' );
 	}

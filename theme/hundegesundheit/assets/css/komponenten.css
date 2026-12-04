@@ -606,15 +606,8 @@ main.wp-block-group {
 }
 
 .hgp-angebot-karte__bild {
-	/* Designs mit Karten ohne Bild (Token karte.bild-anzeige: none). */
-	display: var(--wp--custom--layout--karte--bild-anzeige, block);
 	overflow: hidden;
 	border-radius: var(--wp--custom--layout--karte--bild-radius);
-}
-
-/* Block-Einstellung „Bilder anzeigen“: gilt auch in Designs, die Kartenbilder sonst ausblenden. */
-.hgp-angebote--mit-bildern .hgp-angebot-karte__bild {
-	display: block;
 }
 
 .hgp-angebot-karte__bild img {
