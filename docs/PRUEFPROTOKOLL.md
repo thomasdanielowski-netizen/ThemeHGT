@@ -58,26 +58,26 @@ Auf einem üblichen Webserver mit gzip/Brotli sind die Ladezeiten kürzer.
 
 | Design | Seite | Performance | Barrierefreiheit | Best Practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|---|
-| Klar | Start | 94 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
+| Klar | Start | 93 | 100 | 100 | 92 | 2,9 s | 0 | 20 ms |
 | Klar | Angebot | 96 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
-| Klar | Galerie | 97 | 100 | 100 | 92 | 2,5 s | 0 | 0 ms |
-| Klar Panorama | Start | 94 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
+| Klar | Galerie | 97 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
+| Klar Panorama | Start | 92 | 100 | 100 | 92 | 3,1 s | 0 | 0 ms |
 | Klar Panorama | Angebot | 96 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
-| Klar Panorama | Galerie | 97 | 100 | 100 | 92 | 2,5 s | 0 | 0 ms |
+| Klar Panorama | Galerie | 97 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
 | Klar Schlicht | Start | 98 | 100 | 100 | 92 | 2,0 s | 0 | 0 ms |
 | Klar Schlicht | Angebot | 96 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
-| Klar Schlicht | Galerie | 96 | 100 | 100 | 92 | 2,8 s | 0 | 0 ms |
-| Hell | Start | 93 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
+| Klar Schlicht | Galerie | 97 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
+| Hell | Start | 93 | 100 | 100 | 92 | 3,1 s | 0 | 0 ms |
 | Hell | Angebot | 100 | 100 | 100 | 92 | 1,5 s | 0 | 0 ms |
-| Hell | Galerie | 95 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
-| Warm | Start | 93 | 100 | 100 | 92 | 3,1 s | 0 | 0 ms |
+| Hell | Galerie | 96 | 100 | 100 | 92 | 2,8 s | 0 | 0 ms |
+| Warm | Start | 93 | 100 | 100 | 92 | 2,9 s | 0 | 0 ms |
 | Warm | Angebot | 97 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
-| Warm | Galerie | 98 | 100 | 100 | 92 | 2,3 s | 0 | 0 ms |
+| Warm | Galerie | 97 | 100 | 100 | 92 | 2,6 s | 0 | 0 ms |
 
 Ziele erreicht: Performance ≥ 90 und Barrierefreiheit ≥ 95 auf allen gemessenen Seiten.
 SEO 92: Es fehlt eine Meta-Beschreibung. Das ist bewusst Aufgabe eines SEO-Plugins und nicht des Themes.
 
-**CSS:** eigenes CSS minifiziert 37 KB (Theme) + 7 KB (Plugin) = 44 KB (mit gzip etwa 8 KB). Dazu kommen die
+**CSS:** eigenes CSS minifiziert 41 KB (Theme) + 7 KB (Plugin) = 48 KB (mit gzip etwa 8 KB). Dazu kommen die
 Stile von WordPress selbst (globale Stile und Blockstile), die je nach Seite inline ausgegeben werden.
 
 ## 3. Manuelle und halbautomatische Prüfungen
