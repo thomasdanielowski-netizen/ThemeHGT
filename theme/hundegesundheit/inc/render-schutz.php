@@ -123,3 +123,17 @@ function hgt_render_schutz( $inhalt, $block ) {
 	return $inhalt;
 }
 add_filter( 'render_block', 'hgt_render_schutz', 20, 2 );
+
+/**
+ * Ausgeblendete Blöcke (metadata.blockVisibility = false, z. B. über „Design → Startseite“) auch dort nicht
+ * ausgeben, wo WordPress die Blocksichtbarkeit noch nicht selbst unterstützt.
+ *
+ * @param string               $inhalt Ausgabe.
+ * @param array<string, mixed> $block  Geparster Block.
+ */
+function hgt_ausgeblendet_ohne_kernunterstuetzung( $inhalt, $block ) {
+	return false === ( $block['attrs']['metadata']['blockVisibility'] ?? null ) ? '' : $inhalt;
+}
+if ( ! function_exists( 'wp_render_block_visibility_support' ) ) {
+	add_filter( 'render_block', 'hgt_ausgeblendet_ohne_kernunterstuetzung', 10, 2 );
+}

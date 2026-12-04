@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T14:42:24+00:00\n"
+"POT-Creation-Date: 2026-12-04T16:43:22+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -74,58 +74,115 @@ msgstr ""
 msgid "Rechtliches"
 msgstr ""
 
-#: inc/class-menue.php:181
-#: inc/class-menue.php:270
+#: inc/class-menue.php:157
+#: inc/class-menue.php:319
 msgid "Seite"
 msgstr ""
 
-#: inc/class-menue.php:195
-#: inc/class-menue.php:273
+#: inc/class-menue.php:173
+#: inc/class-menue.php:322
 msgid "Übersicht"
 msgstr ""
 
-#: inc/class-menue.php:212
+#: inc/class-menue.php:185
+msgid "Neue Überschrift ohne eigene Seite: öffnet nur ihr Untermenü. Bezeichnung eintragen, einblenden und Seiten darunter einrücken."
+msgstr ""
+
+#: inc/class-menue.php:261
+#: inc/class-startseite.php:299
+#: inc/startseite-seite.php:20
+#: inc/startseite-seite.php:21
+#: inc/startseite-seite.php:60
 msgid "Startseite"
 msgstr ""
 
-#: inc/class-menue.php:212
+#: inc/class-menue.php:261
 msgid "(ohne Titel)"
 msgstr ""
 
-#: inc/class-menue.php:236
+#: inc/class-menue.php:285
 msgid "Alle Seiten (automatische Liste)"
 msgstr ""
 
-#: inc/class-menue.php:267
-msgid "Untermenü"
+#: inc/class-menue.php:316
+msgid "Überschrift ohne eigene Seite"
 msgstr ""
 
-#: inc/class-menue.php:276
+#: inc/class-menue.php:325
 msgid "Eigener Link"
 msgstr ""
 
-#: inc/class-menue.php:278
+#: inc/class-menue.php:327
 msgid "Sonstiger Eintrag"
 msgstr ""
 
-#: inc/class-menue.php:290
+#: inc/class-menue.php:339
 msgid "Erscheint nur, solange es veröffentlichte Angebote gibt."
 msgstr ""
 
-#: inc/class-menue.php:292
+#: inc/class-menue.php:341
 msgid "Erscheint nur, solange es Kurse mit kommenden Terminen gibt."
 msgstr ""
 
-#: inc/class-menue.php:294
+#: inc/class-menue.php:343
 msgid "Die Seite ist nicht veröffentlicht."
 msgstr ""
 
-#: inc/class-menue.php:317
+#: inc/class-menue.php:377
 msgid "Unbekanntes Menü."
 msgstr ""
 
-#: inc/class-menue.php:320
+#: inc/class-menue.php:380
 msgid "Das Menü wurde inzwischen an anderer Stelle geändert."
+msgstr ""
+
+#: inc/class-startseite.php:72
+msgid "Im Editor ist eingestellt, dass er nur auf bestimmten Bildschirmgrößen erscheint."
+msgstr ""
+
+#: inc/class-startseite.php:131
+#: inc/startseite-seite.php:130
+msgid "Abschnitt"
+msgstr ""
+
+#: inc/class-startseite.php:132
+msgid "Einzelner Block"
+msgstr ""
+
+#: inc/class-startseite.php:153
+msgid "Enthält die Hauptüberschrift der Seite und sollte sichtbar bleiben."
+msgstr ""
+
+#: inc/class-startseite.php:156
+msgid "Erscheint nur, wenn das Plugin „Hundegesundheit Praxis“ passende Inhalte liefert (z. B. veröffentlichte Angebote)."
+msgstr ""
+
+#: inc/class-startseite.php:159
+msgid "Erscheint nur mit Bildern."
+msgstr ""
+
+#: inc/class-startseite.php:162
+msgid "Erscheint nur, wenn eine Kontaktseite oder Kontaktdaten hinterlegt sind."
+msgstr ""
+
+#: inc/class-startseite.php:165
+msgid "Erscheint erst, wenn ein eigener Artikel veröffentlicht ist."
+msgstr ""
+
+#: inc/class-startseite.php:217
+msgid "Es ist keine Startseite eingerichtet."
+msgstr ""
+
+#: inc/class-startseite.php:220
+msgid "Die Startseite wurde inzwischen an anderer Stelle geändert."
+msgstr ""
+
+#: inc/class-startseite.php:288
+msgid "Es ist bereits eine Startseite eingerichtet."
+msgstr ""
+
+#: inc/class-startseite.php:292
+msgid "Die Vorlage für die Startseite fehlt."
 msgstr ""
 
 #: inc/class-textkarte.php:60
@@ -489,94 +546,133 @@ msgstr ""
 
 #: inc/menue-seite.php:21
 #: inc/menue-seite.php:22
-#: inc/menue-seite.php:66
+#: inc/menue-seite.php:67
 msgid "Menü"
 msgstr ""
 
-#: inc/menue-seite.php:69
+#: inc/menue-seite.php:70
 msgid "Das Menü wurde gespeichert."
 msgstr ""
 
-#: inc/menue-seite.php:71
+#. translators: %s: Bezeichnungen
+#: inc/menue-seite.php:77
+#, php-format
+msgid "Nicht übernommen: %s. Eine Überschrift ohne eigene Seite braucht mindestens einen Unterpunkt. Rücken Sie dazu Seiten direkt darunter ein."
+msgstr ""
+
+#: inc/menue-seite.php:82
 msgid "Nicht gespeichert: Das Menü wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Unten sehen Sie den aktuellen Stand. Bitte nehmen Sie Ihre Änderung erneut vor."
 msgstr ""
 
-#: inc/menue-seite.php:73
+#: inc/menue-seite.php:84
 msgid "Das Menü konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
 msgstr ""
 
-#: inc/menue-seite.php:76
-msgid "Legen Sie fest, welche Seiten im Menü erscheinen, in welcher Reihenfolge und unter welcher Bezeichnung. Neue Seiten erscheinen hier, sobald sie veröffentlicht sind. Untermenüs und Links zu anderen Websites pflegen Sie im Website-Editor unter „Navigation“; hier bleiben sie erhalten."
-msgstr ""
-
-#: inc/menue-seite.php:78
-msgid "Menü wählen"
-msgstr ""
-
-#: inc/menue-seite.php:88
-msgid "Das Hauptmenü steht im Kopfbereich jeder Seite, auf dem Handy hinter der Menü-Schaltfläche."
+#: inc/menue-seite.php:87
+msgid "Legen Sie fest, welche Seiten im Menü erscheinen, in welcher Reihenfolge und unter welcher Bezeichnung. Neue Seiten erscheinen hier, sobald sie veröffentlicht sind. Mit „Einrücken“ wird ein Eintrag zum Unterpunkt des Hauptpunkts darüber; so entsteht ein Untermenü (eine Ebene). Links zu anderen Websites pflegen Sie im Website-Editor unter „Navigation“; hier bleiben sie erhalten."
 msgstr ""
 
 #: inc/menue-seite.php:89
-msgid "Das Menü „Rechtliches“ steht im Fußbereich jeder Seite, zum Beispiel mit Impressum und Datenschutz."
+msgid "Menü wählen"
+msgstr ""
+
+#: inc/menue-seite.php:99
+msgid "Das Hauptmenü steht im Kopfbereich jeder Seite, auf dem Handy hinter der Menü-Schaltfläche."
 msgstr ""
 
 #: inc/menue-seite.php:100
+msgid "Das Menü „Rechtliches“ steht im Fußbereich jeder Seite, zum Beispiel mit Impressum und Datenschutz."
+msgstr ""
+
+#: inc/menue-seite.php:111
 msgid "Es gibt noch keine veröffentlichten Seiten."
 msgstr ""
 
-#: inc/menue-seite.php:106
+#: inc/menue-seite.php:117
 msgid "Im Menü"
 msgstr ""
 
-#: inc/menue-seite.php:107
-#: inc/menue-seite.php:135
+#: inc/menue-seite.php:118
+#: inc/menue-seite.php:146
 msgid "Bezeichnung im Menü"
 msgstr ""
 
-#: inc/menue-seite.php:108
+#: inc/menue-seite.php:119
 msgid "Ziel"
 msgstr ""
 
-#: inc/menue-seite.php:109
+#: inc/menue-seite.php:120
+#: inc/startseite-seite.php:132
 msgid "Reihenfolge"
 msgstr ""
 
 #. translators: %s: Bezeichnung
-#: inc/menue-seite.php:129
+#: inc/menue-seite.php:140
 #, php-format
 msgid "„%s“ im Menü anzeigen"
 msgstr ""
 
-#: inc/menue-seite.php:153
+#: inc/menue-seite.php:148
+msgid "z. B. Über uns"
+msgstr ""
+
+#: inc/menue-seite.php:152
+msgid "Unterpunkt"
+msgstr ""
+
+#: inc/menue-seite.php:165
+#: inc/startseite-seite.php:129
+#: inc/startseite-seite.php:167
 msgid "Position"
 msgstr ""
 
-#: inc/menue-seite.php:156
+#: inc/menue-seite.php:168
+msgid "Ebene"
+msgstr ""
+
+#: inc/menue-seite.php:170
+msgid "Hauptpunkt"
+msgstr ""
+
+#: inc/menue-seite.php:172
+msgid "Unterpunkt des Hauptpunkts darüber"
+msgstr ""
+
+#: inc/menue-seite.php:176
+#: inc/startseite-seite.php:170
 msgid "Nach oben"
 msgstr ""
 
-#: inc/menue-seite.php:157
+#: inc/menue-seite.php:177
+#: inc/startseite-seite.php:171
 msgid "Nach unten"
 msgstr ""
 
+#: inc/menue-seite.php:179
+msgid "Einrücken"
+msgstr ""
+
+#: inc/menue-seite.php:180
+msgid "Ausrücken"
+msgstr ""
+
 #. translators: %d: Anzahl der Einträge
-#: inc/menue-seite.php:167
+#: inc/menue-seite.php:191
 #, php-format
 msgid "Zurzeit steht %d Eintrag im Menü."
 msgid_plural "Zurzeit stehen %d Einträge im Menü."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/menue-seite.php:169
+#: inc/menue-seite.php:193
 msgid "Ein ausgeblendeter eigener Link oder ein ausgeblendetes Untermenü wird aus dem Menü entfernt; Seiten und Übersichten lassen sich jederzeit wieder einblenden."
 msgstr ""
 
-#: inc/menue-seite.php:172
+#: inc/menue-seite.php:196
 msgid "Menü speichern"
 msgstr ""
 
-#: inc/menue-seite.php:184
+#: inc/menue-seite.php:208
 msgid "Sie dürfen das Menü nicht ändern."
 msgstr ""
 
@@ -664,6 +760,116 @@ msgstr ""
 
 #: inc/setup.php:132
 msgid "Textlink"
+msgstr ""
+
+#: inc/startseite-seite.php:54
+msgid "Anzeigen"
+msgstr ""
+
+#: inc/startseite-seite.php:55
+msgid "Ausblenden"
+msgstr ""
+
+#: inc/startseite-seite.php:56
+msgid "Entfernen"
+msgstr ""
+
+#: inc/startseite-seite.php:66
+msgid "Die Startseite wurde angelegt und unter Einstellungen → Lesen als Startseite festgelegt."
+msgstr ""
+
+#: inc/startseite-seite.php:67
+msgid "Die Startseite wurde gespeichert."
+msgstr ""
+
+#: inc/startseite-seite.php:70
+#: inc/startseite-seite.php:111
+msgid "Startseite ansehen"
+msgstr ""
+
+#: inc/startseite-seite.php:74
+msgid "Die Startseite hat jetzt keine sichtbare Hauptüberschrift. Blenden Sie den Einstieg wieder ein; Suchmaschinen und Bildschirmleser nutzen diese Überschrift."
+msgstr ""
+
+#: inc/startseite-seite.php:77
+msgid "Nicht gespeichert: Die Startseite wurde inzwischen an anderer Stelle geändert, zum Beispiel im Editor. Unten sehen Sie den aktuellen Stand. Bitte nehmen Sie Ihre Änderung erneut vor."
+msgstr ""
+
+#: inc/startseite-seite.php:79
+msgid "Die Startseite konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: inc/startseite-seite.php:86
+msgid "Ihre Startseite zeigt zurzeit die neuesten Beiträge. Hier können Sie eine gestaltete Startseite mit Einstieg, Angeboten, Vorstellung, Ablauf, Galerie und Kontakt-Aufruf anlegen. Sie wird danach automatisch als Startseite verwendet; Ihre Beiträge bleiben erhalten."
+msgstr ""
+
+#: inc/startseite-seite.php:87
+msgid "Es ist keine Startseite eingerichtet. Hier können Sie eine gestaltete Startseite mit Einstieg, Angeboten, Vorstellung, Ablauf, Galerie und Kontakt-Aufruf anlegen."
+msgstr ""
+
+#: inc/startseite-seite.php:93
+msgid "Startseite anlegen"
+msgstr ""
+
+#: inc/startseite-seite.php:94
+msgid "Vorhandene Seite wählen (Einstellungen → Lesen)"
+msgstr ""
+
+#. translators: %s: Seitentitel
+#: inc/startseite-seite.php:107
+#, php-format
+msgid "Legen Sie fest, welche Abschnitte die Startseite „%s“ zeigt und in welcher Reihenfolge. Ausgeblendete Abschnitte behalten ihre Texte und Bilder und lassen sich jederzeit wieder einblenden. Texte und Bilder bearbeiten Sie im Editor."
+msgstr ""
+
+#: inc/startseite-seite.php:113
+msgid "Texte und Bilder im Editor bearbeiten"
+msgstr ""
+
+#: inc/startseite-seite.php:123
+msgid "Die Startseite ist noch leer. Fügen Sie unten Abschnitte hinzu."
+msgstr ""
+
+#: inc/startseite-seite.php:126
+msgid "Abschnitte der Startseite"
+msgstr ""
+
+#: inc/startseite-seite.php:131
+msgid "Anzeige"
+msgstr ""
+
+#. translators: %s: Name des Abschnitts
+#: inc/startseite-seite.php:157
+#, php-format
+msgid "Anzeige von „%s“"
+msgstr ""
+
+#: inc/startseite-seite.php:178
+msgid "„Entfernen“ löscht den Abschnitt samt Texten von der Startseite. Über die Revisionen der Seite im Editor lässt er sich zurückholen."
+msgstr ""
+
+#: inc/startseite-seite.php:182
+msgid "Abschnitt hinzufügen"
+msgstr ""
+
+#: inc/startseite-seite.php:184
+msgid "Abschnitte, die am Ende der Startseite angefügt werden"
+msgstr ""
+
+#: inc/startseite-seite.php:185
+msgid "Gewählte Abschnitte werden am Ende angefügt, mit Beispieltexten, die Sie im Editor anpassen. Danach können Sie sie hier verschieben."
+msgstr ""
+
+#: inc/startseite-seite.php:203
+msgid "Startseite speichern"
+msgstr ""
+
+#: inc/startseite-seite.php:224
+#: inc/startseite-seite.php:229
+msgid "Sie dürfen die Startseite nicht ändern."
+msgstr ""
+
+#: inc/startseite-seite.php:262
+msgid "Sie dürfen keine Startseite anlegen."
 msgstr ""
 
 #: patterns/ablauf.php:3

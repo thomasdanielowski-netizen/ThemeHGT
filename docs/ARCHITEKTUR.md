@@ -103,7 +103,23 @@ die Kopf- und Fußbereich über `navigation.php` finden. Fehlt ein Menü, legt d
   änderbar); neue Seiten werden als `core/navigation-link` mit `type: page` eingetragen, Übersichten „Angebote“
   und „Kurse“ mit den Render-Schutz-Klassen `hgt-braucht-angebote` / `hgt-braucht-kurse`.
 - Konfliktschutz: Kennung aus ID, Inhalt und Änderungszeit; weicht sie ab, wird nicht gespeichert.
+- Untermenüs: Einträge haben eine Ebene (0/1); beim Speichern werden Unterpunkte dem vorhergehenden Hauptpunkt
+  zugeordnet. Ein Hauptpunkt mit Unterpunkten wird `core/navigation-submenu`, ohne wieder `core/navigation-link`;
+  eine Überschrift ohne Ziel (`navigation-submenu` ohne `url`) entfällt ohne Unterpunkte.
+- Das Hauptmenü öffnet Untermenüs per Klick (`submenuVisibility: click`, für gespeicherte Kopfbereiche ohne Angabe
+  über `render_block_data`). Weil der Hauptpunkt dabei nur Schaltfläche ist, fügt `hgt_untermenue_mit_hauptseite()`
+  seine Seite als ersten Eintrag ins Untermenü ein.
 - Filter `hgt_menue_eintrag_hinweis` ergänzt Hinweise je Eintrag (das Plugin nutzt ihn für die Wissensseite).
+
+### Startseite (Design → Startseite)
+
+`Hundegesundheit\Theme\Startseite` arbeitet auf der unter Einstellungen → Lesen gewählten Startseite. Abschnitte
+sind ihre obersten Blöcke. Ausgeblendet wird über die Blocksichtbarkeit des Kerns (`metadata.blockVisibility =
+false`; ohne Kernunterstützung entfernt `render-schutz.php` solche Blöcke); Viewport-Angaben aus dem Editor
+bleiben erhalten. Neue Abschnitte stammen aus den Mustern der Kategorie „Hundegesundheit – Abschnitte“
+(verschachtelte Muster werden selbst aufgelöst, damit die kurzen Abschnittsnamen erhalten bleiben).
+„Startseite anlegen“ erzeugt eine Seite aus `hundegesundheit/seite-startseite` (Vorlage `page-ohne-titel`) und
+setzt `show_on_front`/`page_on_front`. Konfliktschutz wie beim Menü; jede Änderung legt eine Revision an.
 
 ### Bekannte Grenzen
 

@@ -113,13 +113,15 @@ final class Menue {
 	}
 
 	/**
-	 * Alle Einträge für die Verwaltung: zuerst die Einträge des Menüs in ihrer Reihenfolge, dann veröffentlichte
-	 * Seiten und Übersichten, die noch nicht im Menü stehen.
+	 * Alle Einträge für die Verwaltung: zuerst die Einträge des Menüs in ihrer Reihenfolge (Unterpunkte direkt
+	 * nach ihrem Hauptpunkt, Ebene 1), dann veröffentlichte Seiten und Übersichten, die noch nicht im Menü stehen,
+	 * und zuletzt eine leere Zeile für eine neue Überschrift ohne eigene Seite.
 	 *
-	 * Schlüssel: „block-<n>“ (vorhandener Eintrag), „seite-<ID>“, „archiv-<Beitragstyp>“.
+	 * Schlüssel: „block-<n>“ bzw. „block-<n>-<m>“ (vorhandener Eintrag bzw. Unterpunkt), „seite-<ID>“,
+	 * „archiv-<Beitragstyp>“, „neu-ueberschrift“.
 	 *
 	 * @param string $kurzname Kurzbezeichnung.
-	 * @return array<int, array{schluessel: string, bezeichnung: string, ziel: string, art: string, anzeigen: bool, bearbeitbar: bool, hinweis: string}>
+	 * @return array<int, array{schluessel: string, bezeichnung: string, ziel: string, art: string, anzeigen: bool, bearbeitbar: bool, hinweis: string, ebene: int, ohne_ziel: bool}>
 	 */
 	public static function eintraege( string $kurzname ): array {
 		$archive   = self::archive();
@@ -128,40 +130,14 @@ final class Menue {
 		$archiv_im = array();
 
 		foreach ( self::bloecke( $kurzname ) as $nummer => $block ) {
-			$attr   = (array) ( $block['attrs'] ?? array() );
-			$name   = (string) $block['blockName'];
-			$seite  = 0;
-			$archiv = '';
-			if ( 'core/navigation-link' === $name || 'core/navigation-submenu' === $name ) {
-				if ( 'page' === ( $attr['type'] ?? '' ) && ! empty( $attr['id'] ) ) {
-					$seite = (int) $attr['id'];
-				}
-				$url = self::normal( (string) ( $attr['url'] ?? '' ) );
-				foreach ( $archive as $typ => $daten ) {
-					if ( '' !== $url && self::normal( $daten['url'] ) === $url ) {
-						$archiv = $typ;
-					}
-				}
-				if ( ! $seite && '' !== $url && ! $archiv ) {
-					$seite = (int) url_to_postid( (string) $attr['url'] );
-					$seite = $seite && 'page' === get_post_type( $seite ) ? $seite : 0;
-				}
+			$eintraege[] = self::eintrag_aus_block( $block, 'block-' . $nummer, 0, $seiten_im, $archiv_im );
+			if ( 'core/navigation-submenu' !== $block['blockName'] ) {
+				continue;
 			}
-			if ( $seite ) {
-				$seiten_im[ $seite ] = true;
+			$kinder = array_values( array_filter( (array) $block['innerBlocks'], static fn( $b ) => ! empty( $b['blockName'] ) ) );
+			foreach ( $kinder as $unter => $kind ) {
+				$eintraege[] = self::eintrag_aus_block( $kind, 'block-' . $nummer . '-' . $unter, 1, $seiten_im, $archiv_im );
 			}
-			if ( $archiv ) {
-				$archiv_im[ $archiv ] = true;
-			}
-			$eintraege[] = array(
-				'schluessel'  => 'block-' . $nummer,
-				'bezeichnung' => self::bezeichnung( $block, $seite, $archiv ),
-				'ziel'        => self::ziel( $block, $seite, $archiv ),
-				'art'         => self::art( $block, $seite, $archiv ),
-				'anzeigen'    => true,
-				'bearbeitbar' => 'core/navigation-link' === $name || 'core/navigation-submenu' === $name,
-				'hinweis'     => self::hinweis( $seite, $archiv ),
-			);
 		}
 
 		$seiten = get_pages(
@@ -182,6 +158,8 @@ final class Menue {
 				'anzeigen'    => false,
 				'bearbeitbar' => true,
 				'hinweis'     => self::hinweis( (int) $seite->ID, '' ),
+				'ebene'       => 0,
+				'ohne_ziel'   => false,
 			);
 		}
 		foreach ( $archive as $typ => $daten ) {
@@ -196,9 +174,80 @@ final class Menue {
 				'anzeigen'    => false,
 				'bearbeitbar' => true,
 				'hinweis'     => self::hinweis( 0, $typ ),
+				'ebene'       => 0,
+				'ohne_ziel'   => false,
 			);
 		}
+		$eintraege[] = array(
+			'schluessel'  => 'neu-ueberschrift',
+			'bezeichnung' => '',
+			'ziel'        => '',
+			'art'         => __( 'Neue Überschrift ohne eigene Seite: öffnet nur ihr Untermenü. Bezeichnung eintragen, einblenden und Seiten darunter einrücken.', 'hundegesundheit' ),
+			'anzeigen'    => false,
+			'bearbeitbar' => true,
+			'hinweis'     => '',
+			'ebene'       => 0,
+			'ohne_ziel'   => true,
+		);
 		return $eintraege;
+	}
+
+	/**
+	 * Eintrag zu einem vorhandenen Block.
+	 *
+	 * @param array<string, mixed> $block      Block.
+	 * @param string               $schluessel Schlüssel.
+	 * @param int                  $ebene      0 = Hauptpunkt, 1 = Unterpunkt.
+	 * @param array<int, bool>     $seiten_im  Seiten im Menü (wird ergänzt).
+	 * @param array<string, bool>  $archiv_im  Übersichten im Menü (wird ergänzt).
+	 * @return array{schluessel: string, bezeichnung: string, ziel: string, art: string, anzeigen: bool, bearbeitbar: bool, hinweis: string, ebene: int, ohne_ziel: bool}
+	 */
+	private static function eintrag_aus_block( array $block, string $schluessel, int $ebene, array &$seiten_im, array &$archiv_im ): array {
+		$attr   = (array) ( $block['attrs'] ?? array() );
+		$link   = self::ist_link( $block );
+		$seite  = 0;
+		$archiv = '';
+		if ( $link ) {
+			if ( 'page' === ( $attr['type'] ?? '' ) && ! empty( $attr['id'] ) ) {
+				$seite = (int) $attr['id'];
+			}
+			$url = self::normal( (string) ( $attr['url'] ?? '' ) );
+			foreach ( self::archive() as $typ => $daten ) {
+				if ( '' !== $url && self::normal( $daten['url'] ) === $url ) {
+					$archiv = $typ;
+				}
+			}
+			if ( ! $seite && '' !== $url && ! $archiv ) {
+				$seite = (int) url_to_postid( (string) $attr['url'] );
+				$seite = $seite && 'page' === get_post_type( $seite ) ? $seite : 0;
+			}
+		}
+		if ( $seite ) {
+			$seiten_im[ $seite ] = true;
+		}
+		if ( $archiv ) {
+			$archiv_im[ $archiv ] = true;
+		}
+		return array(
+			'schluessel'  => $schluessel,
+			'bezeichnung' => self::bezeichnung( $block, $seite, $archiv ),
+			'ziel'        => self::ziel( $block, $seite, $archiv ),
+			'art'         => self::art( $block, $seite, $archiv ),
+			'anzeigen'    => true,
+			'bearbeitbar' => $link,
+			'hinweis'     => self::hinweis( $seite, $archiv ),
+			'ebene'       => $ebene,
+			'ohne_ziel'   => $link && '' === trim( (string) ( $attr['url'] ?? '' ) ),
+		);
+	}
+
+	/**
+	 * Link oder Untermenü (bearbeitbar, kann Haupt- oder Unterpunkt sein)?
+	 *
+	 * @param array<string, mixed> $block Block.
+	 */
+	private static function ist_link( array $block ): bool {
+		return in_array( $block['blockName'] ?? '', array( 'core/navigation-link', 'core/navigation-submenu' ), true );
 	}
 
 	/**
@@ -263,8 +312,8 @@ final class Menue {
 	 * @param string               $archiv Verlinkte Übersicht.
 	 */
 	private static function art( array $block, int $seite, string $archiv ): string {
-		if ( 'core/navigation-submenu' === $block['blockName'] ) {
-			return __( 'Untermenü', 'hundegesundheit' );
+		if ( 'core/navigation-submenu' === $block['blockName'] && '' === trim( (string) ( $block['attrs']['url'] ?? '' ) ) ) {
+			return __( 'Überschrift ohne eigene Seite', 'hundegesundheit' );
 		}
 		if ( $seite ) {
 			return __( 'Seite', 'hundegesundheit' );
@@ -304,15 +353,26 @@ final class Menue {
 	}
 
 	/**
+	 * Bezeichnungen von Überschriften, die beim letzten Speichern ohne Unterpunkt blieben und daher entfielen.
+	 *
+	 * @var string[]
+	 */
+	public static array $verworfen = array();
+
+	/**
 	 * Menü speichern.
 	 *
-	 * @param string                                                      $kurzname  Kurzbezeichnung.
-	 * @param array<int, array{schluessel: string, bezeichnung?: string}> $auswahl Angezeigte Einträge in Reihenfolge.
-	 * @param string                                                      $kennung   Kennung beim Laden.
+	 * Unterpunkte (Ebene 1) gehören zum vorhergehenden Hauptpunkt; ein Hauptpunkt mit Unterpunkten wird zum
+	 * Untermenü. Es gibt nur eine Ebene. Eine Überschrift ohne eigene Seite entfällt, wenn sie keinen Unterpunkt hat.
+	 *
+	 * @param string                                                                   $kurzname Kurzbezeichnung.
+	 * @param array<int, array{schluessel: string, bezeichnung?: string, ebene?: int}> $auswahl  Angezeigte Einträge in Reihenfolge.
+	 * @param string                                                                   $kennung  Kennung beim Laden.
 	 * @return int|\WP_Error ID des Menüs.
 	 */
 	public static function speichern( string $kurzname, array $auswahl, string $kennung ) {
-		$menues = self::menues();
+		self::$verworfen = array();
+		$menues          = self::menues();
 		if ( ! isset( $menues[ $kurzname ] ) ) {
 			return new \WP_Error( 'hgt_menue_unbekannt', __( 'Unbekanntes Menü.', 'hundegesundheit' ) );
 		}
@@ -321,48 +381,43 @@ final class Menue {
 		}
 
 		$vorhanden = self::bloecke( $kurzname );
-		$archive   = self::archive();
-		$bloecke   = array();
 		$benutzt   = array();
+		$baum      = array();
 		foreach ( $auswahl as $eintrag ) {
 			$schluessel = (string) ( $eintrag['schluessel'] ?? '' );
 			if ( isset( $benutzt[ $schluessel ] ) ) {
 				continue;
 			}
 			$benutzt[ $schluessel ] = true;
-			$label                  = trim( sanitize_text_field( (string) ( $eintrag['bezeichnung'] ?? '' ) ) );
+			$block                  = self::block_zu( $schluessel, trim( sanitize_text_field( (string) ( $eintrag['bezeichnung'] ?? '' ) ) ), $vorhanden );
+			if ( ! $block ) {
+				continue;
+			}
+			$letzter = $baum ? $baum[ count( $baum ) - 1 ] : null;
+			if ( 1 === (int) ( $eintrag['ebene'] ?? 0 ) && $letzter && self::ist_link( $letzter['block'] ) && self::ist_link( $block ) ) {
+				// Unterpunkte brauchen ein Ziel; eine Überschrift ohne Seite kann kein Unterpunkt sein.
+				if ( '' !== trim( (string) ( $block['attrs']['url'] ?? '' ) ) ) {
+					$baum[ count( $baum ) - 1 ]['kinder'][] = self::als( 'core/navigation-link', $block['attrs'] );
+				}
+				continue;
+			}
+			$baum[] = array(
+				'block'  => $block,
+				'kinder' => array(),
+			);
+		}
 
-			if ( preg_match( '/^block-(\d+)$/', $schluessel, $treffer ) && isset( $vorhanden[ (int) $treffer[1] ] ) ) {
-				$block = $vorhanden[ (int) $treffer[1] ];
-				if ( '' !== $label && in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) ) {
-					$block['attrs']['label'] = $label;
-				}
+		$bloecke = array();
+		foreach ( $baum as $knoten ) {
+			$block = $knoten['block'];
+			if ( ! self::ist_link( $block ) ) {
 				$bloecke[] = $block;
-			} elseif ( preg_match( '/^seite-(\d+)$/', $schluessel, $treffer ) ) {
-				$id = (int) $treffer[1];
-				if ( 'page' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
-					continue;
-				}
-				$bloecke[] = self::link(
-					array(
-						'label' => '' !== $label ? $label : self::seitentitel( $id ),
-						'type'  => 'page',
-						'id'    => $id,
-						'url'   => (string) get_permalink( $id ),
-						'kind'  => 'post-type',
-					)
-				);
-			} elseif ( preg_match( '/^archiv-([a-z0-9_-]+)$/', $schluessel, $treffer ) && isset( $archive[ $treffer[1] ] ) ) {
-				$typ   = $treffer[1];
-				$attrs = array(
-					'label' => '' !== $label ? $label : $archive[ $typ ]['titel'],
-					'url'   => $archive[ $typ ]['url'],
-					'kind'  => 'custom',
-				);
-				if ( isset( self::ARCHIV_KLASSEN[ $typ ] ) ) {
-					$attrs['className'] = self::ARCHIV_KLASSEN[ $typ ];
-				}
-				$bloecke[] = self::link( $attrs );
+			} elseif ( $knoten['kinder'] ) {
+				$bloecke[] = self::als( 'core/navigation-submenu', $block['attrs'], $knoten['kinder'] );
+			} elseif ( '' !== trim( (string) ( $block['attrs']['url'] ?? '' ) ) ) {
+				$bloecke[] = self::als( 'core/navigation-link', $block['attrs'] );
+			} else {
+				self::$verworfen[] = (string) ( $block['attrs']['label'] ?? '' );
 			}
 		}
 
@@ -385,18 +440,81 @@ final class Menue {
 	}
 
 	/**
-	 * Navigationslink als Block.
+	 * Block zu einem Schlüssel aus dem Formular (ohne Unterpunkte); null, wenn ungültig.
 	 *
-	 * @param array<string, mixed> $attrs Attribute.
+	 * @param string                           $schluessel Schlüssel.
+	 * @param string                           $label      Neue Bezeichnung (leer = unverändert).
+	 * @param array<int, array<string, mixed>> $vorhanden  Oberste Blöcke des Menüs.
+	 * @return array<string, mixed>|null
+	 */
+	private static function block_zu( string $schluessel, string $label, array $vorhanden ): ?array {
+		if ( preg_match( '/^block-(\d+)(?:-(\d+))?$/', $schluessel, $treffer ) ) {
+			$block = $vorhanden[ (int) $treffer[1] ] ?? null;
+			if ( $block && isset( $treffer[2] ) ) {
+				$kinder = array_values( array_filter( (array) $block['innerBlocks'], static fn( $b ) => ! empty( $b['blockName'] ) ) );
+				$block  = $kinder[ (int) $treffer[2] ] ?? null;
+			}
+			if ( ! $block ) {
+				return null;
+			}
+			if ( self::ist_link( $block ) ) {
+				if ( '' !== $label ) {
+					$block['attrs']['label'] = $label;
+				}
+				return self::als( (string) $block['blockName'], (array) $block['attrs'] );
+			}
+			return $block;
+		}
+		if ( preg_match( '/^seite-(\d+)$/', $schluessel, $treffer ) ) {
+			$id = (int) $treffer[1];
+			if ( 'page' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+				return null;
+			}
+			return self::als(
+				'core/navigation-link',
+				array(
+					'label' => '' !== $label ? $label : self::seitentitel( $id ),
+					'type'  => 'page',
+					'id'    => $id,
+					'url'   => (string) get_permalink( $id ),
+					'kind'  => 'post-type',
+				)
+			);
+		}
+		$archive = self::archive();
+		if ( preg_match( '/^archiv-([a-z0-9_-]+)$/', $schluessel, $treffer ) && isset( $archive[ $treffer[1] ] ) ) {
+			$typ   = $treffer[1];
+			$attrs = array(
+				'label' => '' !== $label ? $label : $archive[ $typ ]['titel'],
+				'url'   => $archive[ $typ ]['url'],
+				'kind'  => 'custom',
+			);
+			if ( isset( self::ARCHIV_KLASSEN[ $typ ] ) ) {
+				$attrs['className'] = self::ARCHIV_KLASSEN[ $typ ];
+			}
+			return self::als( 'core/navigation-link', $attrs );
+		}
+		if ( 'neu-ueberschrift' === $schluessel && '' !== $label ) {
+			return self::als( 'core/navigation-submenu', array( 'label' => $label ) );
+		}
+		return null;
+	}
+
+	/**
+	 * Link oder Untermenü als Block.
+	 *
+	 * @param string                           $name   Blockname.
+	 * @param array<string, mixed>             $attrs  Attribute.
+	 * @param array<int, array<string, mixed>> $kinder Unterpunkte.
 	 * @return array<string, mixed>
 	 */
-	private static function link( array $attrs ): array {
+	private static function als( string $name, array $attrs, array $kinder = array() ): array {
 		return array(
-			'blockName'    => 'core/navigation-link',
+			'blockName'    => $name,
 			'attrs'        => $attrs,
-			'innerBlocks'  => array(),
+			'innerBlocks'  => $kinder,
 			'innerHTML'    => '',
-			'innerContent' => array(),
+			'innerContent' => array_fill( 0, count( $kinder ), null ),
 		);
 	}
 }

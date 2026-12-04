@@ -37,6 +37,7 @@ function hgt_menue_seite_skripte( string $seite ): void {
 		return;
 	}
 	$datei = get_theme_file_path( 'assets/js/menue-seite.js' );
+	wp_add_inline_style( 'common', '.hgt-menue-tabelle tr[data-hgt-ebene="1"] td:nth-child(2){padding-inline-start:2.5em}.hgt-menue-unterpunkt{margin-inline-end:.4em}.hgt-menue-knoepfe{display:flex;flex-wrap:wrap;gap:.25em}' );
 	wp_enqueue_script( 'hgt-menue-seite', get_theme_file_uri( 'assets/js/menue-seite.js' ), array( 'wp-a11y' ), HGT_VERSION . '-' . ( file_exists( $datei ) ? (string) filemtime( $datei ) : '0' ), true );
 }
 add_action( 'admin_enqueue_scripts', 'hgt_menue_seite_skripte' );
@@ -67,13 +68,23 @@ function hgt_menue_seite(): void {
 
 		<?php if ( 'gespeichert' === $meldung ) : ?>
 			<div class="notice notice-success"><p><?php esc_html_e( 'Das Menü wurde gespeichert.', 'hundegesundheit' ); ?></p></div>
+			<?php $verworfen = get_transient( 'hgt_menue_verworfen_' . get_current_user_id() ); ?>
+			<?php if ( $verworfen ) : ?>
+				<?php delete_transient( 'hgt_menue_verworfen_' . get_current_user_id() ); ?>
+				<div class="notice notice-warning"><p>
+					<?php
+					/* translators: %s: Bezeichnungen */
+					printf( esc_html__( 'Nicht übernommen: %s. Eine Überschrift ohne eigene Seite braucht mindestens einen Unterpunkt. Rücken Sie dazu Seiten direkt darunter ein.', 'hundegesundheit' ), esc_html( implode( ', ', array_map( static fn( $n ) => '„' . $n . '“', (array) $verworfen ) ) ) );
+					?>
+				</p></div>
+			<?php endif; ?>
 		<?php elseif ( 'konflikt' === $meldung ) : ?>
 			<div class="notice notice-warning"><p><?php esc_html_e( 'Nicht gespeichert: Das Menü wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Unten sehen Sie den aktuellen Stand. Bitte nehmen Sie Ihre Änderung erneut vor.', 'hundegesundheit' ); ?></p></div>
 		<?php elseif ( 'fehler' === $meldung ) : ?>
 			<div class="notice notice-error"><p><?php esc_html_e( 'Das Menü konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.', 'hundegesundheit' ); ?></p></div>
 		<?php endif; ?>
 
-		<p><?php esc_html_e( 'Legen Sie fest, welche Seiten im Menü erscheinen, in welcher Reihenfolge und unter welcher Bezeichnung. Neue Seiten erscheinen hier, sobald sie veröffentlicht sind. Untermenüs und Links zu anderen Websites pflegen Sie im Website-Editor unter „Navigation“; hier bleiben sie erhalten.', 'hundegesundheit' ); ?></p>
+		<p><?php esc_html_e( 'Legen Sie fest, welche Seiten im Menü erscheinen, in welcher Reihenfolge und unter welcher Bezeichnung. Neue Seiten erscheinen hier, sobald sie veröffentlicht sind. Mit „Einrücken“ wird ein Eintrag zum Unterpunkt des Hauptpunkts darüber; so entsteht ein Untermenü (eine Ebene). Links zu anderen Websites pflegen Sie im Website-Editor unter „Navigation“; hier bleiben sie erhalten.', 'hundegesundheit' ); ?></p>
 
 		<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Menü wählen', 'hundegesundheit' ); ?>">
 			<?php foreach ( $menues as $kurzname => $titel ) : ?>
@@ -119,7 +130,7 @@ function hgt_menue_seite(): void {
 								$beschr[] = $id . '-hinweis';
 							}
 							?>
-							<tr data-hgt-eintrag>
+							<tr data-hgt-eintrag data-hgt-ebene="<?php echo esc_attr( (string) $eintrag['ebene'] ); ?>"<?php echo $eintrag['ohne_ziel'] ? ' data-hgt-ohne-ziel' : ''; ?><?php echo $eintrag['bearbeitbar'] ? '' : ' data-hgt-fest'; ?>>
 								<td>
 									<input type="hidden" name="<?php echo esc_attr( $feld ); ?>[schluessel]" value="<?php echo esc_attr( $eintrag['schluessel'] ); ?>">
 									<input type="checkbox" id="<?php echo esc_attr( $id ); ?>-an" name="<?php echo esc_attr( $feld ); ?>[anzeigen]" value="1" <?php checked( $eintrag['anzeigen'] ); ?> data-hgt-anzeigen>
@@ -133,11 +144,12 @@ function hgt_menue_seite(): void {
 								<td>
 									<?php if ( $eintrag['bearbeitbar'] ) : ?>
 										<label class="screen-reader-text" for="<?php echo esc_attr( $id ); ?>-text"><?php esc_html_e( 'Bezeichnung im Menü', 'hundegesundheit' ); ?></label>
-										<input type="text" class="regular-text" id="<?php echo esc_attr( $id ); ?>-text" name="<?php echo esc_attr( $feld ); ?>[bezeichnung]" value="<?php echo esc_attr( $eintrag['bezeichnung'] ); ?>" maxlength="80" aria-describedby="<?php echo esc_attr( implode( ' ', $beschr ) ); ?>" data-hgt-bezeichnung>
+										<span class="hgt-menue-unterpunkt" data-hgt-unterpunkt-zeichen aria-hidden="true"<?php echo 1 === $eintrag['ebene'] ? '' : ' hidden'; ?>>↳</span>
+										<input type="text" class="regular-text" id="<?php echo esc_attr( $id ); ?>-text" name="<?php echo esc_attr( $feld ); ?>[bezeichnung]" value="<?php echo esc_attr( $eintrag['bezeichnung'] ); ?>" maxlength="80" aria-describedby="<?php echo esc_attr( implode( ' ', $beschr ) ); ?>" data-hgt-bezeichnung<?php echo 'neu-ueberschrift' === $eintrag['schluessel'] ? ' placeholder="' . esc_attr__( 'z. B. Über uns', 'hundegesundheit' ) . '"' : ''; ?>>
 									<?php else : ?>
 										<strong data-hgt-bezeichnung-text><?php echo esc_html( $eintrag['bezeichnung'] ); ?></strong>
 									<?php endif; ?>
-									<br><span class="description" id="<?php echo esc_attr( $id ); ?>-art"><?php echo esc_html( $eintrag['art'] ); ?></span>
+									<br><span class="description" id="<?php echo esc_attr( $id ); ?>-art"><?php echo esc_html( $eintrag['art'] ); ?><span data-hgt-ebene-text><?php echo 1 === $eintrag['ebene'] ? esc_html( ' · ' . __( 'Unterpunkt', 'hundegesundheit' ) ) : ''; ?></span></span>
 									<?php if ( '' !== $eintrag['hinweis'] ) : ?>
 										<br><span class="description" id="<?php echo esc_attr( $id ); ?>-hinweis"><?php echo esc_html( $eintrag['hinweis'] ); ?></span>
 									<?php endif; ?>
@@ -152,9 +164,21 @@ function hgt_menue_seite(): void {
 								<td class="hgt-menue-reihenfolge">
 									<label for="<?php echo esc_attr( $id ); ?>-position" data-hgt-ohne-js><?php esc_html_e( 'Position', 'hundegesundheit' ); ?></label>
 									<input type="number" class="small-text" id="<?php echo esc_attr( $id ); ?>-position" name="<?php echo esc_attr( $feld ); ?>[position]" value="<?php echo esc_attr( (string) ( $nummer + 1 ) ); ?>" step="1" data-hgt-position data-hgt-ohne-js>
+									<br data-hgt-ohne-js>
+									<label for="<?php echo esc_attr( $id ); ?>-ebene" data-hgt-ohne-js><?php esc_html_e( 'Ebene', 'hundegesundheit' ); ?></label>
+									<select id="<?php echo esc_attr( $id ); ?>-ebene" name="<?php echo esc_attr( $feld ); ?>[ebene]" data-hgt-ebene-feld data-hgt-ohne-js>
+										<option value="0" <?php selected( $eintrag['ebene'], 0 ); ?>><?php esc_html_e( 'Hauptpunkt', 'hundegesundheit' ); ?></option>
+										<?php if ( $eintrag['bearbeitbar'] && ! $eintrag['ohne_ziel'] ) : ?>
+											<option value="1" <?php selected( $eintrag['ebene'], 1 ); ?>><?php esc_html_e( 'Unterpunkt des Hauptpunkts darüber', 'hundegesundheit' ); ?></option>
+										<?php endif; ?>
+									</select>
 									<span class="hgt-menue-knoepfe" data-hgt-mit-js hidden>
 										<button type="button" class="button" data-hgt-hoch><?php esc_html_e( 'Nach oben', 'hundegesundheit' ); ?><span class="screen-reader-text">: <span data-hgt-name><?php echo esc_html( $eintrag['bezeichnung'] ); ?></span></span></button>
 										<button type="button" class="button" data-hgt-runter><?php esc_html_e( 'Nach unten', 'hundegesundheit' ); ?><span class="screen-reader-text">: <span data-hgt-name><?php echo esc_html( $eintrag['bezeichnung'] ); ?></span></span></button>
+										<?php if ( $eintrag['bearbeitbar'] && ! $eintrag['ohne_ziel'] ) : ?>
+											<button type="button" class="button" data-hgt-einruecken><?php esc_html_e( 'Einrücken', 'hundegesundheit' ); ?><span class="screen-reader-text">: <span data-hgt-name><?php echo esc_html( $eintrag['bezeichnung'] ); ?></span></span></button>
+											<button type="button" class="button" data-hgt-ausruecken><?php esc_html_e( 'Ausrücken', 'hundegesundheit' ); ?><span class="screen-reader-text">: <span data-hgt-name><?php echo esc_html( $eintrag['bezeichnung'] ); ?></span></span></button>
+										<?php endif; ?>
 									</span>
 								</td>
 							</tr>
@@ -195,6 +219,7 @@ function hgt_menue_speichern(): void {
 			$auswahl[] = array(
 				'schluessel'  => sanitize_key( (string) ( $eintrag['schluessel'] ?? '' ) ),
 				'bezeichnung' => sanitize_text_field( (string) ( $eintrag['bezeichnung'] ?? '' ) ),
+				'ebene'       => 1 === (int) ( $eintrag['ebene'] ?? 0 ) ? 1 : 0,
 				'position'    => isset( $eintrag['position'] ) && is_numeric( $eintrag['position'] ) ? (float) $eintrag['position'] : (float) $reihe + 1,
 				'reihe'       => (int) $reihe,
 			);
@@ -208,6 +233,9 @@ function hgt_menue_speichern(): void {
 		$meldung = 'hgt_konflikt' === $ergebnis->get_error_code() ? 'konflikt' : 'fehler';
 	} else {
 		$meldung = 'gespeichert';
+		if ( Menue::$verworfen ) {
+			set_transient( 'hgt_menue_verworfen_' . get_current_user_id(), Menue::$verworfen, 10 * MINUTE_IN_SECONDS );
+		}
 	}
 	wp_safe_redirect(
 		add_query_arg(

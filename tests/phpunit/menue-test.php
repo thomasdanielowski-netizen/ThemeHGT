@@ -27,7 +27,14 @@ class Menue_Test extends WP_UnitTestCase {
 				)
 			);
 		}
-		foreach ( get_posts( array( 'post_type' => 'wp_navigation', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
+		foreach ( get_posts(
+			array(
+				'post_type'      => 'wp_navigation',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		) as $id ) {
 			wp_delete_post( $id, true );
 		}
 	}
@@ -120,7 +127,16 @@ class Menue_Test extends WP_UnitTestCase {
 		$inhalt = get_post_field( 'post_content', $id );
 		$this->assertStringContainsString( $eigener, $inhalt );
 		$this->assertStringNotContainsString( 'Über mich', $inhalt );
-		$this->assertCount( 1, get_posts( array( 'post_type' => 'wp_navigation', 'post_status' => 'any', 'fields' => 'ids' ) ) );
+		$this->assertCount(
+			1,
+			get_posts(
+				array(
+					'post_type'   => 'wp_navigation',
+					'post_status' => 'any',
+					'fields'      => 'ids',
+				)
+			)
+		);
 		$this->assertNotEmpty( wp_get_post_revisions( $id ) );
 	}
 
@@ -169,12 +185,117 @@ class Menue_Test extends WP_UnitTestCase {
 		if ( ! isset( $archive['hgp_angebot'] ) ) {
 			$this->markTestSkipped( 'Plugin nicht aktiv.' );
 		}
-		Menue::speichern( 'hauptmenue', array( array( 'schluessel' => 'archiv-hgp_angebot', 'bezeichnung' => 'Leistungen' ) ), '' );
+		Menue::speichern(
+			'hauptmenue',
+			array(
+				array(
+					'schluessel'  => 'archiv-hgp_angebot',
+					'bezeichnung' => 'Leistungen',
+				),
+			),
+			''
+		);
 		$inhalt = Menue::beitrag( 'hauptmenue' )->post_content;
 		$this->assertStringContainsString( '"className":"hgt-braucht-angebote"', $inhalt );
 		$this->assertStringContainsString( '"label":"Leistungen"', $inhalt );
 		$eintraege = Menue::eintraege( 'hauptmenue' );
 		$this->assertSame( 'Leistungen', $eintraege[0]['bezeichnung'] );
 		$this->assertStringContainsString( 'Angebote', $eintraege[0]['hinweis'] );
+	}
+
+	public function test_untermenue_einruecken_ueberschrift_und_ausruecken() {
+		$k = 'seite-' . $this->seiten['Kontakt'];
+		$u = 'seite-' . $this->seiten['Über mich'];
+		$g = 'seite-' . $this->seiten['Galerie'];
+		Menue::speichern(
+			'hauptmenue',
+			array(
+				array( 'schluessel' => $u ),
+				array(
+					'schluessel' => $g,
+					'ebene'      => 1,
+				),
+				array(
+					'schluessel'  => 'neu-ueberschrift',
+					'bezeichnung' => 'Praxis',
+				),
+				array(
+					'schluessel' => $k,
+					'ebene'      => 1,
+				),
+				array(
+					'schluessel'  => 'neu-ueberschrift-2',
+					'bezeichnung' => 'Unbekannt',
+				),
+			),
+			''
+		);
+		$inhalt  = Menue::beitrag( 'hauptmenue' )->post_content;
+		$bloecke = array_values( array_filter( parse_blocks( $inhalt ), static fn( $b ) => ! empty( $b['blockName'] ) ) );
+		$this->assertSame( array( 'core/navigation-submenu', 'core/navigation-submenu' ), array_column( $bloecke, 'blockName' ) );
+		$this->assertSame( $this->seiten['Über mich'], $bloecke[0]['attrs']['id'] );
+		$this->assertSame( 'Galerie', $bloecke[0]['innerBlocks'][0]['attrs']['label'] );
+		$this->assertSame( array( 'label' => 'Praxis' ), $bloecke[1]['attrs'] );
+		$this->assertSame( 'Kontakt', $bloecke[1]['innerBlocks'][0]['attrs']['label'] );
+
+		// Lesen: Unterpunkte direkt nach ihrem Hauptpunkt, Ebene 1; Überschrift ohne Ziel.
+		$eintraege = array_values( array_filter( Menue::eintraege( 'hauptmenue' ), static fn( $e ) => $e['anzeigen'] ) );
+		$this->assertSame( array( 'Über mich', 'Galerie', 'Praxis', 'Kontakt' ), array_column( $eintraege, 'bezeichnung' ) );
+		$this->assertSame( array( 0, 1, 0, 1 ), array_column( $eintraege, 'ebene' ) );
+		$this->assertSame( array( false, false, true, false ), array_column( $eintraege, 'ohne_ziel' ) );
+		$this->assertSame( array( 'block-0', 'block-0-0', 'block-1', 'block-1-0' ), array_column( $eintraege, 'schluessel' ) );
+
+		// Ausrücken: Galerie wird Hauptpunkt, „Über mich“ wieder einfacher Link; Kontakt ausgeblendet →
+		// die Überschrift „Praxis“ ohne Unterpunkt entfällt mit Hinweis.
+		Menue::speichern(
+			'hauptmenue',
+			array(
+				array( 'schluessel' => 'block-0' ),
+				array(
+					'schluessel' => 'block-0-0',
+					'ebene'      => 0,
+				),
+				array( 'schluessel' => 'block-1' ),
+			),
+			Menue::kennung( 'hauptmenue' )
+		);
+		$bloecke = array_values( array_filter( parse_blocks( Menue::beitrag( 'hauptmenue' )->post_content ), static fn( $b ) => ! empty( $b['blockName'] ) ) );
+		$this->assertSame( array( 'core/navigation-link', 'core/navigation-link' ), array_column( $bloecke, 'blockName' ) );
+		$this->assertSame( array( 'Über mich', 'Galerie' ), array_column( array_column( $bloecke, 'attrs' ), 'label' ) );
+		$this->assertSame( array( 'Praxis' ), Menue::$verworfen );
+	}
+
+	public function test_untermenue_per_klick_mit_hauptseite_als_erstem_eintrag() {
+		$id    = Menue::speichern(
+			'hauptmenue',
+			array(
+				array( 'schluessel' => 'seite-' . $this->seiten['Über mich'] ),
+				array(
+					'schluessel' => 'seite-' . $this->seiten['Galerie'],
+					'ebene'      => 1,
+				),
+			),
+			''
+		);
+		$klick = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","submenuVisibility":"click"} /-->' );
+		$this->assertStringContainsString( 'wp-block-navigation-submenu__toggle', $klick );
+		$this->assertMatchesRegularExpression( '/<ul [^>]*wp-block-navigation__submenu-container[^>]*><li class="[^"]*hgt-untermenue-hauptseite[^"]*"><a [^>]*href="' . preg_quote( get_permalink( $this->seiten['Über mich'] ), '/' ) . '"/', $klick );
+		$this->assertMatchesRegularExpression( '/Über mich<\/span><\/a><\/li>.*Galerie/s', $klick );
+		// Beim Öffnen per Darüberfahren bleibt der Hauptpunkt ein Link; kein zusätzlicher Eintrag.
+		$hover = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","submenuVisibility":"hover"} /-->' );
+		$this->assertStringNotContainsString( 'hgt-untermenue-hauptseite', $hover );
+		// Hauptmenü ohne Angabe öffnet per Klick.
+		$this->assertSame(
+			'click',
+			hgt_menue_beim_rendern(
+				array(
+					'blockName' => 'core/navigation',
+					'attrs'     => array(
+						'className' => 'hgt-nav-haupt',
+						'ref'       => $id,
+					),
+				)
+			)['attrs']['submenuVisibility']
+		);
 	}
 }

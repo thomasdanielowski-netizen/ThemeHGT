@@ -65,10 +65,17 @@ function hgt_menue_ref_attribut( string $kurzname ): string {
  * @return array<string, mixed>
  */
 function hgt_menue_beim_rendern( $block ) {
-	if ( 'core/navigation' !== ( $block['blockName'] ?? '' ) || ! empty( $block['attrs']['ref'] ) ) {
+	if ( 'core/navigation' !== ( $block['blockName'] ?? '' ) ) {
 		return $block;
 	}
 	$klasse = (string) ( $block['attrs']['className'] ?? '' );
+	// Untermenüs des Hauptmenüs öffnen per Klick (auch in im Website-Editor gespeicherten Kopfbereichen ohne Angabe).
+	if ( str_contains( $klasse, 'hgt-nav-haupt' ) && ! isset( $block['attrs']['submenuVisibility'] ) && ! isset( $block['attrs']['openSubmenusOnClick'] ) ) {
+		$block['attrs']['submenuVisibility'] = 'click';
+	}
+	if ( ! empty( $block['attrs']['ref'] ) ) {
+		return $block;
+	}
 	foreach ( hgt_menue_zuordnung() as $kennung => $kurzname ) {
 		if ( str_contains( $klasse, $kennung ) ) {
 			$id = hgt_menue_id( $kurzname );
@@ -97,3 +104,36 @@ function hgt_rechtliches_ohne_menue( $inhalt, $block ) {
 	return $inhalt;
 }
 add_filter( 'render_block', 'hgt_rechtliches_ohne_menue', 10, 2 );
+
+/**
+ * Öffnet ein Untermenü per Klick, ist sein Hauptpunkt nur noch Schaltfläche, kein Link. Hat der Hauptpunkt eine
+ * eigene Seite, steht sie deshalb als erster Eintrag im Untermenü (sofern sie dort nicht schon steht).
+ *
+ * @param string               $inhalt  Ausgabe.
+ * @param array<string, mixed> $block   Geparster Block.
+ * @param WP_Block|null        $instanz Block-Instanz (mit Kontext).
+ */
+function hgt_untermenue_mit_hauptseite( $inhalt, $block, $instanz = null ) {
+	if ( 'core/navigation-submenu' !== ( $block['blockName'] ?? '' ) || ! $instanz instanceof WP_Block ) {
+		return $inhalt;
+	}
+	$url       = trim( (string) ( $block['attrs']['url'] ?? '' ) );
+	$per_klick = function_exists( 'block_core_navigation_submenu_get_submenu_visibility' )
+		? 'click' === block_core_navigation_submenu_get_submenu_visibility( $instanz->context )
+		: ! empty( $instanz->context['openSubmenusOnClick'] );
+	if ( '' === $url || ! $per_klick ) {
+		return $inhalt;
+	}
+	if ( ! preg_match( '/<ul\b[^>]*\bwp-block-navigation__submenu-container\b[^>]*>/', (string) $inhalt, $treffer, PREG_OFFSET_CAPTURE )
+		|| str_contains( substr( (string) $inhalt, $treffer[0][1] ), 'href="' . esc_url( $url ) . '"' ) ) {
+		return $inhalt;
+	}
+	$ende    = $treffer[0][1] + strlen( $treffer[0][0] ) - 1;
+	$id      = (int) ( $block['attrs']['id'] ?? 0 );
+	$aktuell = $id && get_queried_object_id() === $id;
+	$eintrag = '<li class="wp-block-navigation-item wp-block-navigation-link hgt-untermenue-hauptseite' . ( $aktuell ? ' current-menu-item' : '' ) . '">'
+		. '<a class="wp-block-navigation-item__content" href="' . esc_url( $url ) . '"' . ( $aktuell ? ' aria-current="page"' : '' ) . '>'
+		. '<span class="wp-block-navigation-item__label">' . wp_kses_post( (string) ( $block['attrs']['label'] ?? '' ) ) . '</span></a></li>';
+	return substr( (string) $inhalt, 0, $ende + 1 ) . $eintrag . substr( (string) $inhalt, $ende + 1 );
+}
+add_filter( 'render_block', 'hgt_untermenue_mit_hauptseite', 10, 3 );

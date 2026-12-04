@@ -248,6 +248,33 @@ main.wp-block-group {
 	font-weight: 600;
 }
 
+/* Untermenüs: Klappliste in den Farben des Designs; im Handymenü bündig mit den Hauptpunkten, etwas kleiner. */
+.hgt-nav-haupt .wp-block-navigation__submenu-container {
+	border-color: var(--wp--preset--color--rahmen);
+	border-radius: var(--wp--custom--radius--klein, 0);
+	box-shadow: var(--wp--preset--shadow--karte, none);
+	padding-block: 0.25rem;
+}
+
+.hgt-nav-haupt .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding-inline: 1rem;
+}
+
+.hgt-nav-haupt .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__submenu-container {
+	box-shadow: none;
+	padding: 0;
+	padding-inline: 0;
+	padding-block-start: var(--wp--preset--spacing--20);
+	gap: var(--wp--preset--spacing--20);
+	align-items: flex-end;
+}
+
+.hgt-nav-haupt .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding-inline: 0;
+	font-size: var(--wp--preset--font-size--mittel, var(--wp--preset--font-size--normal));
+	font-weight: 400;
+}
+
 /* Mittlere Breiten (Tablet): Menü, Name und Schaltfläche bleiben einzeilig. */
 @media (min-width: 600px) and (max-width: 1099px) {
 	.hgt-kopfzeile,

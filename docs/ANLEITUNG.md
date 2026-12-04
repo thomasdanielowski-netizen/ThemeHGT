@@ -50,18 +50,40 @@ Seiten bestehen aus fertig gestalteten Abschnitten. Texte, Bilder, Links und Lis
 Layout und Abstände sind geschützt. Weitere Abschnitte fügen Sie über **+ → Vorlagen → „Hundegesundheit – Abschnitte“** ein.
 Ganze Abschnitte lassen sich verschieben oder entfernen.
 
+### Startseite (Design → Startseite)
+Hier legen Sie fest, welche Abschnitte die Startseite zeigt und in welcher Reihenfolge.
+- **Anzeige:** „Anzeigen“, „Ausblenden“ oder „Entfernen“. Ausgeblendete Abschnitte behalten Texte und Bilder und
+  lassen sich jederzeit wieder einblenden; im Editor erscheinen sie als ausgeblendet. „Entfernen“ löscht den
+  Abschnitt; über die Revisionen der Seite lässt er sich zurückholen.
+- **Reihenfolge:** mit „Nach oben“ und „Nach unten“ (auch per Tastatur), ohne JavaScript über Positionsnummern.
+- **Abschnitt hinzufügen:** Häkchen bei den gewünschten Abschnitten (z. B. „Häufige Fragen“, „Preise im Überblick“,
+  „Kurse mit kommenden Terminen“). Sie werden mit Beispieltexten am Ende angefügt; die Texte passen Sie im Editor an.
+- Hinweise in der Tabelle zeigen, wann ein Abschnitt auf der Website nicht erscheint (z. B. „Angebote“ ohne
+  veröffentlichte Angebote). Der „Einstieg“ enthält die Hauptüberschrift der Seite und sollte sichtbar bleiben;
+  fehlt sie nach dem Speichern, erscheint ein Hinweis.
+- Ist noch keine Startseite eingerichtet, legt **„Startseite anlegen“** eine gestaltete Startseite an und wählt sie
+  unter Einstellungen → Lesen als Startseite aus. Ihre Beiträge bleiben erhalten.
+- Hat jemand die Startseite zwischenzeitlich im Editor geändert, wird nicht gespeichert; Sie sehen den aktuellen
+  Stand und nehmen Ihre Änderung erneut vor.
+
 ### Menü (Design → Menü)
 Hier legen Sie fest, welche Seiten im **Hauptmenü** (Kopfbereich, auf dem Handy hinter der Menü-Schaltfläche)
 und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfolge und mit welcher Bezeichnung.
 - **Im Menü:** Häkchen setzen oder entfernen. Ein neu eingeblendeter Eintrag steht zunächst am Ende des Menüs.
-- **Reihenfolge:** mit „Nach oben“ und „Nach unten“ (auch per Tastatur). Ohne JavaScript tragen Sie stattdessen
-  eine Positionsnummer ein.
+- **Reihenfolge:** mit „Nach oben“ und „Nach unten“ (auch per Tastatur). Ein Hauptpunkt wandert mit seinen
+  Unterpunkten. Ohne JavaScript tragen Sie stattdessen eine Positionsnummer ein.
+- **Untermenüs:** „Einrücken“ macht einen Eintrag zum Unterpunkt des Hauptpunkts darüber, „Ausrücken“ macht ihn
+  wieder zum Hauptpunkt (ohne JavaScript: Feld „Ebene“). Es gibt eine Ebene. Auf der Website öffnet ein Klick
+  auf den Hauptpunkt das Untermenü; hat der Hauptpunkt eine eigene Seite, steht sie dort als erster Eintrag.
+  Auf dem Handy erscheinen die Unterpunkte eingerückt im aufgeklappten Menü.
+- **Überschrift ohne eigene Seite** (z. B. „Über uns“): In der letzten Zeile eine Bezeichnung eintragen, einblenden
+  und Seiten darunter einrücken. Ohne Unterpunkt wird sie nicht übernommen.
 - **Bezeichnung:** frei wählbar, z. B. „Wer ich bin“ statt „Über mich“. Die Seite selbst ändert sich nicht.
 - Zur Auswahl stehen alle veröffentlichten Seiten und die Übersichten „Angebote“ und „Kurse“. Die Übersichten
   erscheinen auf der Website nur, solange es Angebote bzw. Kurse mit kommenden Terminen gibt; die Seite „Wissen“
   erst, wenn ein eigener Artikel veröffentlicht ist. Die Tabelle weist darauf hin.
-- Untermenüs und Links zu anderen Websites pflegen Sie im **Website-Editor** (Design → Editor → Navigation).
-  Hier bleiben sie unverändert erhalten und lassen sich verschieben. Blenden Sie einen solchen Eintrag aus, wird er
+- Links zu anderen Websites legen Sie im **Website-Editor** an (Design → Editor → Navigation). Hier bleiben sie
+  unverändert erhalten und lassen sich verschieben und einrücken. Blenden Sie einen solchen Eintrag aus, wird er
   aus dem Menü entfernt.
 - Hat jemand das Menü zwischenzeitlich im Website-Editor geändert, wird nicht gespeichert; Sie sehen den
   aktuellen Stand und nehmen Ihre Änderung erneut vor. Jede Speicherung legt eine Revision an.

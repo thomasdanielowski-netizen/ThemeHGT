@@ -74,3 +74,58 @@ test( 'Menü: ohne JavaScript über Positionsfelder; Konflikt bei paralleler Än
 		wpPhp( `wp_update_post( array( 'ID' => Hundegesundheit\\Theme\\Menue::beitrag( 'hauptmenue' )->ID, 'post_content' => base64_decode( '${ Buffer.from( vorher ).toString( 'base64' ) }' ) ) );` );
 	}
 } );
+
+test( 'Untermenü: einrücken, neue Überschrift, auf der Website per Klick öffnen (Desktop und Handy)', async ( { page } ) => {
+	const vorher = menueInhalt();
+	try {
+		await anmelden( page );
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-menue' );
+		const zeile = ( name ) => page.locator( '[data-hgt-eintrag]' ).filter( { has: page.locator( `input[data-hgt-bezeichnung][value="${ name }"]` ) } );
+		// Galerie unter „Über mich“: erst hinter „Über mich“ schieben, dann einrücken.
+		const direktDarunter = () => page.locator( '[data-hgt-eintrag] input[data-hgt-bezeichnung]' ).evaluateAll( ( felder ) => {
+			const namen = felder.map( ( f ) => f.getAttribute( 'value' ) );
+			return namen.indexOf( 'Galerie' ) === namen.indexOf( 'Über mich' ) + 1;
+		} );
+		while ( ! ( await direktDarunter() ) ) {
+			await zeile( 'Galerie' ).getByRole( 'button', { name: /Nach oben/ } ).click();
+		}
+		await zeile( 'Galerie' ).getByRole( 'button', { name: /Einrücken/ } ).click();
+		await expect( page.locator( '#a11y-speak-polite' ) ).toContainText( '„Galerie“ ist jetzt Unterpunkt von „Über mich“' );
+		// Neue Überschrift „Praxis“ mit Kontakt darunter.
+		const neu = page.locator( '[data-hgt-eintrag]' ).last();
+		await neu.locator( 'input[data-hgt-bezeichnung]' ).fill( 'Praxis' );
+		await neu.getByRole( 'checkbox' ).check();
+		await zeile( 'Kontakt' ).getByRole( 'button', { name: /Nach unten/ } ).click();
+		await zeile( 'Kontakt' ).getByRole( 'button', { name: /Einrücken/ } ).click();
+		await expect( zeile( 'Kontakt' ) ).toHaveAttribute( 'data-hgt-ebene', '1' );
+		await page.getByRole( 'button', { name: 'Menü speichern' } ).click();
+		await expect( page.locator( '.notice-success' ) ).toBeVisible();
+
+		// Desktop: Hauptpunkt öffnet per Klick, erste Zeile ist seine eigene Seite.
+		await page.setViewportSize( { width: 1280, height: 800 } );
+		await page.goto( BASIS + '/' );
+		const nav = page.locator( '.hgt-nav-haupt' );
+		const umich = nav.getByRole( 'button', { name: 'Über mich' } );
+		await expect( umich ).toHaveAttribute( 'aria-expanded', 'false' );
+		await umich.hover();
+		await expect( nav.getByRole( 'link', { name: 'Galerie' } ) ).toBeHidden();
+		await umich.click();
+		await expect( umich ).toHaveAttribute( 'aria-expanded', 'true' );
+		const liste = nav.locator( '.wp-block-navigation__submenu-container' ).first();
+		await expect( liste.getByRole( 'link' ) ).toHaveText( [ 'Über mich', 'Galerie' ] );
+		await page.keyboard.press( 'Escape' );
+		await expect( umich ).toHaveAttribute( 'aria-expanded', 'false' );
+		await nav.getByRole( 'button', { name: 'Praxis' } ).click();
+		await expect( nav.getByRole( 'link', { name: 'Kontakt' } ) ).toBeVisible();
+
+		// Handy: Unterpunkte stehen im aufgeklappten Menü.
+		await page.setViewportSize( { width: 390, height: 844 } );
+		await page.goto( BASIS + '/' );
+		await nav.locator( '.wp-block-navigation__responsive-container-open' ).click();
+		const offen = nav.locator( '.is-menu-open' );
+		await expect( offen.getByRole( 'link', { name: 'Galerie' } ) ).toBeVisible();
+		await expect( offen.getByRole( 'link', { name: 'Kontakt' } ) ).toBeVisible();
+	} finally {
+		wpPhp( `wp_update_post( array( 'ID' => Hundegesundheit\\Theme\\Menue::beitrag( 'hauptmenue' )->ID, 'post_content' => base64_decode( '${ Buffer.from( vorher ).toString( 'base64' ) }' ) ) );` );
+	}
+} );
