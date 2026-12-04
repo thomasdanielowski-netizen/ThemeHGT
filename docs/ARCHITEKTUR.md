@@ -21,7 +21,7 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
 |---|---|---|---|
 | Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
 | Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
-| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Karten ohne Bild, Kopf ohne Schaltfläche, breiterer Seitenrand |
+| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Karten ohne Bild, Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
 | Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
 

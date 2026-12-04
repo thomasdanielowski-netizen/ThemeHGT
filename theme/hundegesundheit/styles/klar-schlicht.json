@@ -29,6 +29,58 @@
           "mobil-ueberlappung": "0px"
         }
       }
+    },
+    "typography": {
+      "fontSizes": [
+        {
+          "slug": "klein",
+          "name": "Klein",
+          "size": "0.875rem",
+          "fluid": false
+        },
+        {
+          "slug": "normal",
+          "name": "Normal",
+          "size": "1.0625rem",
+          "fluid": false
+        },
+        {
+          "slug": "mittel",
+          "name": "Mittel",
+          "size": "1.25rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.25rem"
+          }
+        },
+        {
+          "slug": "gross",
+          "name": "Groß",
+          "size": "1.625rem",
+          "fluid": {
+            "min": "1.375rem",
+            "max": "1.625rem"
+          }
+        },
+        {
+          "slug": "sehr-gross",
+          "name": "Sehr groß",
+          "size": "2.5rem",
+          "fluid": {
+            "min": "1.875rem",
+            "max": "2.5rem"
+          }
+        },
+        {
+          "slug": "riesig",
+          "name": "Riesig",
+          "size": "3.125rem",
+          "fluid": {
+            "min": "2.25rem",
+            "max": "3.125rem"
+          }
+        }
+      ]
     }
   },
   "styles": {
