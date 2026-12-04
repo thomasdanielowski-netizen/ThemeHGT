@@ -94,6 +94,13 @@ und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfo
 - **Aktiv** heißt veröffentlicht. In der Liste schaltet „Aktivieren/Deaktivieren“ um, ohne das Angebot zu öffnen.
 - **Reihenfolge:** Ziehen in der Liste oder die Pfeil-Schaltflächen. Die Reihenfolge gilt überall auf der Website.
 - **Bereiche** gruppieren Angebote, zum Beispiel für eine gefilterte Liste.
+- **Bilder auf den Angebotskacheln:** Das Bild einer Kachel ist das Beitragsbild des Angebots. Ob Bilder erscheinen,
+  legen Sie je Block „Angebote“ fest: Block im Editor anklicken, dann in der Werkzeugleiste über dem Block das
+  Bild-Symbol **„Bilder auf den Karten“** wählen: **Wie im Design vorgesehen** (Voreinstellung; „Klar Schlicht“ zeigt
+  keine Bilder, die übrigen Designs schon), **Bilder anzeigen** oder **Bilder ausblenden**. Das geht auch auf der
+  Startseite, deren Abschnitte sonst gesperrt sind. In frei bearbeitbaren Seiten steht dieselbe Wahl zusätzlich in der
+  Seitenleiste. Gestaltung (Bildformat, Ecken, Abstände) folgt immer dem aktiven Design. Angebote ohne Beitragsbild
+  erscheinen ohne Bild, nicht mit einem Platzhalter.
 
 ### Kurse (Menü „Kurse“)
 - Termine mit Beginn, Ende, Ort, Verfügbarkeit, freien Plätzen und Stand-Datum. Vergangene Termine verschwinden automatisch.
@@ -123,7 +130,7 @@ und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfo
 
 - **Design wählen:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. „Klar Schlicht“ zeigt im Einstieg kein Foto,
   sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; Angebotskarten erscheinen
-  ohne Bild, der Kopfbereich ohne Schaltfläche „Anfrage stellen“ und einzeiliger Fußbereich (Urheberhinweis, Impressum,
+  ohne Bild (je Block einschaltbar, siehe „Angebote“), der Kopfbereich ohne Schaltfläche „Anfrage stellen“ und einzeiliger Fußbereich (Urheberhinweis, Impressum,
   Datenschutz, „Anmeldung für das Praxisteam“). Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
   Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
 - **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.

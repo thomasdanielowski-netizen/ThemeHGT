@@ -612,6 +612,11 @@ main.wp-block-group {
 	border-radius: var(--wp--custom--layout--karte--bild-radius);
 }
 
+/* Block-Einstellung „Bilder anzeigen“: gilt auch in Designs, die Kartenbilder sonst ausblenden. */
+.hgp-angebote--mit-bildern .hgp-angebot-karte__bild {
+	display: block;
+}
+
 .hgp-angebot-karte__bild img {
 	aspect-ratio: var(--wp--custom--layout--karte--bild-verhaeltnis);
 	transition: transform 0.6s ease;

@@ -11,10 +11,10 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (105 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (106 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Klar Panorama, Klar Schlicht, Hell, Warm: alle Paare in Ordnung |
-| End-to-End (Playwright, axe; 107 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
+| End-to-End (Playwright, axe; 108 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
 | Abnahme in frischer Installation aus den ZIPs | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |
@@ -33,6 +33,9 @@ installationen abgeschaltet, und alle 107 End-to-End-Tests wurden auf echtem 6.8
 - **Menü und Startseite:** Einträge und Abschnitte ein-/ausblenden, ordnen (Tastatur und ohne JavaScript),
   Untermenüs bilden; Untermenü öffnet per Klick, auf dem Handy im aufgeklappten Menü; Konfliktschutz;
   ausgeblendete Abschnitte fehlen auf der Website und laden im Editor als gültiges Blockmarkup.
+- **Bilder auf den Angebotskacheln:** Wahl je Block über die Werkzeugleiste im gesperrten Startseiten-Abschnitt;
+  „Bilder anzeigen“ wirkt in Klar Schlicht, „Bilder ausblenden“ in Klar; ein Klick auf eine Karte im Editor wählt
+  den Block aus, ohne Fehler.
 - **Tastatur:** Tab-Reihenfolge im Einstieg je Design und Viewport gleich der DOM-Reihenfolge; Fokus sichtbar und
   nie verdeckt; mobiles Menü (Öffnen, Fokusführung, Esc, Fokusrückgabe); große Bildansicht (Esc, Pfeiltasten,
   Pos1/Ende, Fokusrückgabe); Aktiv-Schalter und Reihenfolge der Angebote ohne JavaScript bedienbar.
@@ -101,6 +104,10 @@ Stile von WordPress selbst (globale Stile und Blockstile), die je nach Seite inl
   besteht (`wp-includes/widgets.php`). Diese stammen nicht aus Theme oder Plugin.
 
 ## 5. Behobene Befunde dieser Prüfrunde
+
+- Ein Klick auf eine Angebotskarte im Editor öffnete in WordPress 7.1.5 die Angebotsseite im Editorrahmen; der Editor
+  meldete daraufhin „Im Editor ist ein unerwarteter Fehler aufgetreten“. Die Vorschau des Blocks „Angebote“ ist im
+  Editor jetzt wie bei den übrigen Plugin-Blöcken nicht bedienbar; ein Klick wählt den Block aus. Mit Test abgedeckt.
 
 - Die Erkennung „frische Installation“ hat die deutsche Beispielseite (`beispielseite`) und vorhandene Anfragen mit
   internen Status nicht berücksichtigt. Dadurch war der Testmodus auf frischen Installationen nicht vorausgewählt,

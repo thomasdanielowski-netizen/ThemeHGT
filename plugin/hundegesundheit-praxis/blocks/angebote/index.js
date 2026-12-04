@@ -9,13 +9,44 @@
 	var c = wp.components;
 	var ServerSideRender = wp.serverSideRender;
 
+	// Ältere Blöcke speichern „Bilder anzeigen: aus“ als bilderZeigen = false.
+	function bildwahl( a ) {
+		return 'design' === a.bilder && false === a.bilderZeigen ? 'ausblenden' : a.bilder;
+	}
+
+	var BILDWAHL = [
+		{ wert: 'design', label: __( 'Wie im Design vorgesehen', 'hundegesundheit-praxis' ) },
+		{ wert: 'anzeigen', label: __( 'Bilder anzeigen', 'hundegesundheit-praxis' ) },
+		{ wert: 'ausblenden', label: __( 'Bilder ausblenden', 'hundegesundheit-praxis' ) },
+	];
+
 	wp.blocks.registerBlockType( 'hgp/angebote', {
 		edit: function ( props ) {
 			var a = props.attributes;
 			var blockProps = be.useBlockProps();
+			var bilder = bildwahl( a );
 			return el(
 				'div',
 				blockProps,
+				// Werkzeugleiste (Gruppe „other“): auch in gesperrten Abschnitten erreichbar, z. B. auf der Startseite.
+				el(
+					be.BlockControls,
+					{ group: 'other' },
+					el( c.ToolbarDropdownMenu, {
+						icon: 'format-image',
+						label: __( 'Bilder auf den Karten', 'hundegesundheit-praxis' ),
+						controls: BILDWAHL.map( function ( o ) {
+							return {
+								title: o.label,
+								role: 'menuitemradio',
+								isActive: bilder === o.wert,
+								onClick: function () {
+									props.setAttributes( { bilder: o.wert, bilderZeigen: true } );
+								},
+							};
+						} ),
+					} )
+				),
 				el(
 					be.InspectorControls,
 					null,
@@ -49,11 +80,17 @@
 								props.setAttributes( { ohneAktuelles: wert } );
 							},
 						} ),
-						el( c.ToggleControl, {
-							label: __( 'Bilder anzeigen', 'hundegesundheit-praxis' ),
-							checked: a.bilderZeigen,
+						el( c.SelectControl, {
+							__next40pxDefaultSize: true,
+							__nextHasNoMarginBottom: true,
+							label: __( 'Bilder auf den Karten', 'hundegesundheit-praxis' ),
+							help: __( 'Das Bild einer Karte ist das Beitragsbild des Angebots. Angebote ohne Beitragsbild erscheinen ohne Bild.', 'hundegesundheit-praxis' ),
+							value: bilder,
+							options: BILDWAHL.map( function ( o ) {
+								return { label: o.label, value: o.wert };
+							} ),
 							onChange: function ( wert ) {
-								props.setAttributes( { bilderZeigen: wert } );
+								props.setAttributes( { bilder: wert, bilderZeigen: true } );
 							},
 						} ),
 						el( c.SelectControl, {
@@ -70,7 +107,17 @@
 						} )
 					)
 				),
-				el( ServerSideRender, { block: 'hgp/angebote', attributes: a } )
+				// Vorschau ohne klickbare Links: Ein Klick wählt den Block aus, statt die Karte im Editor zu öffnen.
+				el(
+					c.Disabled,
+					null,
+					el( ServerSideRender, {
+						block: 'hgp/angebote',
+						// Eigene CSS-Klassen trägt bereits der Editor-Rahmen – nicht doppelt anwenden.
+						attributes: Object.assign( {}, a, { className: undefined } ),
+						urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {},
+					} )
+				)
 			);
 		},
 		save: function () {

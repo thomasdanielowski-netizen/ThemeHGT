@@ -32,6 +32,11 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
   beide Fassungen stehen im Muster, ausgeblendet wird per `display`.
 - Sichtbarkeit per Token: `hero.bild-anzeige`, `karte.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet
   Einstiegsfoto, Kartenbilder bzw. die Schaltfläche im Kopf aus; das Markup bleibt gleich).
+- Kartenbilder je Block: Attribut `bilder` von `hgp/angebote` (`design` | `anzeigen` | `ausblenden`, Rolle `content`,
+  damit der Block in `contentOnly`-Abschnitten auswählbar bleibt). `anzeigen` setzt die Klasse `hgp-angebote--mit-bildern`,
+  die `karte.bild-anzeige` übersteuert; `ausblenden` gibt kein Bild aus. Die Wahl liegt in der Werkzeugleiste
+  (`BlockControls` Gruppe `other`, in gesperrten Abschnitten sichtbar) und in der Seitenleiste. Das ältere Attribut
+  `bilderZeigen = false` gilt weiter als `ausblenden`.
 - Alle Paletten haben dieselben Slugs. `npm run kontraste` prüft jede Palette gegen die verwendeten
   Farbpaare (AA: 4,5 : 1 für Text, 3 : 1 für Linien und Fokusrahmen).
 - Ein Wechsel ändert nur den Global-Styles-Eintrag. Kein Beitrag, keine Seite, kein Bild wird verändert

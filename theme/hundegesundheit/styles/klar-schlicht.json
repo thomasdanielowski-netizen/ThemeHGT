@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
   "version": 3,
   "title": "Klar Schlicht",
-  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotskarten ohne Bilder, Kopfbereich ohne Schaltfläche.",
+  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotskarten ohne Bilder (je Block einschaltbar), Kopfbereich ohne Schaltfläche.",
   "settings": {
     "custom": {
       "design": "klar-schlicht",
