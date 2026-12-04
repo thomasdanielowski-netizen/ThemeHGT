@@ -99,7 +99,8 @@ und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfo
   Werkzeugleiste über dem Block das Bild-Symbol **„Bilder auf den Karten“** wählen: **Bilder anzeigen**
   (Voreinstellung) oder **Bilder ausblenden**. Das geht auch auf der Startseite, deren Abschnitte sonst gesperrt sind.
   In frei bearbeitbaren Seiten steht dieselbe Wahl zusätzlich in der Seitenleiste. Die Wahl bleibt beim Designwechsel
-  erhalten; nur die Gestaltung (Bildformat, Ecken, Abstände) folgt dem Design. Angebote ohne Beitragsbild erscheinen
+  erhalten. Das Bild sitzt in allen Designs mit etwas Abstand zum Rand und mit runden Ecken in der Kachel; Bildformat
+  und Rundung folgen dem Design. Angebote ohne Beitragsbild erscheinen
   ohne Bild, nicht mit einem Platzhalter.
 
 ### Kurse (Menü „Kurse“)
@@ -129,9 +130,8 @@ und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfo
 ## 5. Design & Farben (Menü „Design → Design & Farben“)
 
 - **Design wählen:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. „Klar Schlicht“ zeigt im Einstieg kein Foto,
-  sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; die Bilder der Angebotskacheln
-  sitzen mit etwas Abstand und runden Ecken in der Kachel, der Kopfbereich erscheint ohne Schaltfläche „Anfrage stellen“,
-  der Fußbereich einzeilig (Urheberhinweis, Impressum,
+  sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; der Kopfbereich erscheint
+  ohne Schaltfläche „Anfrage stellen“, der Fußbereich einzeilig (Urheberhinweis, Impressum,
   Datenschutz, „Anmeldung für das Praxisteam“). Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
   Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
 - **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.

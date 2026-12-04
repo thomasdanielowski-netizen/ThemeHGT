@@ -33,7 +33,7 @@ installationen abgeschaltet, und alle 107 End-to-End-Tests wurden auf echtem 6.8
 - **Menü und Startseite:** Einträge und Abschnitte ein-/ausblenden, ordnen (Tastatur und ohne JavaScript),
   Untermenüs bilden; Untermenü öffnet per Klick, auf dem Handy im aufgeklappten Menü; Konfliktschutz;
   ausgeblendete Abschnitte fehlen auf der Website und laden im Editor als gültiges Blockmarkup.
-- **Bilder auf den Angebotskacheln:** in allen fünf Designs gleich (Voreinstellung mit Bild), in Klar Schlicht und Warm mit
+- **Bilder auf den Angebotskacheln:** in allen fünf Designs gleich (Voreinstellung mit Bild), überall mit
   Abstand zum Kartenrand und runden Ecken; „Bilder ausblenden“
   über die Werkzeugleiste im gesperrten Startseiten-Abschnitt wirkt in jedem Design; ein Klick auf eine Karte im
   Editor wählt den Block aus, ohne Fehler.

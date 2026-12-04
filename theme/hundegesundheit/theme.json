@@ -359,8 +359,8 @@
           "schatten-hover": "var(--wp--preset--shadow--karte)",
           "anheben-hover": "-3px",
           "bild-verhaeltnis": "3 / 2",
-          "bild-radius": "0",
-          "bild-abstand": "0px",
+          "bild-radius": "calc(var(--wp--custom--radius--mittel) - 4px)",
+          "bild-abstand": "var(--wp--preset--spacing--20)",
           "innenabstand": "var(--wp--preset--spacing--40)"
         },
         "ueber": {

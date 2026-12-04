@@ -21,9 +21,9 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
 |---|---|---|---|
 | Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
 | Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
-| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Angebotsbilder mit Abstand zum Kartenrand und runden Ecken (`karte.bild-abstand`, `karte.bild-radius`), Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
+| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
-| Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten, Angebotsbilder mit Abstand zum Kartenrand |
+| Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
 
 - Unterschiede entstehen nur über Paletten, Schriften, `settings.custom.radius`, `settings.custom.schrift` und
   Layout-Tokens unter `settings.custom.layout.*`. `komponenten.css` liest ausschließlich diese Tokens; deshalb
@@ -32,7 +32,8 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
   beide Fassungen stehen im Muster, ausgeblendet wird per `display`.
 - Sichtbarkeit per Token: `hero.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet Einstiegsfoto bzw. die
   Schaltfläche im Kopf aus; das Markup bleibt gleich).
-- Kartenbilder hängen bewusst nicht vom Design ab, nur vom Attribut `bilder` des Blocks `hgp/angebote`
+- Kartenbilder sitzen in allen Designs mit Abstand zum Kartenrand in der Karte (`karte.bild-abstand`; Rundung
+  `karte.bild-radius` passend zur Kartenecke). Ob sie erscheinen, hängt bewusst nicht vom Design ab, nur vom Attribut `bilder` des Blocks `hgp/angebote`
   (`anzeigen` | `ausblenden`, Rolle `content`, damit der Block in `contentOnly`-Abschnitten auswählbar bleibt).
   `ausblenden` gibt kein Bild aus. Die Wahl liegt in der Werkzeugleiste (`BlockControls` Gruppe `other`, in
   gesperrten Abschnitten sichtbar) und in der Seitenleiste. Das ältere Attribut `bilderZeigen = false` gilt weiter

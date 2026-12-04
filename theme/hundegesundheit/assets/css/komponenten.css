@@ -608,7 +608,7 @@ main.wp-block-group {
 .hgp-angebot-karte__bild {
 	overflow: hidden;
 	border-radius: var(--wp--custom--layout--karte--bild-radius);
-	/* Klar Schlicht und Warm: Bild mit Abstand zum Kartenrand (Token karte.bild-abstand), sonst bündig. */
+	/* Bild mit Abstand zum Kartenrand (Token karte.bild-abstand; 0px = bündig). */
 	margin: var(--wp--custom--layout--karte--bild-abstand, 0px) var(--wp--custom--layout--karte--bild-abstand, 0px) 0;
 }
 
