@@ -63,7 +63,7 @@ test( 'Durchlauf: Design, Farben mit Kontrastwarnung, Kontakt, Testmodus, Beispi
 	await page.getByRole( 'button', { name: 'Speichern und weiter' } ).click();
 	await expect( page.locator( '[aria-current="step"]' ) ).toHaveText( 'Fertig' );
 	await expect( page.getByRole( 'link', { name: 'Website ansehen' } ) ).toBeVisible();
-	await expect( page.locator( '.notice-warning.inline' ) ).toContainText( 'Impressum' );
+	await expect( page.locator( '.notice-warning.inline:not(.update-nag)' ) ).toContainText( 'Impressum' );
 } );
 
 test( 'Konfliktschutz: Farben werden nicht über eine Website-Editor-Änderung geschrieben', async ( { page } ) => {

@@ -1,6 +1,6 @@
 # Prüfprotokoll
 
-Stand: 3. Dezember 2026, Version 0.1.0 (Theme und Plugin), Branch `entwicklung`.
+Stand: 4. Dezember 2026, Version 0.1.0 (Theme und Plugin), Branch `entwicklung`.
 
 Geprüft wurde in einem Cloud-Container: PHP 8.3.6, MariaDB, Node 22, Chromium (Playwright), WP-CLI 3.0.1.
 Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6.8.13 und 7.1.5.
@@ -19,9 +19,20 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |
 
+**Korrektur zur Testumgebung (4. Dezember 2026):** Die lokale Entwicklungsinstallation „WordPress 6.8.13“ wurde
+am 3. Dezember 2026 um 15:29 Uhr durch die automatische Hintergrund-Aktualisierung von WordPress auf 7.1.5
+gehoben. Lokale End-to-End-Läufe „auf 6.8.13“ zwischen diesem Zeitpunkt und dem 4. Dezember liefen daher
+tatsächlich gegen 7.1.5. In dieser Zeit lief echtes 6.8.13 nur in der CI (PHPUnit) und in der Abnahme aus den
+ZIPs. Aufgefallen ist das an einem CI-Fehler (Untermenü-Einstellung `submenuVisibility` gibt es erst ab 6.9;
+behoben). Die Installation wurde auf 6.8.13 zurückgesetzt, automatische Updates sind in allen Test-
+installationen abgeschaltet, und alle 107 End-to-End-Tests wurden auf echtem 6.8.13 wiederholt und bestanden.
+
 ### Was die End-to-End-Tests abdecken
 - **Barrierefreiheit:** axe (WCAG 2.0 A/AA, 2.1 AA, 2.2 AA) auf allen Seitentypen, je Design, Desktop und Mobil,
-  sowie auf den Verwaltungsseiten des Assistenten, der Beispielinhalte und von „Design & Farben“.
+  sowie auf den Verwaltungsseiten des Assistenten, der Beispielinhalte, von „Design & Farben“, „Menü“ und „Startseite“.
+- **Menü und Startseite:** Einträge und Abschnitte ein-/ausblenden, ordnen (Tastatur und ohne JavaScript),
+  Untermenüs bilden; Untermenü öffnet per Klick, auf dem Handy im aufgeklappten Menü; Konfliktschutz;
+  ausgeblendete Abschnitte fehlen auf der Website und laden im Editor als gültiges Blockmarkup.
 - **Tastatur:** Tab-Reihenfolge im Einstieg je Design und Viewport gleich der DOM-Reihenfolge; Fokus sichtbar und
   nie verdeckt; mobiles Menü (Öffnen, Fokusführung, Esc, Fokusrückgabe); große Bildansicht (Esc, Pfeiltasten,
   Pos1/Ende, Fokusrückgabe); Aktiv-Schalter und Reihenfolge der Angebote ohne JavaScript bedienbar.
