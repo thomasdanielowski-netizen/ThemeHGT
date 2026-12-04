@@ -41,6 +41,7 @@ final class Wissen {
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'sitemap' ), 10, 2 );
 		add_filter( 'render_block', array( self::class, 'bloecke_filtern' ), 10, 2 );
 		add_filter( 'get_pages', array( self::class, 'seitenliste' ) );
+		add_filter( 'hgt_menue_eintrag_hinweis', array( self::class, 'menue_hinweis' ), 10, 2 );
 		add_action( 'wp_body_open', array( self::class, 'redaktionshinweis' ) );
 		foreach ( array( 'save_post', 'deleted_post', 'transition_post_status' ) as $hook ) {
 			add_action( $hook, array( self::class, 'zuruecksetzen' ) );
@@ -205,6 +206,19 @@ final class Wissen {
 			return '';
 		}
 		return $inhalt;
+	}
+
+	/**
+	 * Hinweis auf der Menüseite des Themes: die Wissensseite erscheint erst mit einem echten Artikel.
+	 *
+	 * @param string $hinweis Hinweis.
+	 * @param int    $seite   Seite.
+	 */
+	public static function menue_hinweis( $hinweis, $seite ) {
+		if ( self::seite_id() === (int) $seite && self::verborgen() ) {
+			return __( 'Erscheint erst, wenn ein eigener Artikel veröffentlicht ist.', 'hundegesundheit-praxis' );
+		}
+		return $hinweis;
 	}
 
 	/**

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T13:55:11+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:42:24+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -64,6 +64,68 @@ msgstr ""
 
 #: inc/class-globale-stile.php:94
 msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor."
+msgstr ""
+
+#: inc/class-menue.php:35
+msgid "Hauptmenü"
+msgstr ""
+
+#: inc/class-menue.php:36
+msgid "Rechtliches"
+msgstr ""
+
+#: inc/class-menue.php:181
+#: inc/class-menue.php:270
+msgid "Seite"
+msgstr ""
+
+#: inc/class-menue.php:195
+#: inc/class-menue.php:273
+msgid "Übersicht"
+msgstr ""
+
+#: inc/class-menue.php:212
+msgid "Startseite"
+msgstr ""
+
+#: inc/class-menue.php:212
+msgid "(ohne Titel)"
+msgstr ""
+
+#: inc/class-menue.php:236
+msgid "Alle Seiten (automatische Liste)"
+msgstr ""
+
+#: inc/class-menue.php:267
+msgid "Untermenü"
+msgstr ""
+
+#: inc/class-menue.php:276
+msgid "Eigener Link"
+msgstr ""
+
+#: inc/class-menue.php:278
+msgid "Sonstiger Eintrag"
+msgstr ""
+
+#: inc/class-menue.php:290
+msgid "Erscheint nur, solange es veröffentlichte Angebote gibt."
+msgstr ""
+
+#: inc/class-menue.php:292
+msgid "Erscheint nur, solange es Kurse mit kommenden Terminen gibt."
+msgstr ""
+
+#: inc/class-menue.php:294
+msgid "Die Seite ist nicht veröffentlicht."
+msgstr ""
+
+#: inc/class-menue.php:317
+msgid "Unbekanntes Menü."
+msgstr ""
+
+#: inc/class-menue.php:320
+msgid "Das Menü wurde inzwischen an anderer Stelle geändert."
 msgstr ""
 
 #: inc/class-textkarte.php:60
@@ -423,6 +485,99 @@ msgstr ""
 
 #: inc/design-seite.php:434
 msgid "Sie dürfen die Gestaltung nicht ändern."
+msgstr ""
+
+#: inc/menue-seite.php:21
+#: inc/menue-seite.php:22
+#: inc/menue-seite.php:66
+msgid "Menü"
+msgstr ""
+
+#: inc/menue-seite.php:69
+msgid "Das Menü wurde gespeichert."
+msgstr ""
+
+#: inc/menue-seite.php:71
+msgid "Nicht gespeichert: Das Menü wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Unten sehen Sie den aktuellen Stand. Bitte nehmen Sie Ihre Änderung erneut vor."
+msgstr ""
+
+#: inc/menue-seite.php:73
+msgid "Das Menü konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: inc/menue-seite.php:76
+msgid "Legen Sie fest, welche Seiten im Menü erscheinen, in welcher Reihenfolge und unter welcher Bezeichnung. Neue Seiten erscheinen hier, sobald sie veröffentlicht sind. Untermenüs und Links zu anderen Websites pflegen Sie im Website-Editor unter „Navigation“; hier bleiben sie erhalten."
+msgstr ""
+
+#: inc/menue-seite.php:78
+msgid "Menü wählen"
+msgstr ""
+
+#: inc/menue-seite.php:88
+msgid "Das Hauptmenü steht im Kopfbereich jeder Seite, auf dem Handy hinter der Menü-Schaltfläche."
+msgstr ""
+
+#: inc/menue-seite.php:89
+msgid "Das Menü „Rechtliches“ steht im Fußbereich jeder Seite, zum Beispiel mit Impressum und Datenschutz."
+msgstr ""
+
+#: inc/menue-seite.php:100
+msgid "Es gibt noch keine veröffentlichten Seiten."
+msgstr ""
+
+#: inc/menue-seite.php:106
+msgid "Im Menü"
+msgstr ""
+
+#: inc/menue-seite.php:107
+#: inc/menue-seite.php:135
+msgid "Bezeichnung im Menü"
+msgstr ""
+
+#: inc/menue-seite.php:108
+msgid "Ziel"
+msgstr ""
+
+#: inc/menue-seite.php:109
+msgid "Reihenfolge"
+msgstr ""
+
+#. translators: %s: Bezeichnung
+#: inc/menue-seite.php:129
+#, php-format
+msgid "„%s“ im Menü anzeigen"
+msgstr ""
+
+#: inc/menue-seite.php:153
+msgid "Position"
+msgstr ""
+
+#: inc/menue-seite.php:156
+msgid "Nach oben"
+msgstr ""
+
+#: inc/menue-seite.php:157
+msgid "Nach unten"
+msgstr ""
+
+#. translators: %d: Anzahl der Einträge
+#: inc/menue-seite.php:167
+#, php-format
+msgid "Zurzeit steht %d Eintrag im Menü."
+msgid_plural "Zurzeit stehen %d Einträge im Menü."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/menue-seite.php:169
+msgid "Ein ausgeblendeter eigener Link oder ein ausgeblendetes Untermenü wird aus dem Menü entfernt; Seiten und Übersichten lassen sich jederzeit wieder einblenden."
+msgstr ""
+
+#: inc/menue-seite.php:172
+msgid "Menü speichern"
+msgstr ""
+
+#: inc/menue-seite.php:184
+msgid "Sie dürfen das Menü nicht ändern."
 msgstr ""
 
 #: inc/schnittstelle.php:34

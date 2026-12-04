@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T21:48:07+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:42:25+00:00\n"
 "Project-Id-Version: Hundegesundheit Praxis 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
 "X-Domain: hundegesundheit-praxis\n"
@@ -1785,11 +1785,15 @@ msgstr ""
 msgid "Derzeit sind keine Termine geplant."
 msgstr ""
 
-#: includes/class-wissen.php:233
+#: includes/class-wissen.php:219
+msgid "Erscheint erst, wenn ein eigener Artikel veröffentlicht ist."
+msgstr ""
+
+#: includes/class-wissen.php:247
 msgid "Noch nicht öffentlich:"
 msgstr ""
 
-#: includes/class-wissen.php:234
+#: includes/class-wissen.php:248
 msgid "Diese Seite erscheint für Besucher erst, sobald ein echter Artikel veröffentlicht ist. Beispielartikel zählen nicht."
 msgstr ""
 

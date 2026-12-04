@@ -21,10 +21,12 @@ require_once __DIR__ . '/inc/class-textkarte.php';
 require_once __DIR__ . '/inc/class-einstieg-hintergrund.php';
 require_once __DIR__ . '/inc/class-einstieg-logo.php';
 require_once __DIR__ . '/inc/class-farbgedaechtnis.php';
+require_once __DIR__ . '/inc/class-menue.php';
 require_once __DIR__ . '/inc/schnittstelle.php';
 
 Hundegesundheit\Theme\Farbgedaechtnis::registrieren();
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/inc/design-seite.php';
+	require_once __DIR__ . '/inc/menue-seite.php';
 }

@@ -91,6 +91,20 @@ derselbe Wert erzeugt den Kreis im Verlauf (`deko`) und die Logo-Box (`logo-oben
 als `calc()` daraus, Bild per `contain` zentriert). Kreis und Logo bleiben dadurch bei jeder Fensterbreite
 deckungsgleich. Wechselt man zu einem Design ohne Kreis, wird daraus „frei“ (`Einstieg_Logo::fuer_design()`).
 
+### Menüs (Design → Menü)
+
+`Hundegesundheit\Theme\Menue` liest und schreibt die Navigationsmenüs (`wp_navigation`) mit den
+Kurzbezeichnungen `hauptmenue` und `rechtliches` – dieselben Beiträge, die der Website-Editor bearbeitet und
+die Kopf- und Fußbereich über `navigation.php` finden. Fehlt ein Menü, legt das erste Speichern es an.
+- Einträge: vorhandene oberste Blöcke (`block-<n>`), dazu veröffentlichte Seiten (`seite-<ID>`) und Übersichten
+  öffentlicher Beitragstypen mit Archiv (`archiv-<typ>`), die noch nicht im Menü stehen. Seitenlinks werden über
+  `id` oder die Adresse erkannt.
+- Vorhandene Blöcke werden beim Speichern unverändert übernommen (nur `label` bei Links und Untermenüs ist
+  änderbar); neue Seiten werden als `core/navigation-link` mit `type: page` eingetragen, Übersichten „Angebote“
+  und „Kurse“ mit den Render-Schutz-Klassen `hgt-braucht-angebote` / `hgt-braucht-kurse`.
+- Konfliktschutz: Kennung aus ID, Inhalt und Änderungszeit; weicht sie ab, wird nicht gespeichert.
+- Filter `hgt_menue_eintrag_hinweis` ergänzt Hinweise je Eintrag (das Plugin nutzt ihn für die Wissensseite).
+
 ### Bekannte Grenzen
 
 - Der Website-Editor hat keinen eigenen Konfliktschutz: Speichert er mit veraltetem Stand, gewinnt er.

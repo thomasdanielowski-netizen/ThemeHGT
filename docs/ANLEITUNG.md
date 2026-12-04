@@ -50,6 +50,22 @@ Seiten bestehen aus fertig gestalteten Abschnitten. Texte, Bilder, Links und Lis
 Layout und Abstände sind geschützt. Weitere Abschnitte fügen Sie über **+ → Vorlagen → „Hundegesundheit – Abschnitte“** ein.
 Ganze Abschnitte lassen sich verschieben oder entfernen.
 
+### Menü (Design → Menü)
+Hier legen Sie fest, welche Seiten im **Hauptmenü** (Kopfbereich, auf dem Handy hinter der Menü-Schaltfläche)
+und im Menü **„Rechtliches“** (Fußbereich) erscheinen, in welcher Reihenfolge und mit welcher Bezeichnung.
+- **Im Menü:** Häkchen setzen oder entfernen. Ein neu eingeblendeter Eintrag steht zunächst am Ende des Menüs.
+- **Reihenfolge:** mit „Nach oben“ und „Nach unten“ (auch per Tastatur). Ohne JavaScript tragen Sie stattdessen
+  eine Positionsnummer ein.
+- **Bezeichnung:** frei wählbar, z. B. „Wer ich bin“ statt „Über mich“. Die Seite selbst ändert sich nicht.
+- Zur Auswahl stehen alle veröffentlichten Seiten und die Übersichten „Angebote“ und „Kurse“. Die Übersichten
+  erscheinen auf der Website nur, solange es Angebote bzw. Kurse mit kommenden Terminen gibt; die Seite „Wissen“
+  erst, wenn ein eigener Artikel veröffentlicht ist. Die Tabelle weist darauf hin.
+- Untermenüs und Links zu anderen Websites pflegen Sie im **Website-Editor** (Design → Editor → Navigation).
+  Hier bleiben sie unverändert erhalten und lassen sich verschieben. Blenden Sie einen solchen Eintrag aus, wird er
+  aus dem Menü entfernt.
+- Hat jemand das Menü zwischenzeitlich im Website-Editor geändert, wird nicht gespeichert; Sie sehen den
+  aktuellen Stand und nehmen Ihre Änderung erneut vor. Jede Speicherung legt eine Revision an.
+
 ### Angebote (Menü „Angebote“)
 - Titel, Beitragsbild und Text wie bei einer Seite. In der Seitenleiste unter „Angebot“: Kurzbeschreibung,
   Zielgruppe, Dauer, Preis (fest, ab, auf Anfrage oder keine Angabe), Ablauf, Leistungsumfang, Ort und Anfrage-Schaltfläche.
