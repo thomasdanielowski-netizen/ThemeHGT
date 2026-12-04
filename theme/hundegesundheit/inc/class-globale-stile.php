@@ -161,12 +161,20 @@ final class Globale_Stile {
 		}
 		unset( $eintrag );
 		if ( ! $gefunden ) {
-			foreach ( self::palette() as $eintrag ) {
+			// Fehlt der Eintrag (z. B. neue Farbe in einer älteren gespeicherten Palette), Name aus der Vorlage.
+			$vorlagen = array_merge( self::palette(), (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ), array( 'origin' => 'base' ) ) );
+			$name     = $slug;
+			foreach ( $vorlagen as $eintrag ) {
 				if ( ( $eintrag['slug'] ?? '' ) === $slug ) {
-					$eintrag['color'] = $farbe;
-					$palette[]        = $eintrag;
+					$name = (string) ( $eintrag['name'] ?? $slug );
+					break;
 				}
 			}
+			$palette[] = array(
+				'slug'  => $slug,
+				'name'  => $name,
+				'color' => $farbe,
+			);
 		}
 		$daten['settings']['color']['palette']['theme'] = array_values( $palette );
 	}

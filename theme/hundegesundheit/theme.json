@@ -86,8 +86,13 @@
         },
         {
           "slug": "textkarte",
-          "name": "Textkarte im Einstieg (Variante „Farbig“)",
+          "name": "Textkarte im Einstieg (Variante „Eigene Farben“)",
           "color": "#C8DFDB"
+        },
+        {
+          "slug": "textkarte-text",
+          "name": "Schrift der Textkarte (Variante „Eigene Farben“)",
+          "color": "#1B2A30"
         },
         {
           "slug": "rahmen",
@@ -404,6 +409,14 @@
           "kopf-spalten": "minmax(0, 6fr) minmax(0, 5fr)",
           "bild-radius": "var(--wp--custom--radius--gross)",
           "inhalt-spalten": "minmax(0, 6fr) minmax(0, 5fr)"
+        },
+        "fuss": {
+          "abstand-oben": "var(--wp--preset--spacing--70)",
+          "raster-anzeige": "grid",
+          "zeile-links-anzeige": "none",
+          "unten-abstand": "var(--wp--preset--spacing--60)",
+          "unten-innenabstand": "var(--wp--preset--spacing--30)",
+          "unten-linie": "1px solid var(--wp--preset--color--rahmen)"
         }
       }
     },

@@ -27,6 +27,14 @@
           "text-innenabstand": "clamp(1.75rem, 3vw, 2.5rem)",
           "mobil-abstand-oben": "var(--wp--preset--spacing--60)",
           "mobil-ueberlappung": "0px"
+        },
+        "fuss": {
+          "abstand-oben": "var(--wp--preset--spacing--50)",
+          "raster-anzeige": "none",
+          "zeile-links-anzeige": "flex",
+          "unten-abstand": "0px",
+          "unten-innenabstand": "0px",
+          "unten-linie": "none"
         }
       }
     },

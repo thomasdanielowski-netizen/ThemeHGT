@@ -223,6 +223,86 @@ test( 'Klar Schlicht: kein Foto, Karte links wie im Beispiel, Angebotskarten ohn
 	}
 } );
 
+test( 'Klar Schlicht: Fußbereich einzeilig, andere Designs mit Spalten', async ( { page } ) => {
+	try {
+		designSetzen( 'klar-schlicht' );
+		await page.setViewportSize( { width: 1197, height: 900 } );
+		await page.goto( BASIS + '/' );
+		const f = await page.evaluate( () => {
+			const sichtbar = ( s ) => { const e = document.querySelector( s ); return !! e && 'none' !== getComputedStyle( e ).display; };
+			const oben = ( s ) => document.querySelector( s ).getBoundingClientRect().top;
+			return {
+				spalten: sichtbar( '.hgt-fuss-raster' ),
+				zeile: sichtbar( '.hgt-fuss-zeile-links' ),
+				gleicheZeile: Math.abs( oben( '.hgt-fuss-unten > p' ) - oben( '.hgt-fuss-anmeldung' ) ) < 16,
+				anmeldung: document.querySelector( '.hgt-fuss-anmeldung a' ).getAttribute( 'href' ),
+				links: [ ...document.querySelectorAll( '.hgt-fuss-zeile-links a' ) ].map( ( a ) => a.textContent.trim() ),
+			};
+		} );
+		expect( f.spalten ).toBe( false );
+		expect( f.zeile ).toBe( true );
+		expect( f.gleicheZeile, 'Urheberhinweis und Links in einer Zeile' ).toBe( true );
+		expect( f.anmeldung ).toContain( 'wp-login.php' );
+		expect( f.links ).toEqual( expect.arrayContaining( [ 'Impressum', 'Datenschutz', 'Anmeldung für das Praxisteam' ] ) );
+		const axe = await new AxeBuilder( { page } ).include( '.hgt-fussbereich' ).withTags( [ 'wcag2a', 'wcag2aa', 'wcag22aa' ] ).analyze();
+		expect( axe.violations.map( ( v ) => v.id ) ).toEqual( [] );
+
+		designSetzen( 'klar' );
+		await page.goto( BASIS + '/' );
+		const k = await page.evaluate( () => [ getComputedStyle( document.querySelector( '.hgt-fuss-raster' ) ).display, getComputedStyle( document.querySelector( '.hgt-fuss-zeile-links' ) ).display ] );
+		expect( k ).toEqual( [ 'grid', 'none' ] );
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
+
+test( 'Design & Farben: Foto als Hintergrund, eigene Kartenfarben und Deckkraft', async ( { page } ) => {
+	designSetzen( 'klar-schlicht' );
+	try {
+		await anmelden( page );
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+		await page.check( 'input[name="hintergrund"][value="foto"]' );
+		await page.check( 'input[name="variante"][value="farbig"]' );
+		await page.fill( '#hgt-textkarte-farbe', '#ffffff' );
+		await page.fill( '#hgt-textkarte-schrift', '#1b2a30' );
+		await page.fill( '#hgt-textkarte-deckkraft', '60' );
+		await page.click( '#submit' );
+		await expect( page.locator( '.notice-success' ) ).toBeVisible();
+		await expect( page.locator( 'input[name="hintergrund"][value="foto"]' ) ).toBeChecked();
+		await expect( page.locator( '#hgt-textkarte-deckkraft' ) ).toHaveValue( '60' );
+		await expect( page.locator( '#hgt-kontraste' ) ).toContainText( 'ungünstigste Fall' );
+
+		for ( const viewport of [ { width: 1440, height: 900 }, { width: 390, height: 844 } ] ) {
+			await page.setViewportSize( viewport );
+			await page.goto( BASIS + '/' );
+			const m = await page.evaluate( () => {
+				const h = document.querySelector( '.hgt-hero' ).getBoundingClientRect();
+				const b = document.querySelector( '.hgt-hero__bild' ).getBoundingClientRect();
+				const t = document.querySelector( '.hgt-hero__text' );
+				return {
+					deckt: Math.abs( b.top - h.top ) < 1 && Math.abs( b.height - h.height ) < 1 && Math.abs( b.width - h.width ) < 1,
+					karte: getComputedStyle( t, '::before' ).backgroundColor,
+					schrift: getComputedStyle( t.querySelector( 'h1' ) ).color,
+				};
+			} );
+			expect( m.deckt, `${ viewport.width }px: Foto füllt den Einstieg` ).toBe( true );
+			expect( m.karte ).toMatch( /0\.6\)$/ );
+			expect( m.schrift ).toBe( 'rgb(27, 42, 48)' );
+		}
+
+		// Ganz durchsichtig auf dem Foto: die Prüfung warnt.
+		await page.setViewportSize( { width: 1440, height: 900 } );
+		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
+		await page.fill( '#hgt-textkarte-deckkraft', '0' );
+		await page.click( '#submit' );
+		await expect( page.locator( '#hgt-kontraste' ) ).toContainText( 'zu wenig Kontrast' );
+		const axe = await new AxeBuilder( { page } ).include( '.hgt-design-formular' ).withTags( [ 'wcag2a', 'wcag2aa' ] ).analyze();
+		expect( axe.violations.map( ( v ) => v.id ) ).toEqual( [] );
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
+
 test( 'Design & Farben: Wechsel mit Farbgedächtnis', async ( { page } ) => {
 	designSetzen( 'klar' );
 	wpPhp( "delete_option( 'hgt_farbgedaechtnis' );" );

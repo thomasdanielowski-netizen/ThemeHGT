@@ -1,0 +1,129 @@
+<?php
+/**
+ * Tests: Hintergrund des Einstiegs (Fläche/Foto), eigene Kartenfarben mit Deckkraft, einzeiliger Fuß.
+ *
+ * @package Hundegesundheit
+ */
+
+use Hundegesundheit\Theme\Einstieg_Hintergrund;
+use Hundegesundheit\Theme\Globale_Stile;
+use Hundegesundheit\Theme\Textkarte;
+
+/**
+ * Einstieg und Fuß.
+ */
+class Einstieg_Test extends WP_UnitTestCase {
+
+	public function set_up() {
+		parent::set_up();
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		if ( is_multisite() ) {
+			grant_super_admin( get_current_user_id() );
+		}
+	}
+
+	public function tear_down() {
+		apply_filters( 'hgt_design_anwenden', null, 'klar', Globale_Stile::kennung() );
+		parent::tear_down();
+	}
+
+	/**
+	 * Wirksame Einstieg-Tokens.
+	 *
+	 * @return array<string, string>
+	 */
+	private function hero(): array {
+		return (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
+	}
+
+	/**
+	 * Einstellungen speichern.
+	 *
+	 * @param string $variante    Textkarte.
+	 * @param string $hintergrund Hintergrund.
+	 * @param int    $deckkraft   Deckkraft.
+	 */
+	private function speichern( string $variante, string $hintergrund, int $deckkraft = 100 ): void {
+		$daten = Globale_Stile::daten();
+		Textkarte::eintragen( $daten, $variante, $deckkraft );
+		Einstieg_Hintergrund::eintragen( $daten, $hintergrund );
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+	}
+
+	public function test_foto_als_hintergrund_und_zurueck() {
+		foreach ( array( 'klar-schlicht', 'hell' ) as $design ) {
+			$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, $design, Globale_Stile::kennung() ) );
+			$vorher = $this->hero();
+
+			$this->speichern( Textkarte::WEISS, Einstieg_Hintergrund::FOTO );
+			$this->assertSame( Einstieg_Hintergrund::FOTO, Einstieg_Hintergrund::aktuell() );
+			$hero = $this->hero();
+			$this->assertSame( 'flex', $hero['bild-anzeige'], $design );
+			$this->assertSame( 'absolute', $hero['bild-position'], $design );
+			$this->assertSame( 'auto', $hero['bild-verhaeltnis'], $design );
+			$this->assertSame( '1', $hero['bild-hintergrund'], $design );
+
+			$this->speichern( Textkarte::WEISS, Einstieg_Hintergrund::DESIGN );
+			$nachher = $this->hero();
+			foreach ( array( 'bild-anzeige', 'bild-verhaeltnis', 'abstand-oben', 'mobil-abstand-oben', 'bild-radius' ) as $schluessel ) {
+				$this->assertSame( $vorher[ $schluessel ] ?? null, $nachher[ $schluessel ] ?? null, "$design: $schluessel" );
+			}
+			$this->assertArrayNotHasKey( 'bild-position', $nachher );
+		}
+	}
+
+	public function test_eigene_farben_mit_deckkraft() {
+		$tokens = Textkarte::tokens( Textkarte::FARBIG, 60 );
+		$this->assertSame( 'color-mix(in srgb, var(--wp--preset--color--textkarte) 60%, transparent)', $tokens['text-hintergrund'] );
+		$this->assertStringContainsString( '--wp--preset--color--textkarte-text', $tokens['text-ueberschrift'] );
+		$this->assertSame( 'none', $tokens['text-schatten'] );
+		$this->assertSame( 'var(--wp--preset--color--textkarte)', Textkarte::tokens( Textkarte::FARBIG )['text-hintergrund'] );
+
+		$this->speichern( Textkarte::FARBIG, Einstieg_Hintergrund::DESIGN, 35 );
+		$this->assertSame( 35, Textkarte::deckkraft() );
+		$this->speichern( Textkarte::WEISS, Einstieg_Hintergrund::DESIGN );
+		$this->assertSame( 100, Textkarte::deckkraft(), 'Andere Varianten setzen die Deckkraft zurück.' );
+	}
+
+	public function test_lesbarkeit_beruecksichtigt_untergrund() {
+		$this->assertSame( '#808080', Textkarte::mischen( '#ffffff', '#000000', 50 ) );
+
+		// Klar Schlicht, durchsichtige Karte auf der Fläche: dunkle Schrift auf dem dunklen Teil des Verlaufs reicht nicht.
+		$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, 'klar-schlicht', Globale_Stile::kennung() ) );
+		$this->assertFalse( Textkarte::liegt_auf_foto( Textkarte::FARBIG ) );
+		$this->assertLessThan( Textkarte::MINDESTKONTRAST, min( Textkarte::kontraste( Textkarte::FARBIG, '#ffffff', '#1b2a30', 0 ) ) );
+		$this->assertGreaterThanOrEqual( Textkarte::MINDESTKONTRAST, min( Textkarte::kontraste( Textkarte::FARBIG, '#ffffff', '#1b2a30', 100 ) ) );
+
+		// Auf dem Foto: ungünstigster Fall (heller und dunkler Bildbereich).
+		$this->speichern( Textkarte::FARBIG, Einstieg_Hintergrund::FOTO, 70 );
+		$this->assertTrue( Textkarte::liegt_auf_foto( Textkarte::FARBIG ) );
+		$this->assertSame( array( 'ffffff', '000000' ), Textkarte::untergruende( Textkarte::FARBIG ) );
+		$this->assertGreaterThanOrEqual( Textkarte::MINDESTKONTRAST, min( Textkarte::kontraste( Textkarte::FARBIG, '#ffffff', '#1b2a30', 70 ) ) );
+		$this->assertLessThan( Textkarte::MINDESTKONTRAST, min( Textkarte::kontraste( Textkarte::TRANSPARENT ) ) );
+	}
+
+	public function test_schriftfarbe_wird_auch_in_aelterer_palette_ergaenzt() {
+		$daten = Globale_Stile::daten();
+		// Ältere gespeicherte Palette ohne den neuen Eintrag.
+		$daten['settings']['color']['palette']['theme'] = array_values(
+			array_filter( Globale_Stile::palette(), static fn( $e ) => 'textkarte-text' !== $e['slug'] )
+		);
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+		$this->assertSame( strtoupper( Globale_Stile::farbe( 'ueberschrift' ) ), strtoupper( Textkarte::schriftfarbe() ) );
+
+		$daten = Globale_Stile::daten();
+		Globale_Stile::palette_setzen( $daten, 'textkarte-text', '#123456' );
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+		$this->assertSame( '#123456', Textkarte::schriftfarbe() );
+		$eintrag = array_values( array_filter( Globale_Stile::palette(), static fn( $e ) => 'textkarte-text' === $e['slug'] ) )[0];
+		$this->assertStringContainsString( 'Schrift der Textkarte', $eintrag['name'] );
+	}
+
+	public function test_fussbereich_enthaelt_einzeilige_fassung() {
+		$muster = WP_Block_Patterns_Registry::get_instance()->get_registered( 'hundegesundheit/fussbereich' );
+		$this->assertNotEmpty( $muster );
+		$this->assertStringContainsString( 'hgt-fuss-zeile-links', $muster['content'] );
+		$this->assertStringContainsString( esc_url( wp_login_url() ), $muster['content'] );
+		$this->assertStringContainsString( 'Anmeldung für das Praxisteam', $muster['content'] );
+	}
+}

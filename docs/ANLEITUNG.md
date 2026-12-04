@@ -85,16 +85,23 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 
 - **Design wählen:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. „Klar Schlicht“ zeigt im Einstieg kein Foto,
   sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; Angebotskarten erscheinen
-  ohne Bild, der Kopfbereich ohne Schaltfläche „Anfrage stellen“. Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
+  ohne Bild, der Kopfbereich ohne Schaltfläche „Anfrage stellen“ und einzeiliger Fußbereich (Urheberhinweis, Impressum,
+  Datenschutz, „Anmeldung für das Praxisteam“). Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
   Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
 - **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.
 - **Vorlagenfarben wiederherstellen:** setzt die Farben auf die Werte des aktiven Designs zurück.
 - **Gespeicherte Farben wiederherstellen:** erscheint, wenn für das aktive Design früher angepasste Farben gespeichert sind,
   zum Beispiel nach einem Designwechsel im Website-Editor.
-- **Textkarte im Einstieg:** Weiß, Farbig, Transparent oder **Im Bild**. „Im Bild“ legt Überschrift, Text und
-  Schaltflächen unten ins Foto, auf ein dunkles, halbtransparentes Feld in weißer Schrift – auf jedem Foto lesbar.
-  Am besten wirkt das mit einem Foto über die volle Breite (Klar Panorama, Hell). Verdeckt das Feld ein wichtiges
-  Bilddetail, verschieben Sie im Editor den Fokuspunkt des Fotos.
+- **Hintergrund des Einstiegs:** „Wie im Design“ oder **„Foto als Hintergrund“**: Das Foto des Einstiegs füllt
+  dann den ganzen Bereich, die Karte liegt darauf. So lässt sich z. B. bei Klar Schlicht die grüne Fläche durch ein
+  Foto ersetzen. Das Foto selbst wählen Sie auf der Startseite im Abschnitt „Einstieg“.
+- **Textkarte im Einstieg:** Weiß, **Eigene Farben**, Transparent oder **Im Bild**.
+  - **Eigene Farben:** Hintergrundfarbe, Schriftfarbe und Deckkraft (100 % bis 0 % = durchsichtig) frei wählbar.
+    Die Lesbarkeitsprüfung rechnet mit dem, was unter der Karte liegt; liegt die Karte auf einem Foto, mit dem
+    ungünstigsten Fall (sehr heller und sehr dunkler Bildbereich) und warnt bei zu wenig Kontrast.
+  - **Im Bild:** Überschrift, Text und Schaltflächen liegen unten im Foto auf einem dunklen, halbtransparenten Feld
+    in weißer Schrift – auf jedem Foto lesbar.
+  Verdeckt die Karte ein wichtiges Bilddetail, verschieben Sie im Editor den Fokuspunkt des Fotos.
 - Alle Werte liegen an derselben Stelle wie im **Website-Editor** (Design → Editor → Stile). Hat dort jemand
   zwischenzeitlich gespeichert, wird nichts überschrieben. Stattdessen sehen Sie Ihre Eingabe und den aktuellen Stand nebeneinander.
 

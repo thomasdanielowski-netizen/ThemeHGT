@@ -28,6 +28,8 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
 - Unterschiede entstehen nur über Paletten, Schriften, `settings.custom.radius`, `settings.custom.schrift` und
   Layout-Tokens unter `settings.custom.layout.*`. `komponenten.css` liest ausschließlich diese Tokens; deshalb
   sehen Editor und Frontend je Design gleich aus (E2E-Test `designs.spec.js` vergleicht berechnete Stile).
+- Fußbereich: Tokens `fuss.*` schalten zwischen Spalten (Standard) und einzeiliger Fassung (Klar Schlicht) um;
+  beide Fassungen stehen im Muster, ausgeblendet wird per `display`.
 - Sichtbarkeit per Token: `hero.bild-anzeige`, `karte.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet
   Einstiegsfoto, Kartenbilder bzw. die Schaltfläche im Kopf aus; das Markup bleibt gleich).
 - Alle Paletten haben dieselben Slugs. `npm run kontraste` prüft jede Palette gegen die verwendeten
@@ -65,6 +67,16 @@ eine eigene Voreinstellung mit (Klar und Klar Panorama: Weiß, Hell und Warm: Tr
 ist `flaeche-kontrast` mit 85 % Deckkraft, die Schrift `text-kontrast`; geprüft wird der ungünstigste Fall (Feld über
 einem weißen Bildbereich). Wechselt man zurück, setzt `Textkarte::eintragen()` alle Layout-Tokens auf die Werte
 des aktiven Designs zurück. Der Fokusrahmen im Einstieg folgt dem Token `text-fokus` (hier weiß).
+
+### Hintergrund des Einstiegs und eigene Kartenfarben
+
+- `inc/class-einstieg-hintergrund.php`: „Foto als Hintergrund“ setzt `bild-position: absolute`, `bild-inset: 0`,
+  `bild-verhaeltnis: auto` und `bild-hintergrund: 1`; das CSS multipliziert alle Überlappungen der Karte mit
+  `(1 − bild-hintergrund)`. „Wie im Design“ stellt die Werte des aktiven Designs wieder her.
+- Variante „Eigene Farben“ (Slug `farbig`): Palettenfarben `textkarte` (Hintergrund) und `textkarte-text` (Schrift),
+  Deckkraft als Token `textkarte-deckkraft` (`color-mix(… X%, transparent)`). `Textkarte::kontraste()` mischt die
+  Kartenfarbe mit dem Untergrund – Farben der Einstiegsfläche, auf Fotos die Extreme Weiß und Schwarz – und meldet
+  den ungünstigsten Wert.
 
 ### Bekannte Grenzen
 

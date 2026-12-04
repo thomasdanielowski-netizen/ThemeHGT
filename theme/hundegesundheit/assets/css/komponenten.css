@@ -329,6 +329,9 @@ main.wp-block-group {
 .wp-block-cover.hgt-hero__bild {
 	/* Designs ohne Foto im Einstieg (Token hero.bild-anzeige: none). */
 	display: var(--wp--custom--layout--hero--bild-anzeige, flex);
+	/* „Foto als Hintergrund“: das Foto füllt den ganzen Einstieg (position: absolute; inset: 0). */
+	position: var(--wp--custom--layout--hero--bild-position, relative);
+	inset: var(--wp--custom--layout--hero--bild-inset, auto);
 	grid-column: 1;
 	grid-row: 1;
 	min-height: 0;
@@ -355,8 +358,8 @@ main.wp-block-group {
 	position: relative;
 	z-index: 1;
 	margin-block-start: calc(
-		-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--mobil-ueberlappung)
-		+ (1 - var(--hgt-deckend)) * var(--wp--preset--spacing--50)
+		-1 * var(--hgt-deckend) * (1 - var(--wp--custom--layout--hero--bild-hintergrund, 0)) * var(--wp--custom--layout--hero--mobil-ueberlappung)
+		+ (1 - var(--hgt-deckend)) * (1 - var(--wp--custom--layout--hero--bild-hintergrund, 0)) * var(--wp--preset--spacing--50)
 		+ var(--wp--custom--layout--hero--text-aussenabstand, 0px)
 	) !important;
 	margin-block-end: var(--wp--custom--layout--hero--text-aussenabstand, 0px) !important;
@@ -448,9 +451,9 @@ main.wp-block-group {
 		grid-row: var(--wp--custom--layout--hero--text-zeile);
 		max-width: var(--wp--custom--layout--hero--text-max-breite, none);
 		/* Vertikale Überlappung des Fotos nur mit deckender Karte – Text liegt nie auf dem Foto. */
-		margin-block-start: calc(var(--wp--custom--layout--hero--text-abstand-oben, 0px) - var(--hgt-deckend) * var(--wp--custom--layout--hero--text-ueberlappung-oben, 0px) + var(--wp--custom--layout--hero--text-aussenabstand, 0px)) !important;
+		margin-block-start: calc((1 - var(--wp--custom--layout--hero--bild-hintergrund, 0)) * (var(--wp--custom--layout--hero--text-abstand-oben, 0px) - var(--hgt-deckend) * var(--wp--custom--layout--hero--text-ueberlappung-oben, 0px)) + var(--wp--custom--layout--hero--text-aussenabstand, 0px)) !important;
 		margin-inline-start: var(--wp--custom--layout--hero--text-aussenabstand, 0px);
-		margin-inline-end: calc(-1 * var(--hgt-deckend) * var(--wp--custom--layout--hero--ueberlappung) + var(--wp--custom--layout--hero--text-aussenabstand, 0px));
+		margin-inline-end: calc(-1 * var(--hgt-deckend) * (1 - var(--wp--custom--layout--hero--bild-hintergrund, 0)) * var(--wp--custom--layout--hero--ueberlappung) + var(--wp--custom--layout--hero--text-aussenabstand, 0px));
 	}
 }
 
@@ -850,13 +853,14 @@ h3.hgt-merkmal__titel {
  * Fußbereich
  * ------------------------------------------------------------- */
 .hgt-fussbereich {
-	padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--40);
+	padding-block: var(--wp--custom--layout--fuss--abstand-oben, var(--wp--preset--spacing--70)) var(--wp--preset--spacing--40);
 	border-block-start: 1px solid var(--wp--preset--color--rahmen);
 	font-size: 0.975rem;
 }
 
 .hgt-fuss-raster {
-	display: grid;
+	/* Einzeiliger Fuß: Spalten per Token ausblenden. */
+	display: var(--wp--custom--layout--fuss--raster-anzeige, grid);
 	gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60);
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
@@ -908,11 +912,40 @@ h3.hgt-merkmal__titel {
 }
 
 .hgt-fuss-unten {
-	margin-block-start: var(--wp--preset--spacing--60) !important;
-	padding-block-start: var(--wp--preset--spacing--30);
-	border-block-start: 1px solid var(--wp--preset--color--rahmen);
+	margin-block-start: var(--wp--custom--layout--fuss--unten-abstand, var(--wp--preset--spacing--60)) !important;
+	padding-block-start: var(--wp--custom--layout--fuss--unten-innenabstand, var(--wp--preset--spacing--30));
+	border-block-start: var(--wp--custom--layout--fuss--unten-linie, 1px solid var(--wp--preset--color--rahmen));
+	align-items: center;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
 	color: var(--wp--preset--color--text-gedaempft);
 	font-size: var(--wp--preset--font-size--klein);
+}
+
+/* Rechtliche Links und Anmeldung in der unteren Zeile (nur im einzeiligen Fuß sichtbar). */
+.hgt-fussbereich .hgt-fuss-zeile-links {
+	display: var(--wp--custom--layout--fuss--zeile-links-anzeige, none);
+	align-items: center;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+}
+
+.hgt-fuss-zeile-links > * {
+	margin-block: 0;
+}
+
+.hgt-fuss-zeile-links .wp-block-navigation {
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.hgt-fuss-zeile-links .wp-block-navigation-item__content {
+	color: inherit;
+}
+
+.hgt-fuss-anmeldung a {
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 
 /* ---------------------------------------------------------------

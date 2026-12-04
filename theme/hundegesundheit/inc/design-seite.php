@@ -9,6 +9,7 @@
  * @package Hundegesundheit\Theme
  */
 
+use Hundegesundheit\Theme\Einstieg_Hintergrund;
 use Hundegesundheit\Theme\Farbgedaechtnis;
 use Hundegesundheit\Theme\Globale_Stile;
 use Hundegesundheit\Theme\Textkarte;
@@ -88,6 +89,9 @@ function hgt_design_seite(): void {
 	$auswahl      = $eingabe['variante'] ?? $aktuell;
 	$design_wahl  = $eingabe['design'] ?? $aktiv;
 	$farbe_karte  = $eingabe['farbe'] ?? $kartenfarbe;
+	$schrift      = $eingabe['schrift'] ?? Textkarte::schriftfarbe();
+	$deckkraft    = (int) ( $eingabe['deckkraft'] ?? Textkarte::deckkraft() );
+	$hg_wahl      = $eingabe['hintergrund'] ?? Einstieg_Hintergrund::aktuell();
 	$farbeingabe  = $eingabe['farben'] ?? array();
 	$wiederholbar = Farbgedaechtnis::wiederherstellen_moeglich();
 	$hinweise     = (array) apply_filters( 'hgt_farb_hinweise', array(), $farbeingabe );
@@ -115,6 +119,9 @@ function hgt_design_seite(): void {
 							<tr><th scope="row"><?php esc_html_e( 'Design', 'hundegesundheit' ); ?></th><td><?php echo esc_html( (string) ( $titel[ $eingabe['design'] ] ?? $eingabe['design'] ) ); ?></td><td><?php echo esc_html( (string) ( $titel[ $aktiv ] ?? $aktiv ) ); ?></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Textkarte', 'hundegesundheit' ); ?></th><td><?php echo esc_html( $varianten[ $eingabe['variante'] ]['titel'] ?? '' ); ?></td><td><?php echo esc_html( $varianten[ $aktuell ]['titel'] ); ?></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( $eingabe['farbe'] ); ?></code></td><td><code><?php echo esc_html( $kartenfarbe ); ?></code></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Schriftfarbe der Karte', 'hundegesundheit' ); ?></th><td><code><?php echo esc_html( (string) ( $eingabe['schrift'] ?? '' ) ); ?></code></td><td><code><?php echo esc_html( Textkarte::schriftfarbe() ); ?></code></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Deckkraft der Karte', 'hundegesundheit' ); ?></th><td><?php echo esc_html( (int) ( $eingabe['deckkraft'] ?? 100 ) . ' %' ); ?></td><td><?php echo esc_html( Textkarte::deckkraft() . ' %' ); ?></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Hintergrund des Einstiegs', 'hundegesundheit' ); ?></th><td><?php echo esc_html( Einstieg_Hintergrund::wahlen()[ $eingabe['hintergrund'] ?? Einstieg_Hintergrund::DESIGN ]['titel'] ?? '' ); ?></td><td><?php echo esc_html( Einstieg_Hintergrund::wahlen()[ Einstieg_Hintergrund::aktuell() ]['titel'] ); ?></td></tr>
 							<?php foreach ( $farben['farben'] as $slug => $farbe ) : ?>
 								<?php if ( isset( $farbeingabe[ $slug ] ) && strtolower( $farbeingabe[ $slug ] ) !== strtolower( $farbe['farbe'] ) ) : ?>
 									<tr><th scope="row"><?php echo esc_html( $farbe['name'] ); ?></th><td><code><?php echo esc_html( $farbeingabe[ $slug ] ); ?></code></td><td><code><?php echo esc_html( $farbe['farbe'] ); ?></code></td></tr>
@@ -218,6 +225,23 @@ function hgt_design_seite(): void {
 			<h2><?php esc_html_e( 'Einstieg auf der Startseite', 'hundegesundheit' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Hintergrund des Einstiegs', 'hundegesundheit' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Hintergrund des Einstiegs', 'hundegesundheit' ); ?></legend>
+							<?php foreach ( Einstieg_Hintergrund::wahlen() as $schluessel => $wahl ) : ?>
+								<p>
+									<label>
+										<input type="radio" name="hintergrund" value="<?php echo esc_attr( $schluessel ); ?>" <?php checked( $hg_wahl, $schluessel ); ?> aria-describedby="hgt-hintergrund-<?php echo esc_attr( $schluessel ); ?>">
+										<strong><?php echo esc_html( $wahl['titel'] ); ?></strong>
+									</label>
+									<br><span class="description" id="hgt-hintergrund-<?php echo esc_attr( $schluessel ); ?>"><?php echo esc_html( $wahl['beschreibung'] ); ?></span>
+								</p>
+							<?php endforeach; ?>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Textkarte', 'hundegesundheit' ); ?></th>
 					<td>
 						<fieldset>
@@ -232,21 +256,35 @@ function hgt_design_seite(): void {
 								</p>
 							<?php endforeach; ?>
 						</fieldset>
-						<p class="description"><?php esc_html_e( 'Jedes Design bringt eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent).', 'hundegesundheit' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Jedes Design bringt eine eigene Voreinstellung mit (Klar, Klar Panorama und Klar Schlicht: Weiß, Hell und Warm: Transparent).', 'hundegesundheit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="hgt-textkarte-farbe"><?php esc_html_e( 'Farbe der Karte', 'hundegesundheit' ); ?></label></th>
 					<td>
 						<input type="color" id="hgt-textkarte-farbe" name="farbe" value="<?php echo esc_attr( $farbe_karte ); ?>" aria-describedby="hgt-textkarte-farbe-hinweis">
-						<p class="description" id="hgt-textkarte-farbe-hinweis"><?php esc_html_e( 'Wird bei der Variante „Farbig“ verwendet. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“).', 'hundegesundheit' ); ?></p>
+						<p class="description" id="hgt-textkarte-farbe-hinweis"><?php esc_html_e( 'Hintergrundfarbe bei der Variante „Eigene Farben“. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“).', 'hundegesundheit' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="hgt-textkarte-schrift"><?php esc_html_e( 'Schriftfarbe der Karte', 'hundegesundheit' ); ?></label></th>
+					<td>
+						<input type="color" id="hgt-textkarte-schrift" name="schrift" value="<?php echo esc_attr( strtolower( $schrift ) ); ?>" aria-describedby="hgt-textkarte-schrift-hinweis">
+						<p class="description" id="hgt-textkarte-schrift-hinweis"><?php esc_html_e( 'Überschrift, Text und Dachzeile der Karte bei der Variante „Eigene Farben“.', 'hundegesundheit' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="hgt-textkarte-deckkraft"><?php esc_html_e( 'Deckkraft der Karte', 'hundegesundheit' ); ?></label></th>
+					<td>
+						<input type="number" id="hgt-textkarte-deckkraft" name="deckkraft" min="0" max="100" step="5" value="<?php echo esc_attr( (string) $deckkraft ); ?>" class="small-text" aria-describedby="hgt-textkarte-deckkraft-hinweis"> %
+						<p class="description" id="hgt-textkarte-deckkraft-hinweis"><?php esc_html_e( '100 % = volle Kartenfarbe, 0 % = durchsichtig (nur Text). Bei der Variante „Eigene Farben“. Liegt die Karte auf einem Foto, warnt die Lesbarkeitsprüfung, sobald der Text nicht auf jedem Foto lesbar wäre.', 'hundegesundheit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Lesbarkeit', 'hundegesundheit' ); ?></th>
 					<td>
 						<div id="hgt-kontraste" aria-live="polite">
-							<?php hgt_design_kontraste_ausgeben( $auswahl, $farbe_karte ); ?>
+							<?php hgt_design_kontraste_ausgeben( $auswahl, $farbe_karte, $schrift, $deckkraft ); ?>
 						</div>
 					</td>
 				</tr>
@@ -260,12 +298,17 @@ function hgt_design_seite(): void {
 /**
  * Kontrastübersicht ausgeben.
  *
- * @param string $variante Variante.
- * @param string $farbe    Kartenfarbe (Variante „Farbig“).
+ * @param string $variante  Variante.
+ * @param string $farbe     Kartenfarbe („Eigene Farben“).
+ * @param string $schrift   Schriftfarbe („Eigene Farben“).
+ * @param int    $deckkraft Deckkraft in Prozent („Eigene Farben“).
  */
-function hgt_design_kontraste_ausgeben( string $variante, string $farbe ): void {
+function hgt_design_kontraste_ausgeben( string $variante, string $farbe, string $schrift = '', int $deckkraft = 100 ): void {
+	if ( Textkarte::liegt_auf_foto( $variante ) && in_array( $variante, array( Textkarte::TRANSPARENT, Textkarte::FARBIG ), true ) ) {
+		echo '<p class="description">' . esc_html__( 'Die Karte liegt ganz oder teilweise auf dem Foto. Geprüft wird deshalb der ungünstigste Fall: ein sehr heller und ein sehr dunkler Bildbereich.', 'hundegesundheit' ) . '</p>';
+	}
 	echo '<ul style="margin:0">';
-	foreach ( Textkarte::kontraste( $variante, $farbe ) as $bezeichnung => $wert ) {
+	foreach ( Textkarte::kontraste( $variante, $farbe, $schrift, $deckkraft ) as $bezeichnung => $wert ) {
 		$ok = $wert >= Textkarte::MINDESTKONTRAST;
 		printf(
 			'<li>%1$s: <strong>%2$s : 1</strong> – %3$s</li>',
@@ -295,7 +338,13 @@ function hgt_design_speichern(): void {
 	if ( ! array_key_exists( $variante, Textkarte::varianten() ) ) {
 		$variante = Textkarte::WEISS;
 	}
-	$farbe  = isset( $_POST['farbe'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['farbe'] ) ) : '';
+	$farbe       = isset( $_POST['farbe'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['farbe'] ) ) : '';
+	$schrift     = isset( $_POST['schrift'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['schrift'] ) ) : '';
+	$deckkraft   = isset( $_POST['deckkraft'] ) ? max( 0, min( 100, absint( $_POST['deckkraft'] ) ) ) : 100;
+	$hintergrund = isset( $_POST['hintergrund'] ) ? sanitize_key( wp_unslash( $_POST['hintergrund'] ) ) : Einstieg_Hintergrund::aktuell();
+	if ( ! array_key_exists( $hintergrund, Einstieg_Hintergrund::wahlen() ) ) {
+		$hintergrund = Einstieg_Hintergrund::DESIGN;
+	}
 	$farben = array();
 	if ( isset( $_POST['farben'] ) && is_array( $_POST['farben'] ) ) {
 		foreach ( wp_unslash( $_POST['farben'] ) as $slug => $wert ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- einzeln bereinigt.
@@ -317,7 +366,8 @@ function hgt_design_speichern(): void {
 		$neue_meldung = 'design';
 	} else {
 		$daten = Globale_Stile::daten();
-		Textkarte::eintragen( $daten, $variante );
+		Textkarte::eintragen( $daten, $variante, $deckkraft );
+		Einstieg_Hintergrund::eintragen( $daten, $hintergrund );
 		foreach ( $farben as $slug => $wert ) {
 			if ( strtolower( $wert ) !== strtolower( Globale_Stile::farbe( $slug ) ) ) {
 				Globale_Stile::palette_setzen( $daten, $slug, $wert );
@@ -325,6 +375,9 @@ function hgt_design_speichern(): void {
 		}
 		if ( '' !== $farbe && strtolower( $farbe ) !== strtolower( Globale_Stile::farbe( 'textkarte' ) ) ) {
 			Globale_Stile::palette_setzen( $daten, 'textkarte', $farbe );
+		}
+		if ( '' !== $schrift && strtolower( $schrift ) !== strtolower( Textkarte::schriftfarbe() ) ) {
+			Globale_Stile::palette_setzen( $daten, 'textkarte-text', $schrift );
 		}
 		$ergebnis = Globale_Stile::speichern( $daten, $kennung );
 	}
@@ -334,10 +387,13 @@ function hgt_design_speichern(): void {
 			set_transient(
 				hgt_design_eingabe_schluessel(),
 				array(
-					'design'   => $design,
-					'variante' => $variante,
-					'farbe'    => '' !== $farbe ? $farbe : Globale_Stile::farbe( 'textkarte' ),
-					'farben'   => $farben,
+					'design'      => $design,
+					'variante'    => $variante,
+					'farbe'       => '' !== $farbe ? $farbe : Globale_Stile::farbe( 'textkarte' ),
+					'schrift'     => '' !== $schrift ? $schrift : Textkarte::schriftfarbe(),
+					'deckkraft'   => $deckkraft,
+					'hintergrund' => $hintergrund,
+					'farben'      => $farben,
 				),
 				HOUR_IN_SECONDS
 			);

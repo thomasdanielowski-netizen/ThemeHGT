@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T05:58:28+00:00\n"
+"POT-Creation-Date: 2026-12-04T06:44:49+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -42,6 +42,22 @@ msgstr ""
 msgid "Art des Inhalts (z. B. „Seite“, „Angebot“)"
 msgstr ""
 
+#: inc/class-einstieg-hintergrund.php:53
+msgid "Wie im Design"
+msgstr ""
+
+#: inc/class-einstieg-hintergrund.php:54
+msgid "Fläche und Foto so angeordnet, wie das gewählte Design es vorsieht."
+msgstr ""
+
+#: inc/class-einstieg-hintergrund.php:57
+msgid "Foto als Hintergrund"
+msgstr ""
+
+#: inc/class-einstieg-hintergrund.php:58
+msgid "Das Foto des Einstiegs füllt den ganzen Bereich, die Karte liegt darauf. Das Foto wählen Sie auf der Startseite im Abschnitt „Einstieg“."
+msgstr ""
+
 #: inc/class-globale-stile.php:91
 msgid "Die Gestaltungsdaten konnten nicht geladen werden."
 msgstr ""
@@ -50,221 +66,249 @@ msgstr ""
 msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor."
 msgstr ""
 
-#: inc/class-textkarte.php:59
+#: inc/class-textkarte.php:60
 msgid "Weiß"
 msgstr ""
 
-#: inc/class-textkarte.php:60
+#: inc/class-textkarte.php:61
 msgid "Helle Karte mit Schatten, die das Foto leicht überlappt."
 msgstr ""
 
-#: inc/class-textkarte.php:63
-msgid "Farbig"
-msgstr ""
-
 #: inc/class-textkarte.php:64
-msgid "Wie „Weiß“, aber in der Farbe „Textkarte im Einstieg“."
+msgid "Eigene Farben"
 msgstr ""
 
-#: inc/class-textkarte.php:67
-msgid "Transparent"
+#: inc/class-textkarte.php:65
+msgid "Hintergrundfarbe, Schriftfarbe und Deckkraft der Karte frei wählbar – bis ganz durchsichtig. Die Lesbarkeit wird unten geprüft."
 msgstr ""
 
 #: inc/class-textkarte.php:68
+msgid "Transparent"
+msgstr ""
+
+#: inc/class-textkarte.php:69
 msgid "Ohne Kartenfläche. Text und Foto stehen nebeneinander, damit der Text nie auf dem Foto liegt. Die Schriftfarben werden für ausreichenden Kontrast dunkler."
 msgstr ""
 
-#: inc/class-textkarte.php:71
+#: inc/class-textkarte.php:72
 msgid "Im Bild"
 msgstr ""
 
-#: inc/class-textkarte.php:72
+#: inc/class-textkarte.php:73
 msgid "Der Text liegt unten im Foto auf einem dunklen, halbtransparenten Feld in weißer Schrift – auf jedem Foto gut lesbar. Am besten mit einem Foto über die volle Breite (Klar Panorama, Hell)."
 msgstr ""
 
-#: inc/class-textkarte.php:209
+#: inc/class-textkarte.php:287
 msgid "Überschrift"
 msgstr ""
 
-#: inc/class-textkarte.php:210
+#: inc/class-textkarte.php:288
 msgid "Fließtext"
 msgstr ""
 
-#: inc/class-textkarte.php:211
+#: inc/class-textkarte.php:289
 msgid "Dachzeile und Umriss-Schaltfläche"
 msgstr ""
 
-#: inc/design-seite.php:23
 #: inc/design-seite.php:24
-#: inc/design-seite.php:96
+#: inc/design-seite.php:25
+#: inc/design-seite.php:100
 msgid "Design & Farben"
 msgstr ""
 
 #. translators: %s: Farbwert
-#: inc/design-seite.php:58
+#: inc/design-seite.php:59
 #, php-format
 msgid "Vorlage: %s"
 msgstr ""
 
-#: inc/design-seite.php:60
+#: inc/design-seite.php:61
 msgid "angepasst"
 msgstr ""
 
-#: inc/design-seite.php:99
+#: inc/design-seite.php:103
 msgid "Die Gestaltung wurde gespeichert."
 msgstr ""
 
 #. translators: %s: Name des Designs
-#: inc/design-seite.php:104
+#: inc/design-seite.php:108
 #, php-format
 msgid "Das Design „%s“ ist jetzt aktiv. Inhalte wurden nicht verändert."
 msgstr ""
 
-#: inc/design-seite.php:109
+#: inc/design-seite.php:113
 msgid "Nicht gespeichert:"
 msgstr ""
 
-#: inc/design-seite.php:110
+#: inc/design-seite.php:114
 msgid "Die Gestaltung wurde inzwischen an anderer Stelle geändert, zum Beispiel im Website-Editor. Damit nichts unbemerkt überschrieben wird, prüfen Sie bitte den aktuellen Stand und speichern Sie erneut."
 msgstr ""
 
-#: inc/design-seite.php:113
+#: inc/design-seite.php:117
 msgid "Ihre Eingabe"
 msgstr ""
 
-#: inc/design-seite.php:113
+#: inc/design-seite.php:117
 msgid "Aktueller Stand"
 msgstr ""
 
-#: inc/design-seite.php:115
-#: inc/design-seite.php:154
+#: inc/design-seite.php:119
+#: inc/design-seite.php:161
 msgid "Design"
 msgstr ""
 
-#: inc/design-seite.php:116
-#: inc/design-seite.php:221
-#: inc/design-seite.php:224
+#: inc/design-seite.php:120
+#: inc/design-seite.php:245
+#: inc/design-seite.php:248
 msgid "Textkarte"
 msgstr ""
 
-#: inc/design-seite.php:117
-#: inc/design-seite.php:239
+#: inc/design-seite.php:121
+#: inc/design-seite.php:263
 msgid "Farbe der Karte"
 msgstr ""
 
-#: inc/design-seite.php:125
+#: inc/design-seite.php:122
+#: inc/design-seite.php:270
+msgid "Schriftfarbe der Karte"
+msgstr ""
+
+#: inc/design-seite.php:123
+#: inc/design-seite.php:277
+msgid "Deckkraft der Karte"
+msgstr ""
+
+#: inc/design-seite.php:124
+#: inc/design-seite.php:228
+#: inc/design-seite.php:231
+msgid "Hintergrund des Einstiegs"
+msgstr ""
+
+#: inc/design-seite.php:132
 msgid "Das Formular zeigt unten Ihre Eingabe. Speichern übernimmt sie; Neu laden verwirft sie."
 msgstr ""
 
-#: inc/design-seite.php:126
+#: inc/design-seite.php:133
 msgid "Aktuellen Stand neu laden"
 msgstr ""
 
-#: inc/design-seite.php:130
+#: inc/design-seite.php:137
 msgid "Die Gestaltung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
 msgstr ""
 
-#: inc/design-seite.php:133
+#: inc/design-seite.php:140
 msgid "Diese Einstellungen gelten für die ganze Website. Sie werden an derselben Stelle gespeichert wie die Stile im Website-Editor; Seiteninhalte werden nicht verändert."
 msgstr ""
 
 #. translators: 1: Datum und Uhrzeit, 2: Name
-#: inc/design-seite.php:139
+#: inc/design-seite.php:146
 #, php-format
 msgid "Zuletzt geändert am %1$s von %2$s."
 msgstr ""
 
 #. translators: %s: Datum und Uhrzeit
-#: inc/design-seite.php:142
+#: inc/design-seite.php:149
 #, php-format
 msgid "Zuletzt geändert am %s."
 msgstr ""
 
-#: inc/design-seite.php:155
+#: inc/design-seite.php:162
 msgid "Das Design bestimmt Farben, Schriften und die Anordnung von Bildern und Text. Beim Wechsel bleiben alle Inhalte unverändert. Ihre angepassten Farben des bisherigen Designs werden gemerkt."
 msgstr ""
 
-#: inc/design-seite.php:157
+#: inc/design-seite.php:164
 msgid "Design wählen"
 msgstr ""
 
-#: inc/design-seite.php:164
+#: inc/design-seite.php:171
 msgid "aktiv"
 msgstr ""
 
 #. translators: %d: Anzahl Farben
-#: inc/design-seite.php:173
+#: inc/design-seite.php:180
 #, php-format
 msgid "Gespeichert: %d angepasste Farbe."
 msgid_plural "Gespeichert: %d angepasste Farben."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/design-seite.php:182
+#: inc/design-seite.php:189
 msgid "Meine gespeicherten Farben für dieses Design verwenden (falls vorhanden)"
 msgstr ""
 
-#: inc/design-seite.php:186
+#: inc/design-seite.php:193
 msgid "Wählen Sie ein anderes Design, wird beim Speichern nur das Design gewechselt. Farben und Textkarte können Sie danach anpassen."
 msgstr ""
 
-#: inc/design-seite.php:189
+#: inc/design-seite.php:196
 msgid "Farben"
 msgstr ""
 
-#: inc/design-seite.php:190
+#: inc/design-seite.php:197
 msgid "Die wichtigsten Farben des aktiven Designs. Alle Farben finden Sie auch im Website-Editor unter Stile → Farben → Palette."
 msgstr ""
 
-#: inc/design-seite.php:200
+#: inc/design-seite.php:207
 msgid "Bitte prüfen Sie die Lesbarkeit:"
 msgstr ""
 
-#: inc/design-seite.php:209
+#: inc/design-seite.php:216
 msgid "Vorlagenfarben wiederherstellen"
 msgstr ""
 
-#: inc/design-seite.php:211
+#: inc/design-seite.php:218
 msgid "Gespeicherte Farben wiederherstellen"
 msgstr ""
 
-#: inc/design-seite.php:215
+#: inc/design-seite.php:222
 msgid "Für dieses Design sind Farben gespeichert, die Sie früher angepasst hatten (zum Beispiel vor einem Designwechsel im Website-Editor)."
 msgstr ""
 
-#: inc/design-seite.php:218
+#: inc/design-seite.php:225
 msgid "Einstieg auf der Startseite"
 msgstr ""
 
-#: inc/design-seite.php:235
-msgid "Jedes Design bringt eine eigene Voreinstellung mit (Klar: Weiß, Hell und Warm: Transparent)."
+#: inc/design-seite.php:259
+msgid "Jedes Design bringt eine eigene Voreinstellung mit (Klar, Klar Panorama und Klar Schlicht: Weiß, Hell und Warm: Transparent)."
 msgstr ""
 
-#: inc/design-seite.php:242
-msgid "Wird bei der Variante „Farbig“ verwendet. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“)."
+#: inc/design-seite.php:266
+msgid "Hintergrundfarbe bei der Variante „Eigene Farben“. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“)."
 msgstr ""
 
-#: inc/design-seite.php:246
+#: inc/design-seite.php:273
+msgid "Überschrift, Text und Dachzeile der Karte bei der Variante „Eigene Farben“."
+msgstr ""
+
+#: inc/design-seite.php:280
+msgid "100 % = volle Kartenfarbe, 0 % = durchsichtig (nur Text). Bei der Variante „Eigene Farben“. Liegt die Karte auf einem Foto, warnt die Lesbarkeitsprüfung, sobald der Text nicht auf jedem Foto lesbar wäre."
+msgstr ""
+
+#: inc/design-seite.php:284
 msgid "Lesbarkeit"
 msgstr ""
 
-#: inc/design-seite.php:254
+#: inc/design-seite.php:292
 msgid "Änderungen speichern"
 msgstr ""
 
-#: inc/design-seite.php:274
+#: inc/design-seite.php:308
+msgid "Die Karte liegt ganz oder teilweise auf dem Foto. Geprüft wird deshalb der ungünstigste Fall: ein sehr heller und ein sehr dunkler Bildbereich."
+msgstr ""
+
+#: inc/design-seite.php:317
 msgid "gut lesbar"
 msgstr ""
 
-#: inc/design-seite.php:274
+#: inc/design-seite.php:317
 msgid "zu wenig Kontrast (mindestens 4,5 : 1)"
 msgstr ""
 
-#: inc/design-seite.php:278
+#: inc/design-seite.php:321
 msgid "Die Werte beziehen sich auf die angezeigte Auswahl und werden nach dem Speichern aktualisiert."
 msgstr ""
 
-#: inc/design-seite.php:286
+#: inc/design-seite.php:329
 msgid "Sie dürfen die Gestaltung nicht ändern."
 msgstr ""
 
@@ -554,19 +598,24 @@ msgctxt "Pattern title"
 msgid "Fußbereich"
 msgstr ""
 
-#: patterns/fussbereich.php:28
+#: patterns/fussbereich.php:30
 msgctxt "Überschrift im Fußbereich"
 msgid "Kontakt"
 msgstr ""
 
-#: patterns/fussbereich.php:41
+#: patterns/fussbereich.php:43
 msgctxt "Link im Fußbereich"
 msgid "Anfrageformular"
 msgstr ""
 
-#: patterns/fussbereich.php:48
+#: patterns/fussbereich.php:50
 msgctxt "Überschrift im Fußbereich"
 msgid "Rechtliches"
+msgstr ""
+
+#: patterns/fussbereich.php:66
+msgctxt "Link im Fußbereich"
+msgid "Anmeldung für das Praxisteam"
 msgstr ""
 
 #: patterns/galerie-ausschnitt.php:3
@@ -1081,7 +1130,14 @@ msgstr ""
 #: styles/hell.json
 #: styles/warm.json
 msgctxt "Color name"
-msgid "Textkarte im Einstieg (Variante „Farbig“)"
+msgid "Textkarte im Einstieg (Variante „Eigene Farben“)"
+msgstr ""
+
+#: theme.json
+#: styles/hell.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Schrift der Textkarte (Variante „Eigene Farben“)"
 msgstr ""
 
 #: theme.json
@@ -1144,31 +1200,37 @@ msgid "Überschriften (Inter)"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Klein"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Normal"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Mittel"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Groß"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Sehr groß"
 msgstr ""
 
 #: theme.json
+#: styles/klar-schlicht.json
 msgctxt "Font size name"
 msgid "Riesig"
 msgstr ""

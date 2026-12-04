@@ -43,6 +43,7 @@ final class Textkarte {
 		'text-schatten',
 		'text-fokus',
 		'text-akzent-hover',
+		'textkarte-deckkraft',
 	);
 
 	/** Mindestkontrast für Text (WCAG 2.2 AA, normale Schriftgröße). */
@@ -60,8 +61,8 @@ final class Textkarte {
 				'beschreibung' => __( 'Helle Karte mit Schatten, die das Foto leicht überlappt.', 'hundegesundheit' ),
 			),
 			self::FARBIG      => array(
-				'titel'        => __( 'Farbig', 'hundegesundheit' ),
-				'beschreibung' => __( 'Wie „Weiß“, aber in der Farbe „Textkarte im Einstieg“.', 'hundegesundheit' ),
+				'titel'        => __( 'Eigene Farben', 'hundegesundheit' ),
+				'beschreibung' => __( 'Hintergrundfarbe, Schriftfarbe und Deckkraft der Karte frei wählbar – bis ganz durchsichtig. Die Lesbarkeit wird unten geprüft.', 'hundegesundheit' ),
 			),
 			self::TRANSPARENT => array(
 				'titel'        => __( 'Transparent', 'hundegesundheit' ),
@@ -77,10 +78,11 @@ final class Textkarte {
 	/**
 	 * Token-Werte je Variante.
 	 *
-	 * @param string $variante Variante.
+	 * @param string $variante  Variante.
+	 * @param int    $deckkraft Deckkraft der Karte in Prozent (nur „Eigene Farben“).
 	 * @return array<string, string>
 	 */
-	public static function tokens( string $variante ): array {
+	public static function tokens( string $variante, int $deckkraft = 100 ): array {
 		$farbe = static fn( string $slug ): string => 'var(--wp--preset--color--' . $slug . ')';
 		$basis = array(
 			'textkarte'         => $variante,
@@ -91,9 +93,17 @@ final class Textkarte {
 			'text-akzent'       => $farbe( 'primaer' ),
 		);
 		if ( self::FARBIG === $variante ) {
-			$basis['text-hintergrund'] = $farbe( 'textkarte' );
-			// Etwas dunkleres Petrol: genügend Kontrast auch auf kräftigeren Kartenfarben.
-			$basis['text-akzent'] = $farbe( 'primaer-hover' );
+			$deckkraft = max( 0, min( 100, $deckkraft ) );
+			// Schriftfarbe der Karte; ältere gespeicherte Paletten ohne diesen Eintrag nutzen die Überschriftfarbe.
+			$schrift                      = 'var(--wp--preset--color--textkarte-text, ' . $farbe( 'ueberschrift' ) . ')';
+			$basis['text-hintergrund']    = $deckkraft >= 100 ? $farbe( 'textkarte' ) : 'color-mix(in srgb, ' . $farbe( 'textkarte' ) . ' ' . $deckkraft . '%, transparent)';
+			$basis['text-ueberschrift']   = $schrift;
+			$basis['text-fliesstext']     = $schrift;
+			$basis['text-akzent']         = $schrift;
+			$basis['textkarte-deckkraft'] = (string) $deckkraft;
+			if ( $deckkraft < 100 ) {
+				$basis['text-schatten'] = 'none';
+			}
 		}
 		if ( self::IM_BILD === $variante ) {
 			$feld  = 'color-mix(in srgb, ' . $farbe( 'flaeche-kontrast' ) . ' ' . self::FELD_DECKKRAFT . '%, transparent)';
@@ -131,20 +141,37 @@ final class Textkarte {
 	}
 
 	/**
+	 * Deckkraft der Karte („Eigene Farben“) in Prozent.
+	 */
+	public static function deckkraft(): int {
+		$wert = wp_get_global_settings( array( 'custom', 'layout', 'hero', 'textkarte-deckkraft' ) );
+		return is_numeric( $wert ) ? max( 0, min( 100, (int) $wert ) ) : 100;
+	}
+
+	/**
+	 * Schriftfarbe der Karte („Eigene Farben“).
+	 */
+	public static function schriftfarbe(): string {
+		$farbe = Globale_Stile::farbe( 'textkarte-text' );
+		return '' !== $farbe ? $farbe : Globale_Stile::farbe( 'ueberschrift' );
+	}
+
+	/**
 	 * Aktuell wirksame Variante.
 	 */
 	public static function aktuell(): string {
-		$wert = (string) wp_get_global_settings( array( 'custom', 'layout', 'hero', 'textkarte' ) );
-		return array_key_exists( $wert, self::varianten() ) ? $wert : self::WEISS;
+		$wert = wp_get_global_settings( array( 'custom', 'layout', 'hero', 'textkarte' ) );
+		return is_string( $wert ) && array_key_exists( $wert, self::varianten() ) ? $wert : self::WEISS;
 	}
 
 	/**
 	 * Variante in Global-Styles-Daten eintragen.
 	 *
-	 * @param array<string, mixed> $daten    Daten (wird verändert).
-	 * @param string               $variante Variante.
+	 * @param array<string, mixed> $daten     Daten (wird verändert).
+	 * @param string               $variante  Variante.
+	 * @param int                  $deckkraft Deckkraft der Karte in Prozent (nur „Eigene Farben“).
 	 */
-	public static function eintragen( array &$daten, string $variante ): void {
+	public static function eintragen( array &$daten, string $variante, int $deckkraft = 100 ): void {
 		// Layoutwerte, die „Im Bild“ überschreibt, zuerst auf die Werte des aktiven Designs zurücksetzen.
 		$design = self::design_werte( Farbgedaechtnis::design_von( $daten ) );
 		foreach ( self::LAYOUT_SCHLUESSEL as $schluessel ) {
@@ -154,7 +181,7 @@ final class Textkarte {
 				unset( $daten['settings']['custom']['layout']['hero'][ $schluessel ] );
 			}
 		}
-		foreach ( self::tokens( $variante ) as $schluessel => $wert ) {
+		foreach ( self::tokens( $variante, $deckkraft ) as $schluessel => $wert ) {
 			$daten['settings']['custom']['layout']['hero'][ $schluessel ] = $wert;
 		}
 	}
@@ -165,7 +192,7 @@ final class Textkarte {
 	 * @param string $design Design.
 	 * @return array<string, string>
 	 */
-	private static function design_werte( string $design ): array {
+	public static function design_werte( string $design ): array {
 		foreach ( \WP_Theme_JSON_Resolver::get_style_variations() as $variation ) {
 			if ( ( $variation['settings']['custom']['design'] ?? '' ) === $design ) {
 				return (array) ( $variation['settings']['custom']['layout']['hero'] ?? array() );
@@ -188,27 +215,98 @@ final class Textkarte {
 	}
 
 	/**
-	 * Kontraste der Variante: Untergrund gegen Überschrift, Fließtext und Akzent.
+	 * Zwei Hex-Farben mischen.
 	 *
-	 * @param string $variante       Variante.
-	 * @param string $karten_farbe   Optional abweichende Farbe der Karte (Variante „Farbig“).
+	 * @param string $oben   Farbe oben (#rrggbb).
+	 * @param string $unten  Farbe darunter (#rrggbb).
+	 * @param int    $anteil Deckkraft der oberen Farbe in Prozent.
+	 */
+	public static function mischen( string $oben, string $unten, int $anteil ): string {
+		$a = ltrim( $oben, '#' );
+		$b = ltrim( $unten, '#' );
+		// Ergebnis immer mit #, auch wenn eine Eingabe ohne # kam.
+		if ( ! preg_match( '/^[0-9a-f]{6}$/i', $a ) || ! preg_match( '/^[0-9a-f]{6}$/i', $b ) ) {
+			return $oben;
+		}
+		$f     = max( 0, min( 100, $anteil ) ) / 100;
+		$kanal = static fn( int $i ): string => sprintf( '%02x', (int) round( $f * hexdec( substr( $a, $i, 2 ) ) + ( 1 - $f ) * hexdec( substr( $b, $i, 2 ) ) ) );
+		return '#' . $kanal( 0 ) . $kanal( 2 ) . $kanal( 4 );
+	}
+
+	/**
+	 * Liegt die Karte (ganz oder teilweise) auf einem Foto? Dann ist der Untergrund unbekannt.
+	 *
+	 * @param string $variante Variante.
+	 */
+	public static function liegt_auf_foto( string $variante ): bool {
+		if ( Einstieg_Hintergrund::FOTO === Einstieg_Hintergrund::aktuell() ) {
+			return true;
+		}
+		if ( self::TRANSPARENT === $variante ) {
+			return false;
+		}
+		$hero = (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
+		if ( 'none' === ( $hero['bild-anzeige'] ?? 'flex' ) ) {
+			return false;
+		}
+		$null = static fn( $wert ): bool => in_array( trim( (string) $wert ), array( '', '0', '0px', '0rem' ), true );
+		return ! $null( $hero['ueberlappung'] ?? '0' ) || ! $null( $hero['mobil-ueberlappung'] ?? '0' ) || ! $null( $hero['text-ueberlappung-oben'] ?? '0' );
+	}
+
+	/**
+	 * Mögliche Untergründe unter der Karte: bei einem Foto die Extreme Weiß und Schwarz,
+	 * sonst die Farben der Einstiegsfläche des Designs (bei Verläufen alle beteiligten Farben).
+	 *
+	 * @param string $variante Variante.
+	 * @return string[]
+	 */
+	public static function untergruende( string $variante ): array {
+		if ( self::liegt_auf_foto( $variante ) ) {
+			// Hellster und dunkelster möglicher Bildbereich (Rechenwerte, keine Gestaltungsfarben).
+			return array( 'ffffff', '000000' );
+		}
+		$flaeche = wp_get_global_settings( array( 'custom', 'layout', 'hero', 'flaeche' ) );
+		$flaeche = is_string( $flaeche ) ? $flaeche : '';
+		preg_match_all( '/--wp--preset--color--([a-z0-9-]+)/', $flaeche, $treffer );
+		$farben = array_filter( array_map( array( Globale_Stile::class, 'farbe' ), array_unique( $treffer[1] ) ) );
+		return $farben ? array_values( $farben ) : array( Globale_Stile::farbe( 'hintergrund' ) );
+	}
+
+	/**
+	 * Kontraste der Variante: Untergrund gegen Überschrift, Fließtext und Akzent (jeweils der ungünstigste Fall).
+	 *
+	 * @param string $variante     Variante.
+	 * @param string $karten_farbe Optional abweichende Farbe der Karte („Eigene Farben“).
+	 * @param string $text_farbe   Optional abweichende Schriftfarbe („Eigene Farben“).
+	 * @param int    $deckkraft    Deckkraft der Karte in Prozent („Eigene Farben“).
 	 * @return array<string, float>  Bezeichnung => Kontrastverhältnis.
 	 */
-	public static function kontraste( string $variante, string $karten_farbe = '' ): array {
-		$tokens = self::tokens( $variante );
-		if ( self::IM_BILD === $variante ) {
-			$untergrund = self::feld_untergrund();
-		} elseif ( self::TRANSPARENT === $variante ) {
-			$untergrund = Globale_Stile::farbe_aus_token( (string) wp_get_global_settings( array( 'custom', 'layout', 'hero', 'flaeche' ) ) );
-		} elseif ( self::FARBIG === $variante && '' !== $karten_farbe ) {
-			$untergrund = $karten_farbe;
-		} else {
-			$untergrund = Globale_Stile::farbe_aus_token( $tokens['text-hintergrund'] );
-		}
-		return array(
-			__( 'Überschrift', 'hundegesundheit' ) => Globale_Stile::kontrast( $untergrund, Globale_Stile::farbe_aus_token( $tokens['text-ueberschrift'] ) ),
-			__( 'Fließtext', 'hundegesundheit' )   => Globale_Stile::kontrast( $untergrund, Globale_Stile::farbe_aus_token( $tokens['text-fliesstext'] ) ),
-			__( 'Dachzeile und Umriss-Schaltfläche', 'hundegesundheit' ) => Globale_Stile::kontrast( $untergrund, Globale_Stile::farbe_aus_token( $tokens['text-akzent'] ) ),
+	public static function kontraste( string $variante, string $karten_farbe = '', string $text_farbe = '', int $deckkraft = 100 ): array {
+		$tokens = self::tokens( $variante, $deckkraft );
+		$texte  = array(
+			__( 'Überschrift', 'hundegesundheit' ) => Globale_Stile::farbe_aus_token( $tokens['text-ueberschrift'] ),
+			__( 'Fließtext', 'hundegesundheit' )   => Globale_Stile::farbe_aus_token( $tokens['text-fliesstext'] ),
+			__( 'Dachzeile und Umriss-Schaltfläche', 'hundegesundheit' ) => Globale_Stile::farbe_aus_token( $tokens['text-akzent'] ),
 		);
+		if ( self::IM_BILD === $variante ) {
+			$untergruende = array( self::feld_untergrund() );
+		} elseif ( self::TRANSPARENT === $variante ) {
+			$untergruende = self::untergruende( $variante );
+		} elseif ( self::FARBIG === $variante ) {
+			$karte        = '' !== $karten_farbe ? $karten_farbe : Globale_Stile::farbe( 'textkarte' );
+			$text         = '' !== $text_farbe ? $text_farbe : self::schriftfarbe();
+			$texte        = array_fill_keys( array_keys( $texte ), $text );
+			$untergruende = $deckkraft >= 100
+				? array( $karte )
+				: array_map( static fn( string $darunter ): string => self::mischen( $karte, $darunter, $deckkraft ), self::untergruende( $variante ) );
+		} else {
+			$untergruende = array( Globale_Stile::farbe_aus_token( $tokens['text-hintergrund'] ) );
+		}
+		$ergebnis = array();
+		foreach ( $texte as $bezeichnung => $farbe ) {
+			$werte                    = array_map( static fn( string $u ): float => Globale_Stile::kontrast( $u, $farbe ), $untergruende );
+			$ergebnis[ $bezeichnung ] = $werte ? min( $werte ) : 0.0;
+		}
+		return $ergebnis;
 	}
 }

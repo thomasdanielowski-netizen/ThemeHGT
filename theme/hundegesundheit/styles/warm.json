@@ -73,8 +73,13 @@
         },
         {
           "slug": "textkarte",
-          "name": "Textkarte im Einstieg (Variante „Farbig“)",
+          "name": "Textkarte im Einstieg (Variante „Eigene Farben“)",
           "color": "#F6EEE2"
+        },
+        {
+          "slug": "textkarte-text",
+          "name": "Schrift der Textkarte (Variante „Eigene Farben“)",
+          "color": "#33302A"
         },
         {
           "slug": "rahmen",

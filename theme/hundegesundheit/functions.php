@@ -18,6 +18,7 @@ require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/render-schutz.php';
 require_once __DIR__ . '/inc/class-globale-stile.php';
 require_once __DIR__ . '/inc/class-textkarte.php';
+require_once __DIR__ . '/inc/class-einstieg-hintergrund.php';
 require_once __DIR__ . '/inc/class-farbgedaechtnis.php';
 require_once __DIR__ . '/inc/schnittstelle.php';
 

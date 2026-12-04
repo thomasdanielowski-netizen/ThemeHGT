@@ -8,6 +8,8 @@
  *
  * Name und Untertitel, Kontakt (aus den Plugin-Einstellungen), Menü „Rechtliches“
  * (Kurzname „rechtliches“) und Urheberrechtshinweis mit aktuellem Jahr.
+ * Einzeilige Fassung (z. B. Design „Klar Schlicht“): Tokens fuss.* blenden die Spalten aus und die
+ * Zeile mit rechtlichen Links und Anmeldung ein.
  * Spalten ohne Link (z. B. keine Kontaktdaten hinterlegt) entfallen vollständig.
  *
  * @package Hundegesundheit\Theme
@@ -55,6 +57,14 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"align":"wide","className":"hgt-fuss-unten","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide hgt-fuss-unten"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"hgt/copyright"}}}} -->
 <p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"hgt-fuss-zeile-links","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group hgt-fuss-zeile-links"><!-- wp:navigation {<?php echo hgt_menue_ref_attribut( 'rechtliches' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- nur Ziffern aus absint. ?>"className":"hgt-nav-rechtliches","overlayMenu":"never","layout":{"type":"flex","orientation":"horizontal","flexWrap":"wrap"}} /-->
+
+<!-- wp:paragraph {"className":"hgt-fuss-anmeldung"} -->
+<p class="hgt-fuss-anmeldung"><a href="<?php echo esc_url( wp_login_url() ); ?>"><?php echo esc_html_x( 'Anmeldung für das Praxisteam', 'Link im Fußbereich', 'hundegesundheit' ); ?></a></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
