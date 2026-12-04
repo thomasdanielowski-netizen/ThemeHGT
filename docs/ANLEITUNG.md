@@ -100,6 +100,8 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
   helle Fassung für dunkle Fotos). Position waagerecht und senkrecht per Regler (0 % = links bzw. oben, 100 % =
   rechts bzw. unten), Breite in Pixeln, für das Handy eine eigene, kleinere Breite. Die Textkarte liegt immer über
   dem Logo; der Name im Kopfbereich bleibt. Beim Designwechsel bleibt das Logo erhalten.
+  Die **Vorschau** darunter zeigt den Einstieg der Startseite (umschaltbar Desktop/Handy) und übernimmt jede
+  Änderung an Bild, Position und Größe sofort – gespeichert wird erst mit „Änderungen speichern“.
 - **Textkarte im Einstieg:** Weiß, **Eigene Farben**, Transparent oder **Im Bild**.
   - **Eigene Farben:** Hintergrundfarbe, Schriftfarbe und Deckkraft (100 % bis 0 % = durchsichtig) frei wählbar.
     Die Lesbarkeitsprüfung rechnet mit dem, was unter der Karte liegt; liegt die Karte auf einem Foto, mit dem

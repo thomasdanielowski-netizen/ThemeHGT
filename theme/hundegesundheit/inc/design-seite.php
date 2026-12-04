@@ -268,12 +268,12 @@ function hgt_design_seite(): void {
 						<input type="hidden" name="logo_an_gesendet" value="1">
 						<p><label><input type="checkbox" name="logo_an" value="1" <?php checked( (bool) $logo['an'] ); ?> aria-describedby="hgt-logo-hinweis"> <?php esc_html_e( 'Logo auf dem Hintergrund des Einstiegs anzeigen', 'hundegesundheit' ); ?></label></p>
 						<p class="description" id="hgt-logo-hinweis"><?php esc_html_e( 'Auf der Fläche des Designs ebenso wie auf einem Foto. Die Textkarte liegt immer darüber. Der Name der Website im Kopfbereich bleibt unverändert.', 'hundegesundheit' ); ?></p>
-						<input type="hidden" name="logo_id" value="<?php echo esc_attr( (string) $logo_id ); ?>">
+						<input type="hidden" name="logo_id" value="<?php echo esc_attr( (string) $logo_id ); ?>" data-hgt-logo-url="<?php echo esc_url( $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'full' ) : '' ); ?>">
 						<div data-hgt-logo-vorschau style="margin:0.5rem 0;max-width:240px;padding:0.5rem;border:1px dashed currentColor"><?php echo $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'style' => 'display:block;max-width:100%;height:auto' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress maskiert. ?></div>
 						<p>
 							<button type="button" class="button" data-hgt-logo-waehlen><?php esc_html_e( 'Bild wählen', 'hundegesundheit' ); ?></button>
 							<?php if ( Einstieg_Logo::website_logo() ) : ?>
-								<button type="button" class="button-link" data-hgt-logo-website="<?php echo esc_attr( (string) Einstieg_Logo::website_logo() ); ?>"><?php esc_html_e( 'Website-Logo verwenden', 'hundegesundheit' ); ?></button>
+								<button type="button" class="button-link" data-hgt-logo-website="<?php echo esc_attr( (string) Einstieg_Logo::website_logo() ); ?>" data-hgt-logo-website-url="<?php echo esc_url( (string) wp_get_attachment_image_url( Einstieg_Logo::website_logo(), 'full' ) ); ?>"><?php esc_html_e( 'Website-Logo verwenden', 'hundegesundheit' ); ?></button>
 							<?php endif; ?>
 						</p>
 						<p class="description"><?php esc_html_e( 'Voreinstellung ist das Logo der Website. Für dunkle Fotos eignet sich oft eine helle Fassung des Logos.', 'hundegesundheit' ); ?></p>
@@ -296,7 +296,31 @@ function hgt_design_seite(): void {
 							<label for="hgt-logo-breite-mobil"><?php esc_html_e( 'auf dem Handy', 'hundegesundheit' ); ?></label>
 							<input type="number" id="hgt-logo-breite-mobil" name="logo_breite_mobil" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $logo['breite_mobil'] ); ?>"> px
 						</p>
-						<p class="description"><?php esc_html_e( 'Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Wirkung ansehen: Website in einem zweiten Tab neu laden.', 'hundegesundheit' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt.', 'hundegesundheit' ); ?></p>
+						<div class="hgt-vorschau" data-hgt-vorschau>
+							<p class="hgt-vorschau__kopf">
+								<strong id="hgt-vorschau-titel"><?php esc_html_e( 'Vorschau', 'hundegesundheit' ); ?></strong>
+								<span role="group" aria-labelledby="hgt-vorschau-titel">
+									<button type="button" class="button button-small" data-hgt-ansicht="desktop" aria-pressed="true"><?php esc_html_e( 'Desktop', 'hundegesundheit' ); ?></button>
+									<button type="button" class="button button-small" data-hgt-ansicht="mobil" aria-pressed="false"><?php esc_html_e( 'Handy', 'hundegesundheit' ); ?></button>
+								</span>
+							</p>
+							<div class="hgt-vorschau__rahmen" data-hgt-ansicht-aktiv="desktop">
+								<iframe src="<?php echo esc_url( add_query_arg( 'hgt_vorschau', '1', home_url( '/' ) ) ); ?>" title="<?php esc_attr_e( 'Vorschau: Einstieg der Startseite mit Logo', 'hundegesundheit' ); ?>" tabindex="-1" loading="lazy"></iframe>
+							</div>
+							<p class="description"><?php esc_html_e( 'Zeigt den Einstieg der Startseite mit Ihren Logo-Einstellungen sofort – gespeichert wird erst mit „Änderungen speichern“. Die übrigen Einstellungen (Design, Textkarte, Hintergrund) erscheinen in der Vorschau nach dem Speichern.', 'hundegesundheit' ); ?></p>
+						</div>
+						<style>
+							.hgt-vorschau { margin-top: 1rem; max-width: 720px; }
+							.hgt-vorschau__kopf { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+							.hgt-vorschau__kopf [aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 0 0 1px currentColor; }
+							.hgt-vorschau__rahmen { position: relative; overflow: hidden; border: 1px solid currentColor; border-radius: 4px; }
+							.hgt-vorschau__rahmen iframe { position: absolute; top: 0; left: 0; border: 0; pointer-events: none; transform-origin: 0 0; }
+							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="desktop"] { width: 704px; max-width: 100%; aspect-ratio: 1280 / 800; }
+							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="desktop"] iframe { width: 1280px; height: 800px; transform: scale(0.55); }
+							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="mobil"] { width: 312px; aspect-ratio: 390 / 760; }
+							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="mobil"] iframe { width: 390px; height: 760px; transform: scale(0.8); }
+						</style>
 					</td>
 				</tr>
 				<tr>

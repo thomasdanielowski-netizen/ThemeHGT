@@ -305,6 +305,8 @@ test( 'Design & Farben: Foto als Hintergrund, eigene Kartenfarben und Deckkraft'
 
 test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim Designwechsel', async ( { page } ) => {
 	designSetzen( 'klar-schlicht' );
+	// Ausgangslage ohne Logo.
+	wpPhp( "$d = Hundegesundheit\\Theme\\Globale_Stile::daten(); Hundegesundheit\\Theme\\Einstieg_Logo::eintragen( $d, false, 0, 0, 0, 0, 0 ); Hundegesundheit\\Theme\\Globale_Stile::speichern( $d, Hundegesundheit\\Theme\\Globale_Stile::kennung() );" );
 	const bild = wpPhp( "echo (int) get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'posts_per_page' => 1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) )[0];" );
 	const logo = () => page.evaluate( () => {
 		const nach = getComputedStyle( document.querySelector( '.hgt-hero' ), '::after' );
@@ -314,10 +316,34 @@ test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim D
 		await anmelden( page );
 		await page.goto( BASIS + '/wp-admin/themes.php?page=hgt-design' );
 		await page.check( 'input[name="logo_an"]' );
-		await page.locator( 'input[name="logo_id"]' ).evaluate( ( e, id ) => ( e.value = id ), bild );
+		const bildUrl = wpPhp( `echo wp_get_attachment_image_url( ${ bild }, 'full' );` );
+		await page.locator( 'input[name="logo_id"]' ).evaluate( ( e, [ id, url ] ) => {
+			e.value = id;
+			e.dataset.hgtLogoUrl = url;
+		}, [ bild, bildUrl ] );
 		await page.locator( '#hgt-logo-x' ).fill( '85' );
 		await page.locator( '#hgt-logo-y' ).fill( '30' );
 		await expect( page.locator( '#hgt-logo-x-wert' ) ).toHaveText( '85 %' );
+
+		// Live-Vorschau: zeigt die Werte vor dem Speichern, ohne Werkzeugleiste.
+		const rahmen = page.frameLocator( '.hgt-vorschau__rahmen iframe' );
+		await rahmen.locator( '.hgt-hero' ).waitFor();
+		await page.locator( '#hgt-logo-y' ).fill( '31' );
+		await page.locator( '#hgt-logo-y' ).fill( '30' );
+		const vorschau = () => rahmen.locator( '.hgt-hero' ).evaluate( ( e ) => {
+			const s = getComputedStyle( e, '::after' );
+			return { bild: s.backgroundImage, lage: s.backgroundPosition, leiste: !! document.getElementById( 'wpadminbar' ) };
+		} );
+		let v = await vorschau();
+		expect( v.bild ).toMatch( /^url\(/ );
+		expect( v.lage ).toBe( '85% 30%' );
+		expect( v.leiste ).toBe( false );
+		await page.click( '[data-hgt-ansicht="mobil"]' );
+		await expect( page.locator( '[data-hgt-ansicht="mobil"]' ) ).toHaveAttribute( 'aria-pressed', 'true' );
+		await expect( page.locator( '.hgt-vorschau__rahmen' ) ).toHaveAttribute( 'data-hgt-ansicht-aktiv', 'mobil' );
+		await page.uncheck( 'input[name="logo_an"]' );
+		expect( ( await vorschau() ).bild ).toBe( 'none' );
+		await page.check( 'input[name="logo_an"]' );
 		await page.fill( '#hgt-logo-breite', '300' );
 		await page.fill( '#hgt-logo-breite-mobil', '100' );
 		await page.click( '#submit' );

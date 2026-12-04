@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T11:12:37+00:00\n"
+"POT-Creation-Date: 2026-12-04T12:01:51+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -158,23 +158,23 @@ msgid "Design"
 msgstr ""
 
 #: inc/design-seite.php:138
-#: inc/design-seite.php:303
-#: inc/design-seite.php:306
+#: inc/design-seite.php:327
+#: inc/design-seite.php:330
 msgid "Textkarte"
 msgstr ""
 
 #: inc/design-seite.php:139
-#: inc/design-seite.php:321
+#: inc/design-seite.php:345
 msgid "Farbe der Karte"
 msgstr ""
 
 #: inc/design-seite.php:140
-#: inc/design-seite.php:328
+#: inc/design-seite.php:352
 msgid "Schriftfarbe der Karte"
 msgstr ""
 
 #: inc/design-seite.php:141
-#: inc/design-seite.php:335
+#: inc/design-seite.php:359
 msgid "Deckkraft der Karte"
 msgstr ""
 
@@ -330,50 +330,70 @@ msgid "auf dem Handy"
 msgstr ""
 
 #: inc/design-seite.php:299
-msgid "Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Wirkung ansehen: Website in einem zweiten Tab neu laden."
+msgid "Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt."
 msgstr ""
 
-#: inc/design-seite.php:317
+#: inc/design-seite.php:302
+msgid "Vorschau"
+msgstr ""
+
+#: inc/design-seite.php:304
+msgid "Desktop"
+msgstr ""
+
+#: inc/design-seite.php:305
+msgid "Handy"
+msgstr ""
+
+#: inc/design-seite.php:309
+msgid "Vorschau: Einstieg der Startseite mit Logo"
+msgstr ""
+
+#: inc/design-seite.php:311
+msgid "Zeigt den Einstieg der Startseite mit Ihren Logo-Einstellungen sofort – gespeichert wird erst mit „Änderungen speichern“. Die übrigen Einstellungen (Design, Textkarte, Hintergrund) erscheinen in der Vorschau nach dem Speichern."
+msgstr ""
+
+#: inc/design-seite.php:341
 msgid "Jedes Design bringt eine eigene Voreinstellung mit (Klar, Klar Panorama und Klar Schlicht: Weiß, Hell und Warm: Transparent)."
 msgstr ""
 
-#: inc/design-seite.php:324
+#: inc/design-seite.php:348
 msgid "Hintergrundfarbe bei der Variante „Eigene Farben“. Sie finden diese Farbe auch im Website-Editor unter Stile → Farben → Palette („Textkarte im Einstieg“)."
 msgstr ""
 
-#: inc/design-seite.php:331
+#: inc/design-seite.php:355
 msgid "Überschrift, Text und Dachzeile der Karte bei der Variante „Eigene Farben“."
 msgstr ""
 
-#: inc/design-seite.php:338
+#: inc/design-seite.php:362
 msgid "100 % = volle Kartenfarbe, 0 % = durchsichtig (nur Text). Bei der Variante „Eigene Farben“. Liegt die Karte auf einem Foto, warnt die Lesbarkeitsprüfung, sobald der Text nicht auf jedem Foto lesbar wäre."
 msgstr ""
 
-#: inc/design-seite.php:342
+#: inc/design-seite.php:366
 msgid "Lesbarkeit"
 msgstr ""
 
-#: inc/design-seite.php:350
+#: inc/design-seite.php:374
 msgid "Änderungen speichern"
 msgstr ""
 
-#: inc/design-seite.php:366
+#: inc/design-seite.php:390
 msgid "Die Karte liegt ganz oder teilweise auf dem Foto. Geprüft wird deshalb der ungünstigste Fall: ein sehr heller und ein sehr dunkler Bildbereich."
 msgstr ""
 
-#: inc/design-seite.php:375
+#: inc/design-seite.php:399
 msgid "gut lesbar"
 msgstr ""
 
-#: inc/design-seite.php:375
+#: inc/design-seite.php:399
 msgid "zu wenig Kontrast (mindestens 4,5 : 1)"
 msgstr ""
 
-#: inc/design-seite.php:379
+#: inc/design-seite.php:403
 msgid "Die Werte beziehen sich auf die angezeigte Auswahl und werden nach dem Speichern aktualisiert."
 msgstr ""
 
-#: inc/design-seite.php:387
+#: inc/design-seite.php:411
 msgid "Sie dürfen die Gestaltung nicht ändern."
 msgstr ""
 

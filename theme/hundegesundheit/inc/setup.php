@@ -169,3 +169,15 @@ function hgt_seiten_mit_vorlage(): void {
 	}
 }
 add_action( 'init', 'hgt_seiten_mit_vorlage', 20 );
+
+/**
+ * Vorschau unter „Design & Farben“ (eingebettete Startseite): ohne Werkzeugleiste, nicht im Suchindex.
+ */
+function hgt_vorschau_modus(): void {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Darstellung für Berechtigte.
+	if ( isset( $_GET['hgt_vorschau'] ) && current_user_can( 'edit_theme_options' ) ) {
+		add_filter( 'show_admin_bar', '__return_false' );
+		add_filter( 'wp_robots', 'wp_robots_no_robots' );
+	}
+}
+add_action( 'init', 'hgt_vorschau_modus' );
