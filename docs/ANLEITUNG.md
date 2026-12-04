@@ -98,9 +98,12 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 - **Logo im Einstieg:** zeigt ein Logo auf dem Hintergrund des Einstiegs – auf der Fläche ebenso wie auf einem
   Foto. Voreinstellung ist das Logo der Website; über „Bild wählen“ lässt sich ein anderes Bild nehmen (z. B. eine
   helle Fassung für dunkle Fotos). Position waagerecht und senkrecht per Regler (0 % = links bzw. oben, 100 % =
-  rechts bzw. unten), Breite in Pixeln, für das Handy eine eigene, kleinere Breite. Die Textkarte liegt immer über
+  rechts bzw. unten) und Breite in Pixeln – getrennt für **Desktop** (ab 900 px Fensterbreite) und **Handy/Tablet
+  hochkant** (unter 900 px). Die Position bezieht sich auf den Inhaltsbereich; auf anderen Bildschirmbreiten rückt
+  das Logo deshalb etwas mit. Die Textkarte liegt immer über
   dem Logo; der Name im Kopfbereich bleibt. Beim Designwechsel bleibt das Logo erhalten.
-  Die **Vorschau** darunter zeigt den Einstieg der Startseite (umschaltbar Desktop/Handy) und übernimmt jede
+  Die **Vorschau** darunter zeigt den Einstieg der Startseite – in der Breite Ihres Browserfensters („Ihr
+  Bildschirm“, wie Sie die Website sehen), als Laptop (1280 px) oder als Handy (390 px) – und übernimmt jede
   Änderung an Bild, Position und Größe sofort – gespeichert wird erst mit „Änderungen speichern“.
 - **Textkarte im Einstieg:** Weiß, **Eigene Farben**, Transparent oder **Im Bild**.
   - **Eigene Farben:** Hintergrundfarbe, Schriftfarbe und Deckkraft (100 % bis 0 % = durchsichtig) frei wählbar.

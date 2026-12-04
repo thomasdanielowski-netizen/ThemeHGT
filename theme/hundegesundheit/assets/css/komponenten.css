@@ -323,12 +323,14 @@ main.wp-block-group {
 	pointer-events: none;
 	background-image: var(--wp--custom--layout--hero--logo-bild, none);
 	background-repeat: no-repeat;
-	background-position: var(--wp--custom--layout--hero--logo-x, 100%) var(--wp--custom--layout--hero--logo-y, 0%);
+	/* Unter 900 px: eigene Position und Breite für Handy und Tablet hochkant. */
+	background-position: var(--wp--custom--layout--hero--logo-x-mobil, var(--wp--custom--layout--hero--logo-x, 100%)) var(--wp--custom--layout--hero--logo-y-mobil, var(--wp--custom--layout--hero--logo-y, 0%));
 	background-size: min(100%, var(--wp--custom--layout--hero--logo-breite-mobil, 120px)) auto;
 }
 
 @media (min-width: 900px) {
 	.hgt-hero::after {
+		background-position: var(--wp--custom--layout--hero--logo-x, 100%) var(--wp--custom--layout--hero--logo-y, 0%);
 		background-size: min(100%, var(--wp--custom--layout--hero--logo-breite, 220px)) auto;
 	}
 }

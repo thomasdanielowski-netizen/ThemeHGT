@@ -277,36 +277,46 @@ function hgt_design_seite(): void {
 							<?php endif; ?>
 						</p>
 						<p class="description"><?php esc_html_e( 'Voreinstellung ist das Logo der Website. Für dunkle Fotos eignet sich oft eine helle Fassung des Logos.', 'hundegesundheit' ); ?></p>
-						<p>
-							<label for="hgt-logo-x"><?php esc_html_e( 'Position waagerecht', 'hundegesundheit' ); ?></label><br>
-							<input type="range" id="hgt-logo-x" name="logo_x" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $logo['x'] ); ?>" aria-describedby="hgt-logo-x-wert" data-hgt-ausgabe="hgt-logo-x-wert">
-							<output id="hgt-logo-x-wert" for="hgt-logo-x"><?php echo esc_html( $logo['x'] . ' %' ); ?></output>
-							<span class="description"><?php esc_html_e( '(0 % = links, 100 % = rechts)', 'hundegesundheit' ); ?></span>
-						</p>
-						<p>
-							<label for="hgt-logo-y"><?php esc_html_e( 'Position senkrecht', 'hundegesundheit' ); ?></label><br>
-							<input type="range" id="hgt-logo-y" name="logo_y" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $logo['y'] ); ?>" aria-describedby="hgt-logo-y-wert" data-hgt-ausgabe="hgt-logo-y-wert">
-							<output id="hgt-logo-y-wert" for="hgt-logo-y"><?php echo esc_html( $logo['y'] . ' %' ); ?></output>
-							<span class="description"><?php esc_html_e( '(0 % = oben, 100 % = unten)', 'hundegesundheit' ); ?></span>
-						</p>
-						<p>
-							<label for="hgt-logo-breite"><?php esc_html_e( 'Breite', 'hundegesundheit' ); ?></label>
-							<input type="number" id="hgt-logo-breite" name="logo_breite" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $logo['breite'] ); ?>"> px
-							&nbsp;
-							<label for="hgt-logo-breite-mobil"><?php esc_html_e( 'auf dem Handy', 'hundegesundheit' ); ?></label>
-							<input type="number" id="hgt-logo-breite-mobil" name="logo_breite_mobil" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $logo['breite_mobil'] ); ?>"> px
-						</p>
-						<p class="description"><?php esc_html_e( 'Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt.', 'hundegesundheit' ); ?></p>
+						<?php
+						$hgt_gruppen = array(
+							''       => array( __( 'Desktop (ab 900 px Fensterbreite)', 'hundegesundheit' ), $logo['x'], $logo['y'], $logo['breite'] ),
+							'_mobil' => array( __( 'Handy und Tablet hochkant (unter 900 px)', 'hundegesundheit' ), $logo['x_mobil'] ?? $logo['x'], $logo['y_mobil'] ?? $logo['y'], $logo['breite_mobil'] ),
+						);
+						foreach ( $hgt_gruppen as $hgt_endung => $hgt_gruppe ) :
+							$hgt_id = 'hgt-logo' . str_replace( '_', '-', $hgt_endung );
+							?>
+							<fieldset class="hgt-logo-gruppe">
+								<legend><strong><?php echo esc_html( $hgt_gruppe[0] ); ?></strong></legend>
+								<p>
+									<label for="<?php echo esc_attr( $hgt_id ); ?>-x"><?php esc_html_e( 'Position waagerecht', 'hundegesundheit' ); ?></label><br>
+									<input type="range" id="<?php echo esc_attr( $hgt_id ); ?>-x" name="logo_x<?php echo esc_attr( $hgt_endung ); ?>" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $hgt_gruppe[1] ); ?>" aria-describedby="<?php echo esc_attr( $hgt_id ); ?>-x-wert" data-hgt-ausgabe="<?php echo esc_attr( $hgt_id ); ?>-x-wert">
+									<output id="<?php echo esc_attr( $hgt_id ); ?>-x-wert" for="<?php echo esc_attr( $hgt_id ); ?>-x"><?php echo esc_html( $hgt_gruppe[1] . ' %' ); ?></output>
+									<span class="description"><?php esc_html_e( '(0 % = links, 100 % = rechts)', 'hundegesundheit' ); ?></span>
+								</p>
+								<p>
+									<label for="<?php echo esc_attr( $hgt_id ); ?>-y"><?php esc_html_e( 'Position senkrecht', 'hundegesundheit' ); ?></label><br>
+									<input type="range" id="<?php echo esc_attr( $hgt_id ); ?>-y" name="logo_y<?php echo esc_attr( $hgt_endung ); ?>" min="0" max="100" step="1" value="<?php echo esc_attr( (string) $hgt_gruppe[2] ); ?>" aria-describedby="<?php echo esc_attr( $hgt_id ); ?>-y-wert" data-hgt-ausgabe="<?php echo esc_attr( $hgt_id ); ?>-y-wert">
+									<output id="<?php echo esc_attr( $hgt_id ); ?>-y-wert" for="<?php echo esc_attr( $hgt_id ); ?>-y"><?php echo esc_html( $hgt_gruppe[2] . ' %' ); ?></output>
+									<span class="description"><?php esc_html_e( '(0 % = oben, 100 % = unten)', 'hundegesundheit' ); ?></span>
+								</p>
+								<p>
+									<label for="<?php echo esc_attr( $hgt_id ); ?>-breite"><?php esc_html_e( 'Breite', 'hundegesundheit' ); ?></label>
+									<input type="number" id="<?php echo esc_attr( $hgt_id ); ?>-breite" name="logo_breite<?php echo esc_attr( $hgt_endung ); ?>" class="small-text" min="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MIN ); ?>" max="<?php echo esc_attr( (string) Einstieg_Logo::BREITE_MAX ); ?>" step="10" value="<?php echo esc_attr( (string) $hgt_gruppe[3] ); ?>"> px
+								</p>
+							</fieldset>
+						<?php endforeach; ?>
+						<p class="description"><?php esc_html_e( 'Die Höhe ergibt sich aus dem Bild, es wird nicht verzerrt. Die Position bezieht sich auf den Inhaltsbereich des Einstiegs; auf anderen Bildschirmbreiten rückt das Logo deshalb etwas mit.', 'hundegesundheit' ); ?></p>
 						<div class="hgt-vorschau" data-hgt-vorschau>
 							<p class="hgt-vorschau__kopf">
 								<strong id="hgt-vorschau-titel"><?php esc_html_e( 'Vorschau', 'hundegesundheit' ); ?></strong>
 								<span role="group" aria-labelledby="hgt-vorschau-titel">
-									<button type="button" class="button button-small" data-hgt-ansicht="desktop" aria-pressed="true"><?php esc_html_e( 'Desktop', 'hundegesundheit' ); ?></button>
-									<button type="button" class="button button-small" data-hgt-ansicht="mobil" aria-pressed="false"><?php esc_html_e( 'Handy', 'hundegesundheit' ); ?></button>
+									<button type="button" class="button button-small" data-hgt-ansicht="bildschirm" aria-pressed="true"><?php esc_html_e( 'Ihr Bildschirm', 'hundegesundheit' ); ?> <span data-hgt-bildschirm-breite></span></button>
+									<button type="button" class="button button-small" data-hgt-ansicht="laptop" aria-pressed="false"><?php esc_html_e( 'Laptop (1280 px)', 'hundegesundheit' ); ?></button>
+									<button type="button" class="button button-small" data-hgt-ansicht="mobil" aria-pressed="false"><?php esc_html_e( 'Handy (390 px)', 'hundegesundheit' ); ?></button>
 								</span>
 							</p>
-							<div class="hgt-vorschau__rahmen" data-hgt-ansicht-aktiv="desktop">
-								<iframe src="<?php echo esc_url( add_query_arg( 'hgt_vorschau', '1', home_url( '/' ) ) ); ?>" title="<?php esc_attr_e( 'Vorschau: Einstieg der Startseite mit Logo', 'hundegesundheit' ); ?>" tabindex="-1" loading="lazy"></iframe>
+							<div class="hgt-vorschau__rahmen" data-hgt-ansicht-aktiv="bildschirm">
+								<iframe src="<?php echo esc_url( add_query_arg( 'hgt_vorschau', '1', home_url( '/' ) ) ); ?>" title="<?php esc_attr_e( 'Vorschau: Einstieg der Startseite mit Logo', 'hundegesundheit' ); ?>" tabindex="-1" loading="lazy" scrolling="no"></iframe>
 							</div>
 							<p class="description"><?php esc_html_e( 'Zeigt den Einstieg der Startseite mit Ihren Logo-Einstellungen sofort – gespeichert wird erst mit „Änderungen speichern“. Die übrigen Einstellungen (Design, Textkarte, Hintergrund) erscheinen in der Vorschau nach dem Speichern.', 'hundegesundheit' ); ?></p>
 						</div>
@@ -316,10 +326,10 @@ function hgt_design_seite(): void {
 							.hgt-vorschau__kopf [aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 0 0 1px currentColor; }
 							.hgt-vorschau__rahmen { position: relative; overflow: hidden; border: 1px solid currentColor; border-radius: 4px; }
 							.hgt-vorschau__rahmen iframe { position: absolute; top: 0; left: 0; border: 0; pointer-events: none; transform-origin: 0 0; }
-							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="desktop"] { width: 704px; max-width: 100%; aspect-ratio: 1280 / 800; }
-							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="desktop"] iframe { width: 1280px; height: 800px; transform: scale(0.55); }
-							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="mobil"] { width: 312px; aspect-ratio: 390 / 760; }
-							.hgt-vorschau__rahmen[data-hgt-ansicht-aktiv="mobil"] iframe { width: 390px; height: 760px; transform: scale(0.8); }
+							/* Größen setzt das Skript passend zur gewählten Ansicht; ohne Skript: Laptop-Breite. */
+							.hgt-vorschau__rahmen { width: 704px; max-width: 100%; height: 440px; }
+							.hgt-vorschau__rahmen iframe { width: 1280px; height: 800px; transform: scale(0.55); }
+							.hgt-logo-gruppe { margin: 0.75rem 0; padding: 0.25rem 0.75rem; border: 1px solid currentColor; border-radius: 4px; max-width: 34rem; }
 						</style>
 					</td>
 				</tr>
@@ -436,6 +446,8 @@ function hgt_design_speichern(): void {
 			'y'            => absint( $_POST['logo_y'] ?? 0 ),
 			'breite'       => absint( $_POST['logo_breite'] ?? 220 ),
 			'breite_mobil' => absint( $_POST['logo_breite_mobil'] ?? 120 ),
+			'x_mobil'      => absint( $_POST['logo_x_mobil'] ?? ( $_POST['logo_x'] ?? 100 ) ),
+			'y_mobil'      => absint( $_POST['logo_y_mobil'] ?? ( $_POST['logo_y'] ?? 0 ) ),
 		);
 	}
 	$farben = array();
@@ -461,7 +473,7 @@ function hgt_design_speichern(): void {
 		$daten = Globale_Stile::daten();
 		Textkarte::eintragen( $daten, $variante, $deckkraft );
 		Einstieg_Hintergrund::eintragen( $daten, $hintergrund );
-		$logo_gesetzt = Einstieg_Logo::eintragen( $daten, (bool) $logo['an'], (int) $logo['id'], (int) $logo['x'], (int) $logo['y'], (int) $logo['breite'], (int) $logo['breite_mobil'] );
+		$logo_gesetzt = Einstieg_Logo::eintragen( $daten, (bool) $logo['an'], (int) $logo['id'], (int) $logo['x'], (int) $logo['y'], (int) $logo['breite'], (int) $logo['breite_mobil'], (int) ( $logo['x_mobil'] ?? $logo['x'] ), (int) ( $logo['y_mobil'] ?? $logo['y'] ) );
 		if ( $logo['an'] && ! $logo_gesetzt ) {
 			$neue_meldung = 'logo_fehlt';
 		}

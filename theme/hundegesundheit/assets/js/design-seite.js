@@ -28,11 +28,14 @@
 		}
 		const wert = ( name ) => bereich.querySelector( `[name="${ name }"]` ).value;
 		const url = feld.dataset.hgtLogoUrl || '';
+		const kodiert = encodeURI( url ).replace( /["()]/g, ( z ) => '%' + z.charCodeAt( 0 ).toString( 16 ) );
 		const variablen = {
-			'--wp--custom--layout--hero--logo-bild': an.checked && url ? `url("${ encodeURI( url ).replace( /["()]/g, ( z ) => "%" + z.charCodeAt( 0 ).toString( 16 ) ) }")` : 'none',
+			'--wp--custom--layout--hero--logo-bild': an.checked && url ? `url("${ kodiert }")` : 'none',
 			'--wp--custom--layout--hero--logo-x': wert( 'logo_x' ) + '%',
 			'--wp--custom--layout--hero--logo-y': wert( 'logo_y' ) + '%',
 			'--wp--custom--layout--hero--logo-breite': wert( 'logo_breite' ) + 'px',
+			'--wp--custom--layout--hero--logo-x-mobil': wert( 'logo_x_mobil' ) + '%',
+			'--wp--custom--layout--hero--logo-y-mobil': wert( 'logo_y_mobil' ) + '%',
 			'--wp--custom--layout--hero--logo-breite-mobil': wert( 'logo_breite_mobil' ) + 'px',
 		};
 		[ dokument.documentElement, dokument.body ].forEach( ( element ) => {
@@ -40,11 +43,36 @@
 		} );
 	};
 
+	// Ansichten: die eigene Fensterbreite (wie auf der Website), Laptop und Handy.
+	const ansichten = {
+		bildschirm: () => [ Math.max( 900, document.documentElement.clientWidth ), Math.min( 1000, Math.max( 600, window.innerHeight ) ) ],
+		laptop: () => [ 1280, 800 ],
+		mobil: () => [ 390, 760 ],
+	};
+	const groesseSetzen = () => {
+		if ( ! iframe ) {
+			return;
+		}
+		const [ breite, hoehe ] = ansichten[ rahmenVorschau.dataset.hgtAnsichtAktiv || 'bildschirm' ]();
+		const platz = Math.min( 720, bereich.clientWidth || 720 );
+		const faktor = Math.min( 1, platz / breite, 'mobil' === rahmenVorschau.dataset.hgtAnsichtAktiv ? 0.8 : 1 );
+		Object.assign( iframe.style, { width: breite + 'px', height: hoehe + 'px', transform: `scale(${ faktor })` } );
+		Object.assign( rahmenVorschau.style, { width: Math.round( breite * faktor ) + 'px', height: Math.round( hoehe * faktor ) + 'px' } );
+	};
+	const breiteAnzeige = bereich.querySelector( '[data-hgt-bildschirm-breite]' );
+	const breiteZeigen = () => {
+		if ( breiteAnzeige ) {
+			breiteAnzeige.textContent = `(${ Math.max( 900, document.documentElement.clientWidth ) } px)`;
+		}
+	};
+
 	if ( iframe ) {
-		// Die Vorschau ist nur zum Ansehen: Inhalt nicht bedienbar und nicht fokussierbar.
+		// Die Vorschau ist nur zum Ansehen: Inhalt nicht bedienbar, nicht fokussierbar, ohne Bildlaufleiste.
 		const stilllegen = () => {
-			if ( iframe.contentDocument && iframe.contentDocument.body ) {
-				iframe.contentDocument.body.inert = true;
+			const dokument = iframe.contentDocument;
+			if ( dokument && dokument.body ) {
+				dokument.body.inert = true;
+				dokument.documentElement.style.overflow = 'hidden';
 			}
 		};
 		iframe.addEventListener( 'load', stilllegen );
@@ -56,8 +84,15 @@
 			knopf.addEventListener( 'click', () => {
 				rahmenVorschau.dataset.hgtAnsichtAktiv = knopf.dataset.hgtAnsicht;
 				bereich.querySelectorAll( '[data-hgt-ansicht]' ).forEach( ( k ) => k.setAttribute( 'aria-pressed', String( k === knopf ) ) );
+				groesseSetzen();
 			} );
 		} );
+		window.addEventListener( 'resize', () => {
+			breiteZeigen();
+			groesseSetzen();
+		} );
+		breiteZeigen();
+		groesseSetzen();
 	}
 
 	const anzeigen = ( url, alt ) => {

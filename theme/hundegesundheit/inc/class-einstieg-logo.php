@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Einstieg_Logo {
 
-	public const SCHLUESSEL = array( 'logo-id', 'logo-bild', 'logo-x', 'logo-y', 'logo-breite', 'logo-breite-mobil' );
+	public const SCHLUESSEL = array( 'logo-id', 'logo-bild', 'logo-x', 'logo-y', 'logo-breite', 'logo-x-mobil', 'logo-y-mobil', 'logo-breite-mobil' );
 
 	public const BREITE_MIN = 40;
 	public const BREITE_MAX = 800;
@@ -28,7 +28,7 @@ final class Einstieg_Logo {
 	/**
 	 * Aktuelle Einstellungen.
 	 *
-	 * @return array{an: bool, id: int, x: int, y: int, breite: int, breite_mobil: int}
+	 * @return array{an: bool, id: int, x: int, y: int, breite: int, x_mobil: int, y_mobil: int, breite_mobil: int}
 	 */
 	public static function aktuell(): array {
 		$hero = (array) wp_get_global_settings( array( 'custom', 'layout', 'hero' ) );
@@ -36,12 +36,17 @@ final class Einstieg_Logo {
 			? (int) preg_replace( '/(px|%)$/', '', (string) $hero[ $schluessel ] )
 			: $standard;
 		$id   = $zahl( 'logo-id', 0 );
+		$x    = $zahl( 'logo-x', 100 );
+		$y    = $zahl( 'logo-y', 0 );
 		return array(
 			'an'           => $id > 0 && 'none' !== ( $hero['logo-bild'] ?? 'none' ),
 			'id'           => $id,
-			'x'            => $zahl( 'logo-x', 100 ),
-			'y'            => $zahl( 'logo-y', 0 ),
+			'x'            => $x,
+			'y'            => $y,
 			'breite'       => $zahl( 'logo-breite', 220 ),
+			// Ohne eigene Handy-Position gilt die Desktop-Position.
+			'x_mobil'      => $zahl( 'logo-x-mobil', $x ),
+			'y_mobil'      => $zahl( 'logo-y-mobil', $y ),
 			'breite_mobil' => $zahl( 'logo-breite-mobil', 120 ),
 		);
 	}
@@ -84,10 +89,12 @@ final class Einstieg_Logo {
 	 * @param int                  $x            Waagerechte Position in Prozent (0 = links, 100 = rechts).
 	 * @param int                  $y            Senkrechte Position in Prozent (0 = oben, 100 = unten).
 	 * @param int                  $breite       Breite in Pixeln (ab Tablet quer).
-	 * @param int                  $breite_mobil Breite in Pixeln auf schmalen Bildschirmen.
+	 * @param int                  $breite_mobil Breite in Pixeln auf schmalen Bildschirmen (unter 900 px).
+	 * @param int|null             $x_mobil      Waagerechte Position auf schmalen Bildschirmen (Standard: wie Desktop).
+	 * @param int|null             $y_mobil      Senkrechte Position auf schmalen Bildschirmen (Standard: wie Desktop).
 	 * @return bool Ob ein Logo eingetragen wurde (false: aus oder kein gültiges Bild).
 	 */
-	public static function eintragen( array &$daten, bool $an, int $id, int $x, int $y, int $breite, int $breite_mobil ): bool {
+	public static function eintragen( array &$daten, bool $an, int $id, int $x, int $y, int $breite, int $breite_mobil, ?int $x_mobil = null, ?int $y_mobil = null ): bool {
 		foreach ( self::SCHLUESSEL as $schluessel ) {
 			unset( $daten['settings']['custom']['layout']['hero'][ $schluessel ] );
 		}
@@ -103,6 +110,8 @@ final class Einstieg_Logo {
 			'logo-x'            => $begrenzt( $x, 0, 100 ) . '%',
 			'logo-y'            => $begrenzt( $y, 0, 100 ) . '%',
 			'logo-breite'       => $begrenzt( $breite, self::BREITE_MIN, self::BREITE_MAX ) . 'px',
+			'logo-x-mobil'      => $begrenzt( $x_mobil ?? $x, 0, 100 ) . '%',
+			'logo-y-mobil'      => $begrenzt( $y_mobil ?? $y, 0, 100 ) . '%',
 			'logo-breite-mobil' => $begrenzt( $breite_mobil, self::BREITE_MIN, self::BREITE_MAX ) . 'px',
 		);
 		foreach ( $werte as $schluessel => $wert ) {

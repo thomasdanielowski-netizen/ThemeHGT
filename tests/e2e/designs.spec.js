@@ -345,7 +345,16 @@ test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim D
 		expect( ( await vorschau() ).bild ).toBe( 'none' );
 		await page.check( 'input[name="logo_an"]' );
 		await page.fill( '#hgt-logo-breite', '300' );
-		await page.fill( '#hgt-logo-breite-mobil', '100' );
+		await page.fill( '#hgt-logo-mobil-breite', '100' );
+		await page.locator( '#hgt-logo-mobil-x' ).fill( '50' );
+		await page.locator( '#hgt-logo-mobil-y' ).fill( '5' );
+
+		// Vorschau in der Handy-Ansicht nutzt die Handy-Werte; Ansicht „Ihr Bildschirm“ hat die Fensterbreite.
+		expect( await rahmen.locator( '.hgt-hero' ).evaluate( ( e ) => getComputedStyle( e, '::after' ).backgroundPosition ) ).toBe( '50% 5%' );
+		await page.click( '[data-hgt-ansicht="bildschirm"]' );
+		const breite = await page.evaluate( () => [ document.documentElement.clientWidth, parseInt( document.querySelector( '.hgt-vorschau__rahmen iframe' ).style.width, 10 ) ] );
+		expect( breite[ 1 ] ).toBe( Math.max( 900, breite[ 0 ] ) );
+		expect( await rahmen.locator( '.hgt-hero' ).evaluate( ( e ) => getComputedStyle( e, '::after' ).backgroundPosition ) ).toBe( '85% 30%' );
 		await page.click( '#submit' );
 		await expect( page.locator( '.notice-success' ) ).toBeVisible();
 		await expect( page.locator( 'input[name="logo_an"]' ) ).toBeChecked();
@@ -362,7 +371,9 @@ test( 'Design & Farben: Logo im Einstieg mit Position und Größe, bleibt beim D
 
 		await page.setViewportSize( { width: 390, height: 844 } );
 		await page.goto( BASIS + '/' );
-		expect( ( await logo() ).groesse ).toBe( 'min(100%, 100px) auto' );
+		const handy = await logo();
+		expect( handy.groesse ).toBe( 'min(100%, 100px) auto' );
+		expect( handy.lage ).toBe( '50% 5%' );
 
 		// Designwechsel: Logo bleibt.
 		designSetzen( 'warm' );

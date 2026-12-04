@@ -137,6 +137,15 @@ class Einstieg_Test extends WP_UnitTestCase {
 		$logo = Einstieg_Logo::aktuell();
 		$this->assertTrue( $logo['an'] );
 		$this->assertSame( array( $bild, 85, 30, 360, 140 ), array( $logo['id'], $logo['x'], $logo['y'], $logo['breite'], $logo['breite_mobil'] ) );
+		$this->assertSame( array( 85, 30 ), array( $logo['x_mobil'], $logo['y_mobil'] ), 'Ohne eigene Handy-Position gilt die Desktop-Position.' );
+
+		// Eigene Position für das Handy.
+		$daten = Globale_Stile::daten();
+		$this->assertTrue( Einstieg_Logo::eintragen( $daten, true, $bild, 85, 30, 360, 140, 50, 5 ) );
+		$this->assertTrue( Globale_Stile::speichern( $daten, Globale_Stile::kennung() ) );
+		$logo = Einstieg_Logo::aktuell();
+		$this->assertSame( array( 85, 30, 50, 5 ), array( $logo['x'], $logo['y'], $logo['x_mobil'], $logo['y_mobil'] ) );
+		$this->assertStringContainsString( '--wp--custom--layout--hero--logo-x-mobil: 50%', wp_get_global_stylesheet( array( 'variables' ) ) );
 		$css = wp_get_global_stylesheet( array( 'variables' ) );
 		$this->assertStringContainsString( '--wp--custom--layout--hero--logo-breite: 360px', $css );
 		$this->assertMatchesRegularExpression( '/--wp--custom--layout--hero--logo-bild: url\("[^"()]+hero-beagle-wiese[^"()]*\.jpg"\)/', $css );
