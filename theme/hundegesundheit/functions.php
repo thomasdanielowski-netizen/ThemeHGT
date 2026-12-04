@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HGT_VERSION', '0.1.0' );
+define( 'HGT_VERSION', '1.0.0' );
 
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/bindings.php';

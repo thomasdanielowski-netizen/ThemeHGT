@@ -4,7 +4,7 @@ Tags: hunde, angebote, kurse, kontaktformular, galerie
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,8 +41,15 @@ Das Plugin nutzt wp_mail(). Für eine zuverlässige Zustellung wird ein SMTP-Plu
 
 == Changelog ==
 
+= 1.0.0 =
+* Erste vollständige Fassung.
+* Angebote, Kurse mit Terminen, Galerien mit großer Bildansicht und Wissensbereich.
+* Anfrageformular mit Spamschutz, Verwaltung, Löschfristen, Datenschutz-Werkzeugen und Testmodus.
+* Einrichtungsassistent und entfernbare Beispielinhalte.
+* Block „Angebote“: Bilder je Block anzeigen oder ausblenden.
+
 = 0.1.0 =
-* Erste Fassung.
+* Entwicklungsstand.
 
 == Copyright ==
 

@@ -3,7 +3,7 @@
  * Plugin Name:       Hundegesundheit Praxis
  * Plugin URI:        https://github.com/thomasdanielowski-netizen/ThemeHGT
  * Description:       Angebote, Kurse, Galerien und Anfragen für Webseiten im Bereich Hundegesundheit. Ergänzt das Theme „Hundegesundheit“ und funktioniert auch mit anderen Block-Themes. Inhalte bleiben bei einem Themewechsel erhalten.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            Hundegesundheit-Projekt
@@ -19,7 +19,7 @@ namespace Hundegesundheit\Praxis;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HGP_VERSION', '0.1.0' );
+define( 'HGP_VERSION', '1.0.0' );
 define( 'HGP_DATEI', __FILE__ );
 define( 'HGP_PFAD', plugin_dir_path( __FILE__ ) );
 define( 'HGP_URL', plugin_dir_url( __FILE__ ) );

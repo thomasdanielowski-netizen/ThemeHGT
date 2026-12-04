@@ -26,7 +26,10 @@ Erster Einsatz: „Eefje – Hundegesundheit“. Anbieterdaten stehen **nie** im
 - **Bilder:** nur mit nachweisbarer Lizenz (CC0/Public Domain), Nachweis in `docs/BILDNACHWEIS.md` und
   `plugin/hundegesundheit-praxis/demo/bilder/nachweis.json`.
 - **Skripte:** Frontend-JS wird nur über Blöcke geladen (`viewScriptModule`), kein jQuery im Frontend.
-- **Git:** Arbeit auf Branch `entwicklung`. Keine Zusammenführung nach `main`.
+- **Git:** Arbeit auf Branch `entwicklung`. Zusammenführung nach `main` nur auf ausdrücklichen Wunsch.
+- **Version:** Semantische Versionierung (Korrektur 1.0.1, neue Funktion 1.1.0). Bei jeder Auslieferung erhöhen, und
+  zwar überall: Theme `style.css`, `HGT_VERSION` (functions.php), `readme.txt` (Stable tag + Changelog); Plugin-Kopf,
+  `HGP_VERSION`, `readme.txt`. Der Test `version-test.php` und `npm run zip` prüfen die Übereinstimmung.
 
 ## Entwicklungsumgebung (Cloud-Container)
 - `tools/dev-umgebung.sh einrichten` – MariaDB starten, WordPress 7.1.5 (Port 8071) und 6.8.13 (Port 8068) unter
@@ -44,4 +47,5 @@ Erster Einsatz: „Eefje – Hundegesundheit“. Anbieterdaten stehen **nie** im
   ausgeliefert wird `*.min.css`, mit `SCRIPT_DEBUG` die Quelle)
 - `npm run lighthouse` – Lighthouse mobil je Design nach `artefakte/lighthouse/`
 - `npm run screenshots` – Screenshots Desktop/Mobil/Editor nach `artefakte/`
-- `npm run zip` – installierbare ZIPs nach `dist/`
+- `npm run zip` – installierbare ZIPs nach `dist/` (`hundegesundheit-<version>.zip`, `hundegesundheit-praxis-<version>.zip`;
+  bricht ab, wenn die Versionsangaben nicht übereinstimmen)

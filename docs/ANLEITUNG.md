@@ -19,8 +19,10 @@ Technische Hintergründe stehen in [ARCHITEKTUR.md](ARCHITEKTUR.md). Was geprüf
 
 ## 2. Installation
 
-1. **Theme:** Design → Themes → Theme hinzufügen → Theme hochladen → `hundegesundheit.zip` → Aktivieren.
-2. **Plugin:** Plugins → Installieren → Plugin hochladen → `hundegesundheit-praxis.zip` → Aktivieren.
+1. **Theme:** Design → Themes → Theme hinzufügen → Theme hochladen → `hundegesundheit-1.0.0.zip` → Aktivieren.
+2. **Plugin:** Plugins → Installieren → Plugin hochladen → `hundegesundheit-praxis-1.0.0.zip` → Aktivieren.
+   Die Zahl im Dateinamen ist die Version; sie steht auch unter „Design → Themes“ bzw. „Plugins“. Für ein
+   Update laden Sie die neuere ZIP-Datei genauso hoch und bestätigen, dass die installierte Version ersetzt wird.
 3. Beim **ersten Aktivieren auf einer neuen Installation** erscheint der Hinweis „Willkommen bei Hundegesundheit
    Praxis“ mit der Schaltfläche **„Beispielinhalte anlegen“**. Ein Klick füllt die Website mit Beispielseiten,
    Angeboten, Kursen, Galerie und Menü und öffnet danach den Assistenten. „Nein, danke“ blendet das Angebot aus;

@@ -1,6 +1,6 @@
 # Prüfprotokoll
 
-Stand: 4. Dezember 2026, Version 0.1.0 (Theme und Plugin), Branch `entwicklung`.
+Stand: 4. Dezember 2026, Version 1.0.0 (Theme und Plugin), Branch `entwicklung`.
 
 Geprüft wurde in einem Cloud-Container: PHP 8.3.6, MariaDB, Node 22, Chromium (Playwright), WP-CLI 3.0.1.
 Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6.8.13 und 7.1.5.
@@ -11,11 +11,11 @@ Zusätzlich läuft eine GitHub-Actions-Matrix mit PHP 8.1 und 8.3 × WordPress 6
 | Prüfung | Befehl | Ergebnis |
 |---|---|---|
 | Codestil (WordPress Coding Standards) | `composer lint` | ohne Befund |
-| PHPUnit (106 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
+| PHPUnit (108 Tests) | `composer test` | bestanden auf WP 7.1.5 und 6.8.13; CI: PHP 8.1 und 8.3 × WP 6.8.13 und 7.1.5 bestanden |
 | Feste Farbwerte außerhalb der Designdateien | `npm run farben` | keine |
 | Kontraste aller Paletten (AA) | `npm run kontraste` | Klar, Klar Panorama, Klar Schlicht, Hell, Warm: alle Paare in Ordnung |
 | End-to-End (Playwright, axe; 108 Tests) | `npm run test:e2e` | bestanden auf WP 7.1.5 und 6.8.13 |
-| Abnahme in frischer Installation aus den ZIPs | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
+| Abnahme in frischer Installation aus den ZIPs (`hundegesundheit-1.0.0.zip`, `hundegesundheit-praxis-1.0.0.zip`) | `tools/frische-installation.sh` + `npx playwright test -c tests/frisch` | WP 7.1.5: 5/5, WP 6.8.13: 5/5 bestanden |
 | Plugin Check | `wp plugin check hundegesundheit-praxis` | keine Fehler im Code (siehe 4) |
 | Theme Check | Theme-Check-Plugin | keine Fehler oder Warnungen |
 

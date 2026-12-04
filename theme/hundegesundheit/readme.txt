@@ -3,7 +3,7 @@ Contributors: hundegesundheit-projekt
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,8 +23,16 @@ Eine ausführliche Anleitung steht in docs/ANLEITUNG.md im Projektarchiv.
 
 == Changelog ==
 
+= 1.0.0 =
+* Erste vollständige Fassung.
+* Fünf Designs: Klar, Klar Panorama, Klar Schlicht, Hell und Warm.
+* „Design & Farben“ mit Farbgedächtnis, Kontrastwarnung, Textkarte und Hintergrund im Einstieg.
+* „Design → Menü“ mit Untermenüs und „Design → Startseite“ zum Zusammenstellen der Startseite.
+* Angebotskacheln mit Bild, in allen Designs mit Abstand und runden Ecken.
+* Funktioniert auch ohne das Plugin „Hundegesundheit Praxis“.
+
 = 0.1.0 =
-* Erste Fassung.
+* Entwicklungsstand.
 
 == Copyright ==
 

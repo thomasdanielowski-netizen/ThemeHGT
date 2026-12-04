@@ -16,7 +16,9 @@ WP="$BASIS/bin/wp --allow-root"
 NAME="frisch_${VERSION//./_}"
 PFAD="$BASIS/frisch-$VERSION"
 
-[ -f "$REPO/dist/hundegesundheit.zip" ] || bash "$REPO/tools/zip-bauen.sh"
+bash "$REPO/tools/zip-bauen.sh" > /dev/null
+THEME_ZIP="$(ls -t "$REPO"/dist/hundegesundheit-[0-9]*.zip | head -n 1)"
+PLUGIN_ZIP="$(ls -t "$REPO"/dist/hundegesundheit-praxis-[0-9]*.zip | head -n 1)"
 pkill -f -- "-S 0.0.0.0:$PORT" 2>/dev/null || true
 rm -rf "$PFAD"
 mariadb -e "DROP DATABASE IF EXISTS $NAME; CREATE DATABASE $NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -35,8 +37,8 @@ $WP core install --path="$PFAD" --url="http://localhost:$PORT" --title="Meine We
 	--admin_user=admin --admin_password=admin --admin_email=admin@example.org --skip-email --quiet
 $WP --path="$PFAD" rewrite structure '/%postname%/' --quiet
 $WP --path="$PFAD" plugin delete akismet hello --quiet || true
-$WP --path="$PFAD" theme install "$REPO/dist/hundegesundheit.zip" --activate --quiet
-$WP --path="$PFAD" plugin install "$REPO/dist/hundegesundheit-praxis.zip" --activate --quiet
+$WP --path="$PFAD" theme install "$THEME_ZIP" --activate --quiet
+$WP --path="$PFAD" plugin install "$PLUGIN_ZIP" --activate --quiet
 
 # Ausgehende Mails nicht versenden, aber zählen (nur für den Abnahmetest).
 mkdir -p "$PFAD/wp-content/mu-plugins"
