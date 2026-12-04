@@ -2,6 +2,7 @@
 //
 //   npm run screenshots                       – Startseite auf WP 7.1 (Port 8071)
 //   npm run screenshots -- --basis=http://localhost:8068 --pfade=/,/kontakt/ --editor=0
+//   npm run screenshots -- --ansichten=desktop,tablet,mobil --praefix=warm
 //
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -9,8 +10,9 @@ import { resolve } from 'node:path';
 
 const argumente = Object.fromEntries(
 	process.argv.slice( 2 ).map( ( a ) => {
-		const [ k, v = '1' ] = a.replace( /^--/, '' ).split( '=' );
-		return [ k, v ];
+		const text = a.replace( /^--/, '' );
+		const stelle = text.indexOf( '=' );
+		return stelle < 0 ? [ text, '1' ] : [ text.slice( 0, stelle ), text.slice( stelle + 1 ) ];
 	} )
 );
 const basis = argumente.basis ?? 'http://localhost:8071';
@@ -20,16 +22,20 @@ const skalierung = Number( argumente.skalierung ?? 2 );
 const mitEditor = argumente.editor !== '0';
 const praefix = argumente.praefix ?? 'klar';
 
-const ansichten = [
+const alleAnsichten = [
 	{ name: 'desktop', width: 1440, height: 900 },
+	{ name: 'tablet', width: 820, height: 1180, mobil: true },
 	{ name: 'mobil', width: 390, height: 844, mobil: true },
 ];
+// --ansichten=desktop,tablet,mobil (Standard: desktop,mobil)
+const gewuenscht = ( argumente.ansichten ?? 'desktop,mobil' ).split( ',' );
+const ansichten = alleAnsichten.filter( ( a ) => gewuenscht.includes( a.name ) );
 
 mkdirSync( ziel, { recursive: true } );
 const browser = await chromium.launch();
 
 function dateiname( pfad, ansicht ) {
-	const teil = pfad === '/' ? 'start' : pfad.replace( /^\/|\/$/g, '' ).replace( /\//g, '-' );
+	const teil = pfad === '/' ? 'start' : pfad.replace( /^\/|\/$/g, '' ).replace( /[\/?=&]+/g, '-' ).replace( /^-|-$/g, '' );
 	return `${ ziel }/${ praefix }-${ teil }-${ ansicht }.png`;
 }
 

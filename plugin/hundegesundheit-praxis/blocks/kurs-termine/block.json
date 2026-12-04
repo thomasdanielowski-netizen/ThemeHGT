@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/kurs-termine",
+  "version": "0.4.0",
+  "title": "Kurstermine",
+  "category": "widgets",
+  "icon": "calendar",
+  "description": "Kommende Termine des Kurses mit Verfügbarkeit und Schaltfläche „Zu diesem Termin anfragen“. Vergangene Termine werden ausgeblendet.",
+  "keywords": [ "Termine", "Anmeldung", "Kurs" ],
+  "textdomain": "hundegesundheit-praxis",
+  "usesContext": [ "postId", "postType" ],
+  "attributes": {
+    "ueberschriftEbene": { "type": "integer", "default": 2, "enum": [ 2, 3, 4 ] }
+  },
+  "supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "render": "file:./render.php"
+}

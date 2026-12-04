@@ -1,0 +1,1 @@
+<?php return array( 'dependencies' => array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-i18n', 'wp-block-editor', 'wp-media-utils' ), 'version' => '0.6.0' );

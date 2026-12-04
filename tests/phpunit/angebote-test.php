@@ -68,6 +68,31 @@ class Angebote_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Geheimer Entwurf', $html );
 	}
 
+	public function test_bildwahl_je_block() {
+		$angebot = self::factory()->post->create(
+			array(
+				'post_type'   => 'hgp_angebot',
+				'post_status' => 'publish',
+				'post_title'  => 'Mit Bild',
+			)
+		);
+		$bild    = self::factory()->attachment->create_object( 'karte.jpg', $angebot, array( 'post_mime_type' => 'image/jpeg' ) );
+		set_post_thumbnail( $angebot, $bild );
+
+		// Voreinstellung und „anzeigen“: Bild wird ausgegeben, in allen Designs gleich.
+		$this->assertStringContainsString( 'hgp-angebot-karte__bild', do_blocks( '<!-- wp:hgp/angebote /-->' ) );
+		$this->assertStringContainsString( 'hgp-angebot-karte__bild', do_blocks( '<!-- wp:hgp/angebote {"bilder":"anzeigen"} /-->' ) );
+
+		// Ausblenden: kein Bild im HTML.
+		$html = do_blocks( '<!-- wp:hgp/angebote {"bilder":"ausblenden"} /-->' );
+		$this->assertStringNotContainsString( 'hgp-angebot-karte__bild', $html );
+		$this->assertStringContainsString( 'Mit Bild', $html );
+
+		// Ältere Blöcke mit „Bilder anzeigen: aus“ bleiben ohne Bild.
+		$html = do_blocks( '<!-- wp:hgp/angebote {"bilderZeigen":false} /-->' );
+		$this->assertStringNotContainsString( 'hgp-angebot-karte__bild', $html );
+	}
+
 	public function test_render_schutz_entfernt_abschnitt_ohne_angebote_und_leere_schaltflaeche() {
 		$abschnitt = '<!-- wp:group {"className":"hgt-braucht-praxis"} --><div class="wp-block-group hgt-braucht-praxis"><!-- wp:heading --><h2 class="wp-block-heading">Angebote</h2><!-- /wp:heading --><!-- wp:hgp/angebote /--></div><!-- /wp:group -->';
 		$this->assertSame( '', trim( do_blocks( $abschnitt ) ) );

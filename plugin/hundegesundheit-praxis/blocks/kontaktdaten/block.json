@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "hgp/kontaktdaten",
+  "version": "0.3.0",
+  "title": "Kontaktdaten",
+  "category": "widgets",
+  "icon": "phone",
+  "description": "Telefon, E-Mail und – nur bei entsprechender Arbeitsweise – die Praxisadresse. Gepflegt unter „Praxis → Einstellungen“.",
+  "keywords": [
+    "Telefon",
+    "E-Mail",
+    "Adresse"
+  ],
+  "textdomain": "hundegesundheit-praxis",
+  "attributes": {
+    "adresseZeigen": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "hgp-ssr-bloecke",
+  "style": "hgp-bloecke",
+  "render": "file:./render.php"
+}

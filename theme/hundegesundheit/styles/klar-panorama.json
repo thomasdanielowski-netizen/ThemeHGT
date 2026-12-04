@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Klar Panorama",
+  "description": "Wie Klar – Petrol, Salbeigrün und helle Karten –, aber mit einem großen Foto über die volle Breite im Einstieg.",
+  "settings": {
+    "custom": {
+      "design": "klar-panorama",
+      "layout": {
+        "hero": {
+          "abstand-oben": "0px",
+          "spalten": "minmax(0, 1fr)",
+          "bild-spalte": "1",
+          "bild-zeile": "1",
+          "text-spalte": "1",
+          "text-zeile": "2",
+          "bild-bis-rand": "1",
+          "bild-bis-rand-links": "1",
+          "bild-verhaeltnis": "12 / 5",
+          "bild-radius": "0",
+          "ueberlappung": "0px",
+          "text-abstand-oben": "var(--wp--preset--spacing--60)",
+          "text-ueberlappung-oben": "calc(var(--wp--preset--spacing--60) + clamp(3.5rem, 8vw, 7rem))",
+          "text-max-breite": "52rem"
+        }
+      }
+    }
+  }
+}

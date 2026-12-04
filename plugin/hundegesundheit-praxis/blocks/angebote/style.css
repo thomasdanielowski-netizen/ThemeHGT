@@ -1,0 +1,84 @@
+/*
+ * Neutrale Grundgestaltung der Angebotskarten. Bewusst ohne feste Farben und mit
+ * :where() ohne Spezifität, damit jedes Theme die Gestaltung leicht übernehmen kann.
+ */
+:where(.hgp-angebote) {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+:where(.hgp-angebot-karte) {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	border-radius: 10px;
+	overflow: hidden;
+}
+:where(.hgp-angebot-karte__bild) {
+	margin: 0;
+}
+:where(.hgp-angebot-karte__bild img) {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+:where(.hgp-angebot-karte__inhalt) {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: 1.25rem;
+}
+:where(.hgp-angebot-karte__titel) {
+	margin: 0;
+}
+:where(.hgp-angebot-karte__titel a) {
+	color: inherit;
+	text-decoration: none;
+}
+/* Die ganze Karte ist über den Titel-Link anklickbar. */
+:where(.hgp-angebot-karte__titel a)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+:where(.hgp-angebot-karte__text) {
+	margin: 0;
+}
+:where(.hgp-angebot-karte__fakten) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	margin: auto 0 0;
+	padding-top: 0.9rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+:where(.hgp-angebot-karte__fakten dd) {
+	margin: 0;
+}
+:where(.hgp-angebot-karte__preis) {
+	font-weight: 600;
+}
+.hgp-unsichtbar {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+:where(.hgp-hinweis-redaktion) {
+	padding: 1rem 1.25rem;
+	border: 2px dashed color-mix(in srgb, currentColor 35%, transparent);
+	border-radius: 8px;
+}

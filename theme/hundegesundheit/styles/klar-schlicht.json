@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Klar Schlicht",
+  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Kopfbereich ohne Schaltfläche.",
+  "settings": {
+    "custom": {
+      "design": "klar-schlicht",
+      "layout": {
+        "kopf": {
+          "aktion-anzeige": "none"
+        },
+        "hero": {
+          "bild-anzeige": "none",
+          "flaeche": "linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 85%, var(--wp--preset--color--hintergrund)) 0%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 25%, var(--wp--preset--color--akzent)) 100%)",
+          "deko": "radial-gradient(circle at var(--wp--custom--layout--hero--kreis-x) var(--wp--custom--layout--hero--kreis-y), color-mix(in srgb, var(--wp--preset--color--hintergrund) 30%, transparent) 0 var(--wp--custom--layout--hero--kreis-radius), transparent calc(var(--wp--custom--layout--hero--kreis-radius) + 1px)), radial-gradient(ellipse 36% 55% at 30% 125%, color-mix(in srgb, var(--wp--preset--color--flaeche-kontrast) 32%, transparent) 0 99%, transparent 100%)",
+          "abstand-oben": "clamp(4rem, 10vw, 9rem)",
+          "abstand-unten": "clamp(1.5rem, 2.5vw, 2.5rem)",
+          "spalten": "minmax(0, 51.5%) minmax(0, 1fr)",
+          "text-spalte": "1",
+          "text-zeile": "1",
+          "ueberlappung": "0px",
+          "text-radius": "var(--wp--custom--radius--mittel)",
+          "text-innenabstand": "clamp(1.75rem, 3vw, 2.5rem)",
+          "mobil-abstand-oben": "var(--wp--preset--spacing--60)",
+          "mobil-ueberlappung": "0px",
+          "kreis-x": "62%",
+          "kreis-y": "clamp(9rem, 25.2vw, 19rem)",
+          "kreis-radius": "clamp(9rem, 18.4vw, 17rem)"
+        },
+        "fuss": {
+          "abstand-oben": "var(--wp--preset--spacing--50)",
+          "raster-anzeige": "none",
+          "zeile-links-anzeige": "flex",
+          "unten-abstand": "0px",
+          "unten-innenabstand": "0px",
+          "unten-linie": "none"
+        }
+      }
+    },
+    "typography": {
+      "fontSizes": [
+        {
+          "slug": "klein",
+          "name": "Klein",
+          "size": "0.875rem",
+          "fluid": false
+        },
+        {
+          "slug": "normal",
+          "name": "Normal",
+          "size": "1.0625rem",
+          "fluid": false
+        },
+        {
+          "slug": "mittel",
+          "name": "Mittel",
+          "size": "1.25rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.25rem"
+          }
+        },
+        {
+          "slug": "gross",
+          "name": "Groß",
+          "size": "1.625rem",
+          "fluid": {
+            "min": "1.375rem",
+            "max": "1.625rem"
+          }
+        },
+        {
+          "slug": "sehr-gross",
+          "name": "Sehr groß",
+          "size": "2.5rem",
+          "fluid": {
+            "min": "1.875rem",
+            "max": "2.5rem"
+          }
+        },
+        {
+          "slug": "riesig",
+          "name": "Riesig",
+          "size": "3.125rem",
+          "fluid": {
+            "min": "2.25rem",
+            "max": "3.125rem"
+          }
+        }
+      ]
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "left": "clamp(1.5rem, 6.25vw, 5rem)",
+        "right": "clamp(1.5rem, 6.25vw, 5rem)"
+      }
+    }
+  }
+}

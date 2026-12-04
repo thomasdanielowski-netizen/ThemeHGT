@@ -1,0 +1,2495 @@
+# Copyright (C) 2026 Hundegesundheit-Projekt
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-04T21:46:15+00:00\n"
+"Project-Id-Version: Hundegesundheit Praxis 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hundegesundheit-praxis\n"
+"X-Domain: hundegesundheit-praxis\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: hundegesundheit-praxis.php:3
+#: includes/class-datenschutz.php:172
+msgid "Hundegesundheit Praxis"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: hundegesundheit-praxis.php:4
+msgid "https://github.com/thomasdanielowski-netizen/ThemeHGT"
+msgstr ""
+
+#. Description of the plugin
+#: hundegesundheit-praxis.php:5
+msgid "Angebote, Kurse, Galerien und Anfragen für Webseiten im Bereich Hundegesundheit. Ergänzt das Theme „Hundegesundheit“ und funktioniert auch mit anderen Block-Themes. Inhalte bleiben bei einem Themewechsel erhalten."
+msgstr ""
+
+#. Author of the plugin
+#: hundegesundheit-praxis.php:9
+msgid "Hundegesundheit-Projekt"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:21
+#: blocks/anfrageformular/render.php:99
+#: blocks/kontaktdaten/render.php:27
+#: includes/class-admin-einstellungen.php:61
+#: includes/class-admin-einstellungen.php:239
+#: includes/class-anfrage-verwaltung.php:125
+#: includes/class-assistent.php:298
+#: includes/class-datenschutz.php:112
+msgid "Telefon"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:22
+#: blocks/kontaktdaten/render.php:33
+#: includes/class-admin-einstellungen.php:240
+#: includes/class-anfrage-tabelle.php:56
+#: includes/class-anfrage-verwaltung.php:123
+#: includes/class-datenschutz.php:108
+msgid "E-Mail"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:41
+#: assets/js/ssr-bloecke.js:160
+msgid "Vielen Dank! Ihre Anfrage ist angekommen. Sie erhalten so bald wie möglich eine Antwort."
+msgstr ""
+
+#. translators: 1: „Telefon“ (ggf. verlinkt), 2: „E-Mail“ (ggf. verlinkt)
+#: blocks/anfrageformular/render.php:51
+#, php-format
+msgid "Testbetrieb: Ihre Eingaben wurden zu Testzwecken gespeichert, aber nicht per E-Mail versendet. Für eine echte Anfrage nutzen Sie bitte %1$s oder %2$s."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:61
+msgid "Ihre Anfrage ist noch keine verbindliche Anmeldung. Sie erhalten eine Rückmeldung, ob ein Platz für Sie frei ist."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:63
+msgid "Weitere Anfrage stellen"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:97
+#: includes/class-anfrage-tabelle.php:52
+#: includes/class-anfrage-verwaltung.php:122
+#: includes/class-datenschutz.php:104
+msgid "Name"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:98
+msgid "E-Mail-Adresse"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:100
+msgid "Worum geht es?"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:101
+msgid "Ihre Nachricht"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:102
+msgid "Datenschutzhinweis"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:118
+msgid "Fehler:"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:121
+msgid "(Pflichtfeld)"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:125
+#: includes/class-admin-einstellungen.php:189
+msgid "Ihre Angaben werden nur verwendet, um Ihre Anfrage zu beantworten."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:130
+#: assets/js/ssr-bloecke.js:151
+msgid "Anfrage senden"
+msgstr ""
+
+#. translators: 1: „Telefon“ (ggf. verlinkt), 2: „E-Mail“ (ggf. verlinkt)
+#: blocks/anfrageformular/render.php:139
+#, php-format
+msgid "Testbetrieb: Ihre Eingaben werden zu Testzwecken gespeichert, aber nicht per E-Mail versendet. Für eine echte Anfrage nutzen Sie bitte %1$s oder %2$s."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:149
+msgid "Die Anfrage wurde noch nicht gesendet."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:154
+msgid "Bitte prüfen Sie folgende Angaben:"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:180
+msgid "(optional)"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:194
+msgid "Eine Anfrage zu einem Kurstermin ist noch keine verbindliche Anmeldung."
+msgstr ""
+
+#. translators: %d: Höchstzahl Zeichen
+#: blocks/anfrageformular/render.php:204
+#, php-format
+msgid "Erzählen Sie kurz von Ihrem Hund und Ihrem Anliegen. Höchstens %d Zeichen."
+msgstr ""
+
+#: blocks/anfrageformular/render.php:215
+#: blocks/anfrageformular/render.php:222
+msgid "Zur Datenschutzerklärung"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:229
+msgid "Dieses Feld bitte leer lassen"
+msgstr ""
+
+#: blocks/anfrageformular/render.php:235
+msgid "Wird gesendet …"
+msgstr ""
+
+#: blocks/angebot-details/render.php:20
+msgid "Die Details erscheinen nur auf der Seite eines Angebots oder Kurses."
+msgstr ""
+
+#: blocks/angebot-details/render.php:29
+#: assets/js/kurs-panel.js:46
+msgid "Umfang"
+msgstr ""
+
+#: blocks/angebot-details/render.php:30
+#: blocks/angebot-details/render.php:37
+#: blocks/angebote/render.php:119
+#: blocks/kurse/render.php:84
+#: blocks/preisuebersicht/render.php:52
+#: includes/class-angebot-liste.php:46
+msgid "Preis"
+msgstr ""
+
+#: blocks/angebot-details/render.php:31
+#: assets/js/kurs-panel.js:49
+msgid "Kursort"
+msgstr ""
+
+#: blocks/angebot-details/render.php:32
+#: blocks/angebot-details/render.php:39
+msgid "Für wen"
+msgstr ""
+
+#: blocks/angebot-details/render.php:33
+#: assets/js/kurs-panel.js:48
+msgid "Voraussetzungen"
+msgstr ""
+
+#: blocks/angebot-details/render.php:36
+#: blocks/angebote/render.php:113
+#: blocks/preisuebersicht/render.php:51
+#: assets/js/angebot-panel.js:70
+msgid "Dauer"
+msgstr ""
+
+#: blocks/angebot-details/render.php:38
+#: assets/js/angebot-panel.js:150
+msgid "Ort"
+msgstr ""
+
+#: blocks/angebot-details/render.php:48
+#: assets/js/angebot-panel.js:184
+msgid "Anfrage stellen"
+msgstr ""
+
+#: blocks/angebot-details/render.php:66
+msgid "Für dieses Angebot sind noch keine Details hinterlegt. Ergänzen Sie sie in der Seitenleiste unter „Angebotsdetails“."
+msgstr ""
+
+#: blocks/angebot-details/render.php:83
+msgid "So läuft es ab"
+msgstr ""
+
+#: blocks/angebot-details/render.php:93
+msgid "Das ist enthalten"
+msgstr ""
+
+#: blocks/angebote/render.php:62
+msgid "Nur für Sie sichtbar: Es sind noch keine Angebote veröffentlicht."
+msgstr ""
+
+#: blocks/angebote/render.php:64
+msgid "Angebot anlegen"
+msgstr ""
+
+#: blocks/angebote/render.php:125
+msgid "Mehr erfahren"
+msgstr ""
+
+#: blocks/demo-hinweis/render.php:19
+msgid "Nur für Sie sichtbar:"
+msgstr ""
+
+#: blocks/einsatzgebiet/render.php:15
+msgid "Einsatzgebiet wird nicht angezeigt: Die Arbeitsweise umfasst keine Hausbesuche oder es ist kein Gebiet hinterlegt (Praxis → Einstellungen)."
+msgstr ""
+
+#: blocks/einsatzgebiet/render.php:23
+msgid "Hausbesuche in"
+msgstr ""
+
+#: blocks/einsatzgebiet/render.php:29
+#: includes/class-admin-einstellungen.php:101
+#: includes/class-admin-einstellungen.php:243
+msgid "Fahrtkosten"
+msgstr ""
+
+#: blocks/galerie/render.php:30
+msgid "Diese Galerie enthält noch keine Bilder oder ist nicht veröffentlicht (Menü „Galerien“)."
+msgstr ""
+
+#. translators: 1: aktuelles Bild, 2: Anzahl
+#: blocks/galerie/render.php:56
+#, php-format
+msgid "Bild %1$d von %2$d"
+msgstr ""
+
+#. translators: %d: Anzahl sichtbarer Bilder
+#: blocks/galerie/render.php:58
+#, php-format
+msgid "%d Bilder angezeigt"
+msgstr ""
+
+#: blocks/galerie/render.php:71
+msgid "Bilder filtern"
+msgstr ""
+
+#: blocks/galerie/render.php:72
+#: includes/class-anfrage-tabelle.php:98
+msgid "Alle"
+msgstr ""
+
+#: blocks/galerie/render.php:100
+msgid "(große Ansicht öffnen)"
+msgstr ""
+
+#: blocks/galerie/render.php:110
+msgid "Große Bildansicht"
+msgstr ""
+
+#: blocks/galerie/render.php:113
+msgid "Große Bildansicht schließen"
+msgstr ""
+
+#: blocks/galerie/render.php:118
+msgid "Vorheriges Bild"
+msgstr ""
+
+#: blocks/galerie/render.php:119
+msgid "Nächstes Bild"
+msgstr ""
+
+#: blocks/kontaktdaten/render.php:19
+msgid "Es sind keine Kontaktdaten hinterlegt (Praxis → Einstellungen). Der Block wird nicht angezeigt."
+msgstr ""
+
+#: blocks/kontaktdaten/render.php:39
+#: includes/class-anfrage-verwaltung.php:34
+#: includes/class-anfrage-verwaltung.php:43
+msgid "Praxis"
+msgstr ""
+
+#: blocks/kurs-termine/render.php:19
+msgid "Die Kurstermine erscheinen nur auf der Seite eines Kurses."
+msgstr ""
+
+#: blocks/kurs-termine/render.php:28
+msgid "Dieser Kurs hat keine kommenden Termine. Ergänzen Sie Termine in der Seitenleiste unter „Kurstermine“."
+msgstr ""
+
+#: blocks/kurs-termine/render.php:33
+msgid "Kommende Termine"
+msgstr ""
+
+#: blocks/kurs-termine/render.php:54
+msgid "Zu diesem Termin anfragen"
+msgstr ""
+
+#: blocks/kurs-termine/render.php:62
+msgid "Eine Anfrage ist noch keine verbindliche Anmeldung. Angaben zu freien Plätzen geben den genannten Stand wieder."
+msgstr ""
+
+#: blocks/kurse/render.php:26
+msgid "Es gibt keine veröffentlichten Kurse mit kommenden Terminen. Der Bereich wird Besuchern nicht angezeigt."
+msgstr ""
+
+#. translators: %s: Datum des nächsten Termins
+#: blocks/kurse/render.php:58
+#, php-format
+msgid "Nächster Termin: %s"
+msgstr ""
+
+#: blocks/kurse/render.php:74
+msgid "Termine"
+msgstr ""
+
+#. translators: %d: Anzahl Termine
+#: blocks/kurse/render.php:78
+#, php-format
+msgid "%d kommender Termin"
+msgid_plural "%d kommende Termine"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/kurse/render.php:89
+msgid "Termine ansehen"
+msgstr ""
+
+#: blocks/passende-artikel/render.php:21
+msgid "Noch kein veröffentlichter Artikel verweist auf dieses Angebot. Den Verweis setzen Sie im Artikel unter „Passende Angebote“."
+msgstr ""
+
+#: blocks/preisuebersicht/render.php:37
+msgid "Keine aktiven Angebote mit Dauer oder Preis – die Preisübersicht wird nicht angezeigt."
+msgstr ""
+
+#: blocks/preisuebersicht/render.php:42
+#: assets/js/ssr-bloecke.js:69
+msgid "Angebote mit Dauer und Preis"
+msgstr ""
+
+#: blocks/preisuebersicht/render.php:50
+#: includes/class-angebot-typ.php:33
+#: includes/class-demo-verwaltung.php:46
+msgid "Angebot"
+msgstr ""
+
+#: blocks/preisuebersicht/render.php:59
+#: blocks/preisuebersicht/render.php:60
+#: includes/class-angebot-liste.php:86
+msgid "keine Angabe"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:32
+#: includes/class-admin-einstellungen.php:33
+#: includes/class-anfrage-verwaltung.php:78
+#: assets/js/ssr-bloecke.js:181
+msgid "Einstellungen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:51
+msgid "Praxis – Einstellungen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:53
+msgid "Diese Angaben erscheinen überall auf der Website, wo Kontaktdaten oder Orte angezeigt werden. Leere Felder werden nicht angezeigt."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:58
+msgid "Kontakt"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:65
+#: includes/class-assistent.php:302
+msgid "E-Mail-Adresse (öffentlich)"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:70
+msgid "Arbeitsorte"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:73
+#: includes/class-admin-einstellungen.php:76
+#: includes/class-assistent.php:309
+msgid "Arbeitsweise"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:83
+msgid "Solange „Noch offen“ gewählt ist, nennt die Website weder eine Praxisadresse noch Hausbesuche oder ein Einsatzgebiet – auch wenn die Felder unten ausgefüllt sind."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:88
+#: includes/class-admin-einstellungen.php:241
+#: includes/class-assistent.php:318
+msgid "Praxisadresse"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:91
+msgid "Wird nur angezeigt, wenn die Arbeitsweise eine Praxis umfasst."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:95
+#: includes/class-admin-einstellungen.php:242
+msgid "Einsatzgebiet"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:104
+msgid "Einsatzgebiet und Fahrtkosten werden nur angezeigt, wenn die Arbeitsweise Hausbesuche umfasst."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:109
+msgid "Seiten"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:112
+msgid "Kontaktseite"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:120
+msgid "— Keine —"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:125
+msgid "Ziel aller Schaltflächen „Anfrage stellen“. Ohne Kontaktseite werden diese Schaltflächen ausgeblendet."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:132
+msgid "Wissensbereich-Seite"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:140
+msgid "— Automatisch (Beitragsseite bzw. Beispielseite „Wissen“) —"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:145
+msgid "Diese Seite und ihre Menülinks werden Besuchern erst angezeigt, wenn mindestens ein echter Artikel veröffentlicht ist. Beispielartikel zählen nicht."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:150
+#: includes/class-anfrage-typ.php:37
+#: includes/class-anfrage-verwaltung.php:44
+#: includes/class-anfrage-verwaltung.php:73
+#: includes/class-datenschutz.php:96
+msgid "Anfragen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:153
+#: includes/class-assistent.php:340
+msgid "Anfragen senden an"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:156
+msgid "Leer: an die Verwaltungs-E-Mail-Adresse der Website. Für zuverlässigen Versand empfiehlt sich ein SMTP-Plugin."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:160
+#: includes/class-assistent.php:345
+msgid "Testmodus"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:163
+#: includes/class-assistent.php:348
+msgid "Anfragen nur speichern, nicht per E-Mail versenden"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:167
+msgid "Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb. Testanfragen werden nach 7 Tagen gelöscht."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:168
+#: includes/class-assistent.php:356
+msgid "Ihr Formular versendet derzeit echte Anfragen."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:174
+msgid "Automatisch löschen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:176
+msgid "Welche Anfragen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:177
+msgid "Erledigte Anfragen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:178
+#: includes/class-anfrage-verwaltung.php:107
+msgid "Alle Anfragen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:180
+msgid "nach"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:182
+msgid "Tagen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:183
+msgid "0 = nicht automatisch löschen. Erledigte Anfragen zählen ab dem Tag, an dem sie als erledigt markiert wurden. Spamverdacht wird nach 30 Tagen gelöscht."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:187
+msgid "Datenschutzhinweis im Formular"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:191
+msgid "Als Pflicht-Kontrollkästchen anzeigen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:192
+msgid "Ein Link zur Datenschutzerklärung wird automatisch ergänzt, wenn unter Einstellungen → Datenschutz eine Seite festgelegt ist."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:197
+msgid "Beim Löschen des Plugins"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:200
+msgid "Daten"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:203
+msgid "Alle Daten des Plugins beim Löschen endgültig entfernen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:204
+msgid "Betrifft Angebote, Kurse, Galerien, Anfragen, deren Kategorien, die Rolle „Praxisteam“ und diese Einstellungen. Seiten, Beiträge und Bilder der Mediathek bleiben erhalten. Ohne Haken bleiben alle Daten erhalten; Deaktivieren löscht nie etwas."
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:209
+msgid "Einstellungen speichern"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:212
+msgid "Was Besucher derzeit sehen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:225
+msgid "Noch offen (keine Orte nennen)"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:226
+#: includes/class-angebot-typ.php:205
+#: includes/class-angebot-typ.php:346
+msgid "In der Praxis"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:227
+msgid "Hausbesuche"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:228
+msgid "Praxis und Hausbesuche"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:244
+msgid "Anfrage-Schaltflächen"
+msgstr ""
+
+#: includes/class-admin-einstellungen.php:251
+msgid "wird nicht angezeigt"
+msgstr ""
+
+#: includes/class-anfrage-formular.php:157
+msgid "Bitte geben Sie Ihren Namen an."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:160
+msgid "Bitte geben Sie Ihre E-Mail-Adresse an."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:162
+msgid "Bitte prüfen Sie Ihre E-Mail-Adresse, zum Beispiel name@beispiel.de."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:166
+msgid "Bitte geben Sie die Telefonnummer nur mit Ziffern und üblichen Trennzeichen an."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:179
+msgid "Bitte schreiben Sie eine kurze Nachricht."
+msgstr ""
+
+#. translators: %d: Höchstzahl Zeichen
+#: includes/class-anfrage-formular.php:183
+#, php-format
+msgid "Ihre Nachricht ist zu lang. Bitte kürzen Sie sie auf höchstens %d Zeichen."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:188
+msgid "Bitte bestätigen Sie, dass Sie den Datenschutzhinweis gelesen haben."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:207
+msgid "Von Ihrem Anschluss wurden in kurzer Zeit sehr viele Anfragen gesendet. Bitte warten Sie einige Minuten und senden Sie das Formular dann erneut – Ihre Eingaben bleiben erhalten."
+msgstr ""
+
+#. translators: %s: Name
+#: includes/class-anfrage-formular.php:227
+#: includes/class-anfrage-verwaltung.php:108
+#, php-format
+msgid "Anfrage von %s"
+msgstr ""
+
+#: includes/class-anfrage-formular.php:236
+msgid "Ihre Anfrage konnte gerade nicht gespeichert werden. Bitte versuchen Sie es erneut oder nutzen Sie Telefon oder E-Mail."
+msgstr ""
+
+#: includes/class-anfrage-formular.php:274
+msgid "Allgemeine Frage"
+msgstr ""
+
+#. translators: %s: Kurstitel
+#: includes/class-anfrage-formular.php:324
+#, php-format
+msgid "Kurs: %s (gewählter Termin nicht mehr verfügbar)"
+msgstr ""
+
+#: includes/class-anfrage-formular.php:338
+msgid "Mehr als zwei Links in der Nachricht"
+msgstr ""
+
+#: includes/class-anfrage-formular.php:343
+msgid "Identische Feldinhalte"
+msgstr ""
+
+#. translators: 1: Website-Name, 2: Bezug, 3: Name
+#: includes/class-anfrage-mail.php:48
+#, php-format
+msgid "[%1$s] Neue Anfrage: %2$s – %3$s"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:54
+msgid "Über das Formular auf Ihrer Website ist eine neue Anfrage eingegangen."
+msgstr ""
+
+#: includes/class-anfrage-mail.php:56
+msgid "Name:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:57
+msgid "E-Mail:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:60
+msgid "Telefon:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:62
+msgid "Worum geht es:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:64
+msgid "Nachricht:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:67
+msgid "Sie können direkt auf diese E-Mail antworten. Alle Anfragen finden Sie auch in der Verwaltung:"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:87
+msgid "Das Mailsystem hat die Nachricht nicht angenommen."
+msgstr ""
+
+#: includes/class-anfrage-mail.php:110
+msgid "Gesendet"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:111
+msgid "Fehlgeschlagen"
+msgstr ""
+
+#: includes/class-anfrage-mail.php:112
+msgid "Nicht gesendet"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:53
+#: includes/class-anfrage-verwaltung.php:121
+#: includes/class-datenschutz.php:116
+msgid "Worum geht es"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:54
+#: includes/class-anfrage-verwaltung.php:110
+#: includes/class-datenschutz.php:100
+msgid "Eingegangen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:55
+#: includes/class-anfrage-verwaltung.php:111
+#: includes/class-demo-verwaltung.php:108
+msgid "Status"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:121
+#: includes/class-anfrage-verwaltung.php:147
+msgid "Als erledigt markieren"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:122
+#: includes/class-anfrage-verwaltung.php:150
+msgid "Wieder öffnen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:123
+#: includes/class-anfrage-verwaltung.php:158
+msgid "Endgültig löschen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:135
+msgid "Sammelaktion wählen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:136
+msgid "Sammelaktionen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:141
+#: assets/js/galerie-panel.js:144
+msgid "Übernehmen"
+msgstr ""
+
+#. translators: %s: Name
+#: includes/class-anfrage-tabelle.php:154
+#, php-format
+msgid "Anfrage von %s auswählen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:165
+msgid "Ansehen"
+msgstr ""
+
+#: includes/class-anfrage-tabelle.php:201
+msgid "Keine Anfragen in dieser Ansicht."
+msgstr ""
+
+#: includes/class-anfrage-typ.php:38
+msgid "Anfrage"
+msgstr ""
+
+#: includes/class-anfrage-typ.php:87
+msgid "Offen"
+msgstr ""
+
+#: includes/class-anfrage-typ.php:88
+msgid "Erledigt"
+msgstr ""
+
+#: includes/class-anfrage-typ.php:89
+msgid "Spamverdacht"
+msgstr ""
+
+#: includes/class-anfrage-typ.php:90
+msgid "Test"
+msgstr ""
+
+#: includes/class-anfrage-typ.php:105
+msgid "Praxisteam"
+msgstr ""
+
+#. translators: %d: Anzahl offener Anfragen
+#: includes/class-anfrage-verwaltung.php:40
+#, php-format
+msgid "%d offene Anfrage"
+msgid_plural "%d offene Anfragen"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-anfrage-verwaltung.php:76
+msgid "Testmodus aktiv:"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:76
+msgid "Neue Anfragen werden gespeichert, aber nicht per E-Mail versendet. Besucher sehen einen entsprechenden Hinweis."
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:98
+msgid "Anfrage nicht gefunden"
+msgstr ""
+
+#. translators: %s: Bezug
+#: includes/class-anfrage-verwaltung.php:104
+#, php-format
+msgid "Ihre Anfrage: %s"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:112
+msgid "E-Mail-Versand"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:118
+msgid "Grund für den Spamverdacht:"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:127
+#: includes/class-datenschutz.php:120
+msgid "Nachricht"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:130
+msgid "Per E-Mail antworten"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:153
+msgid "Kein Spam – zustellen"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:156
+msgid "Erneut senden"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:187
+msgid "Sie dürfen Anfragen nicht verwalten."
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:273
+msgid "Bitte wählen Sie mindestens eine Anfrage und eine Sammelaktion aus."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:280
+#, php-format
+msgid "Als erledigt markiert: %d"
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:282
+#, php-format
+msgid "Wieder geöffnet: %d"
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:284
+#, php-format
+msgid "Zugestellt: %d"
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:286
+#, php-format
+msgid "Erfolgreich gesendet: %d"
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:288
+#, php-format
+msgid "Endgültig gelöscht: %d"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:292
+msgid "Der Versand ist fehlgeschlagen. Prüfen Sie die E-Mail-Einstellungen der Website (z. B. ein SMTP-Plugin)."
+msgstr ""
+
+#. translators: %d: Anzahl übersprungener Anfragen
+#: includes/class-anfrage-verwaltung.php:296
+#, php-format
+msgid "%d Anfragen wurden übersprungen, weil die Aktion für ihren Status nicht vorgesehen ist."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-anfrage-verwaltung.php:318
+#, php-format
+msgid "%d Anfrage konnte nicht per E-Mail zugestellt werden. Sie ist gespeichert und kann erneut gesendet werden."
+msgid_plural "%d Anfragen konnten nicht per E-Mail zugestellt werden. Sie sind gespeichert und können erneut gesendet werden."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-anfrage-verwaltung.php:323
+#: includes/class-assistent.php:406
+msgid "Anfragen ansehen"
+msgstr ""
+
+#: includes/class-anfrage-verwaltung.php:339
+msgid "Anfragen: Testmodus aktiv"
+msgstr ""
+
+#: includes/class-angebot-liste.php:45
+#: includes/class-angebot-liste.php:65
+msgid "Aktiv"
+msgstr ""
+
+#: includes/class-angebot-liste.php:47
+msgid "Reihenfolge"
+msgstr ""
+
+#: includes/class-angebot-liste.php:66
+msgid "Inaktiv"
+msgstr ""
+
+#. translators: %s: Titel des Angebots
+#: includes/class-angebot-liste.php:73
+#, php-format
+msgid "„%s“ deaktivieren"
+msgstr ""
+
+#. translators: %s: Titel des Angebots
+#: includes/class-angebot-liste.php:75
+#, php-format
+msgid "„%s“ aktivieren"
+msgstr ""
+
+#: includes/class-angebot-liste.php:80
+msgid "Deaktivieren"
+msgstr ""
+
+#: includes/class-angebot-liste.php:80
+msgid "Aktivieren"
+msgstr ""
+
+#. translators: %s: Titel des Angebots
+#: includes/class-angebot-liste.php:94
+#, php-format
+msgid "„%s“ nach oben verschieben"
+msgstr ""
+
+#. translators: %s: Titel des Angebots
+#: includes/class-angebot-liste.php:96
+#, php-format
+msgid "„%s“ nach unten verschieben"
+msgstr ""
+
+#: includes/class-angebot-liste.php:160
+#: includes/class-angebot-liste.php:190
+msgid "Sie dürfen dieses Angebot nicht ändern."
+msgstr ""
+
+#. translators: %s: Titel
+#: includes/class-angebot-liste.php:271
+#, php-format
+msgid "„%s“ ist jetzt aktiv und öffentlich sichtbar."
+msgstr ""
+
+#. translators: %s: Titel
+#: includes/class-angebot-liste.php:273
+#, php-format
+msgid "„%s“ ist jetzt inaktiv und nicht mehr öffentlich sichtbar."
+msgstr ""
+
+#. translators: %s: Titel
+#: includes/class-angebot-liste.php:275
+#, php-format
+msgid "Die Reihenfolge von „%s“ wurde geändert."
+msgstr ""
+
+#: includes/class-angebot-typ.php:32
+#: includes/class-angebot-typ.php:34
+#: includes/class-vorlagen.php:56
+msgid "Angebote"
+msgstr ""
+
+#: includes/class-angebot-typ.php:35
+#: includes/class-angebot-typ.php:38
+msgid "Neues Angebot"
+msgstr ""
+
+#: includes/class-angebot-typ.php:36
+msgid "Neues Angebot anlegen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:37
+msgid "Angebot bearbeiten"
+msgstr ""
+
+#: includes/class-angebot-typ.php:39
+msgid "Angebot ansehen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:40
+msgid "Angebote ansehen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:41
+msgid "Angebote durchsuchen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:42
+msgid "Keine Angebote gefunden."
+msgstr ""
+
+#: includes/class-angebot-typ.php:43
+msgid "Keine Angebote im Papierkorb."
+msgstr ""
+
+#: includes/class-angebot-typ.php:44
+msgid "Alle Angebote"
+msgstr ""
+
+#: includes/class-angebot-typ.php:45
+#: includes/class-vorlagen.php:52
+msgid "Angebotsübersicht"
+msgstr ""
+
+#: includes/class-angebot-typ.php:46
+msgid "Angebotsbild"
+msgstr ""
+
+#: includes/class-angebot-typ.php:47
+msgid "Angebotsbild festlegen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:48
+msgid "Angebotsbild entfernen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:49
+msgid "Angebot veröffentlicht und aktiv."
+msgstr ""
+
+#: includes/class-angebot-typ.php:50
+msgid "Angebot ist jetzt inaktiv (Entwurf)."
+msgstr ""
+
+#: includes/class-angebot-typ.php:51
+msgid "Angebot aktualisiert."
+msgstr ""
+
+#: includes/class-angebot-typ.php:53
+msgid "Leistungen wie Gesundheitstraining, Ernährungsberatung oder Seniorenfitness."
+msgstr ""
+
+#: includes/class-angebot-typ.php:56
+#: includes/class-angebot-typ.php:58
+msgctxt "URL-Teil der Angebotsübersicht"
+msgid "angebote"
+msgstr ""
+
+#: includes/class-angebot-typ.php:75
+msgid "Bereiche"
+msgstr ""
+
+#: includes/class-angebot-typ.php:76
+msgid "Bereich"
+msgstr ""
+
+#: includes/class-angebot-typ.php:77
+msgid "Neuen Bereich anlegen"
+msgstr ""
+
+#: includes/class-angebot-typ.php:78
+msgid "Bereich bearbeiten"
+msgstr ""
+
+#: includes/class-angebot-typ.php:79
+msgid "Alle Bereiche"
+msgstr ""
+
+#: includes/class-angebot-typ.php:211
+#: includes/class-angebot-typ.php:347
+msgid "Als Hausbesuch"
+msgstr ""
+
+#: includes/class-angebot-typ.php:217
+msgid "Praxis oder Hausbesuch"
+msgstr ""
+
+#: includes/class-angebot-typ.php:279
+#: assets/js/angebot-panel.js:105
+#: assets/js/kurs-panel.js:59
+msgid "Preis auf Anfrage"
+msgstr ""
+
+#. translators: %s: Betrag mit Währung
+#: includes/class-angebot-typ.php:292
+#, php-format
+msgid "ab %s"
+msgstr ""
+
+#: includes/class-angebot-typ.php:348
+msgid "In der Praxis oder als Hausbesuch"
+msgstr ""
+
+#: includes/class-assistent.php:38
+#: includes/class-assistent.php:128
+msgid "Einrichtung"
+msgstr ""
+
+#: includes/class-assistent.php:65
+msgid "Hundegesundheit Praxis:"
+msgstr ""
+
+#: includes/class-assistent.php:66
+msgid "In wenigen Schritten zu Design, Kontaktdaten und Beispielinhalten."
+msgstr ""
+
+#: includes/class-assistent.php:68
+msgid "Einrichtung starten"
+msgstr ""
+
+#: includes/class-assistent.php:80
+msgid "Design"
+msgstr ""
+
+#: includes/class-assistent.php:82
+msgid "Name, Logo und Farben"
+msgstr ""
+
+#: includes/class-assistent.php:82
+msgid "Name und Logo"
+msgstr ""
+
+#: includes/class-assistent.php:83
+msgid "Kontakt und Arbeitsweise"
+msgstr ""
+
+#: includes/class-assistent.php:84
+msgid "Anfragen und Testmodus"
+msgstr ""
+
+#: includes/class-assistent.php:85
+#: includes/class-demo-verwaltung.php:31
+#: includes/class-demo-verwaltung.php:92
+msgid "Beispielinhalte"
+msgstr ""
+
+#: includes/class-assistent.php:86
+msgid "Fertig"
+msgstr ""
+
+#: includes/class-assistent.php:129
+msgid "Schritte der Einrichtung"
+msgstr ""
+
+#: includes/class-assistent.php:174
+msgid "Speichern und weiter"
+msgstr ""
+
+#: includes/class-assistent.php:175
+msgid "Überspringen"
+msgstr ""
+
+#: includes/class-assistent.php:198
+msgid "Das Design bestimmt Farben, Schriften und die Anordnung von Bildern und Text. Inhalte bleiben beim Wechsel unverändert."
+msgstr ""
+
+#: includes/class-assistent.php:201
+msgid "Design wählen"
+msgstr ""
+
+#: includes/class-assistent.php:208
+msgid "aktiv"
+msgstr ""
+
+#: includes/class-assistent.php:215
+msgid "Für dieses Design sind angepasste Farben gespeichert."
+msgstr ""
+
+#: includes/class-assistent.php:223
+msgid "Meine gespeicherten Farben für dieses Design verwenden"
+msgstr ""
+
+#: includes/class-assistent.php:225
+msgid "Beim Wechsel merkt sich das Theme Ihre angepassten Farben je Design. Ohne Haken gelten die Vorlagenfarben."
+msgstr ""
+
+#: includes/class-assistent.php:241
+msgid "Name der Website"
+msgstr ""
+
+#: includes/class-assistent.php:245
+msgid "Untertitel"
+msgstr ""
+
+#: includes/class-assistent.php:247
+msgid "Ein kurzer Satz, z. B. „Bewegung, Ernährung und Wohlbefinden für Ihren Hund“."
+msgstr ""
+
+#: includes/class-assistent.php:250
+msgid "Logo"
+msgstr ""
+
+#: includes/class-assistent.php:254
+msgid "Logo wählen"
+msgstr ""
+
+#: includes/class-assistent.php:255
+msgid "Logo entfernen"
+msgstr ""
+
+#: includes/class-assistent.php:256
+msgid "Ohne Logo erscheint der Name der Website."
+msgstr ""
+
+#: includes/class-assistent.php:261
+msgid "Farben"
+msgstr ""
+
+#: includes/class-assistent.php:262
+msgid "Die wichtigsten Farben des aktiven Designs. Alle Farben finden Sie auch im Website-Editor unter Stile → Farben."
+msgstr ""
+
+#. translators: %s: Farbwert
+#: includes/class-assistent.php:274
+#, php-format
+msgid "Vorlage: %s"
+msgstr ""
+
+#: includes/class-assistent.php:282
+msgid "Vorlagenfarben"
+msgstr ""
+
+#: includes/class-assistent.php:283
+msgid "Alle Farben auf die Vorlage des Designs zurücksetzen"
+msgstr ""
+
+#: includes/class-assistent.php:306
+msgid "Wo arbeiten Sie?"
+msgstr ""
+
+#: includes/class-assistent.php:313
+msgid "Solange „Noch offen“ gewählt ist, nennt die Website keine Orte."
+msgstr ""
+
+#: includes/class-assistent.php:320
+msgid "Nur sichtbar, wenn Sie in einer Praxis arbeiten."
+msgstr ""
+
+#: includes/class-assistent.php:323
+msgid "Einsatzgebiet für Hausbesuche"
+msgstr ""
+
+#: includes/class-assistent.php:325
+msgid "Nur sichtbar, wenn Sie Hausbesuche anbieten."
+msgstr ""
+
+#: includes/class-assistent.php:342
+msgid "Leer: an die Verwaltungs-E-Mail-Adresse der Website."
+msgstr ""
+
+#: includes/class-assistent.php:352
+msgid "Der Testmodus ist derzeit aktiv. Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb."
+msgstr ""
+
+#: includes/class-assistent.php:354
+msgid "Empfohlen, solange Ihre Website noch im Aufbau ist. Besucher sehen über dem Formular einen Hinweis auf den Testbetrieb."
+msgstr ""
+
+#: includes/class-assistent.php:356
+msgid "Aktivieren Sie den Testmodus nur, wenn Sie das ausdrücklich möchten."
+msgstr ""
+
+#: includes/class-assistent.php:375
+msgid "Beispielinhalte zeigen, wie die Website gefüllt aussieht: Seiten, Angebote, Kurse, eine Galerie und Beispielartikel – mit gemeinfreien Fotos. Vorhandene Inhalte werden nie überschrieben."
+msgstr ""
+
+#. translators: 1: vorhandene, 2: gesamt
+#: includes/class-assistent.php:379
+#, php-format
+msgid "Vorhanden: %1$d von %2$d Beispielelementen."
+msgstr ""
+
+#: includes/class-assistent.php:381
+msgid "Einzeln ansehen"
+msgstr ""
+
+#: includes/class-assistent.php:384
+msgid "Fehlende Beispielinhalte jetzt anlegen"
+msgstr ""
+
+#: includes/class-assistent.php:386
+#: includes/class-beispiel-angebot.php:90
+#: includes/class-demo-verwaltung.php:132
+msgid "Beispiel-Startseite als Startseite festlegen"
+msgstr ""
+
+#: includes/class-assistent.php:388
+msgid "Es ist bereits eine Startseite festgelegt – sie bleibt unverändert."
+msgstr ""
+
+#: includes/class-assistent.php:392
+msgid "Alle Beispielinhalte sind vorhanden."
+msgstr ""
+
+#: includes/class-assistent.php:394
+msgid "Der Import ändert den Testmodus nicht. Beispielangebote „Physiotherapie“ und „Tierheilpraktik“ sowie die Beispielartikel bleiben Entwürfe."
+msgstr ""
+
+#: includes/class-assistent.php:404
+msgid "Website ansehen"
+msgstr ""
+
+#: includes/class-assistent.php:405
+msgid "Angebote bearbeiten"
+msgstr ""
+
+#: includes/class-assistent.php:407
+msgid "Alle Einstellungen"
+msgstr ""
+
+#: includes/class-assistent.php:408
+msgid "Beispielinhalte verwalten"
+msgstr ""
+
+#: includes/class-assistent.php:411
+msgid "Design & Farben"
+msgstr ""
+
+#: includes/class-assistent.php:413
+msgid "Die Grundeinrichtung ist abgeschlossen. Sie können jeden Schritt jederzeit wiederholen."
+msgstr ""
+
+#: includes/class-assistent.php:419
+msgid "Bitte ersetzen Sie die Platzhalter in Impressum und Datenschutzerklärung durch geprüfte Texte, bevor Sie die Website veröffentlichen."
+msgstr ""
+
+#: includes/class-assistent.php:428
+msgid "Sie dürfen die Einrichtung nicht ändern."
+msgstr ""
+
+#: includes/class-assistent.php:445
+msgid "Design gespeichert."
+msgstr ""
+
+#: includes/class-assistent.php:466
+msgid "Name, Logo und Farben gespeichert."
+msgstr ""
+
+#: includes/class-assistent.php:470
+msgid "Bitte prüfen Sie die Lesbarkeit:"
+msgstr ""
+
+#: includes/class-assistent.php:482
+msgid "Gespeichert."
+msgstr ""
+
+#. translators: 1: erstellt, 2: übersprungen
+#: includes/class-assistent.php:489
+#, php-format
+msgid "Beispielinhalte: %1$d angelegt, %2$d bereits vorhanden."
+msgstr ""
+
+#: includes/class-assistent.php:521
+msgid "Ihre Eingabe wurde nicht gespeichert, damit nichts unbemerkt überschrieben wird. Prüfen Sie den aktuellen Stand und speichern Sie erneut."
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:87
+msgid "Willkommen bei Hundegesundheit Praxis"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:88
+msgid "Möchten Sie die Website gleich mit Beispielinhalten füllen? Angelegt werden Seiten (Startseite, Über mich, Galerie, Kontakt, Wissen, Impressum, Datenschutz), Angebote, Kurse mit Terminen, eine Galerie, Beispielartikel und das Hauptmenü – mit gemeinfreien Fotos. Alles lässt sich bearbeiten oder später unter „Praxis → Beispielinhalte“ wieder entfernen. Der Testmodus des Formulars wird dabei nicht verändert."
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:93
+msgid "Beispielinhalte anlegen"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:94
+msgid "Nein, danke"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:95
+msgid "Erst die Einrichtung starten"
+msgstr ""
+
+#: includes/class-beispiel-angebot.php:126
+#: includes/class-demo-verwaltung.php:174
+msgid "Keine Berechtigung."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-beispiel-angebot.php:140
+#, php-format
+msgid "Beispielinhalte: %d Elemente angelegt. Jetzt können Sie Design, Name und Kontaktdaten einrichten."
+msgstr ""
+
+#: includes/class-bindings.php:31
+#: includes/class-bindings.php:163
+msgid "Kontaktdaten (Hundegesundheit Praxis)"
+msgstr ""
+
+#: includes/class-bindings.php:38
+#: includes/class-bindings.php:164
+msgid "Seitenverweise (Hundegesundheit Praxis)"
+msgstr ""
+
+#: includes/class-bindings.php:165
+msgid "(nicht hinterlegt – wird ausgeblendet)"
+msgstr ""
+
+#: includes/class-datenschutz.php:35
+#: includes/class-datenschutz.php:49
+msgid "Anfragen (Hundegesundheit Praxis)"
+msgstr ""
+
+#: includes/class-datenschutz.php:161
+msgid "Vorschlag – bitte an Ihre tatsächliche Verarbeitung anpassen und rechtlich prüfen lassen."
+msgstr ""
+
+#: includes/class-datenschutz.php:162
+msgid "Wenn Sie uns über das Anfrageformular kontaktieren, speichern wir Ihren Namen, Ihre E-Mail-Adresse, optional Ihre Telefonnummer, das gewählte Thema und Ihre Nachricht, um Ihre Anfrage zu beantworten. Ihre IP-Adresse wird nicht gespeichert; zum Schutz vor Missbrauch wird sie für kurze Zeit nur in nicht umkehrbar verschlüsselter Form verwendet."
+msgstr ""
+
+#. translators: %d: Tage
+#: includes/class-datenschutz.php:167
+#, php-format
+msgid "Erledigte Anfragen werden nach %d Tagen automatisch gelöscht."
+msgstr ""
+
+#: includes/class-datenschutz.php:170
+msgid "Anfragen werden gelöscht, sobald sie für die Bearbeitung nicht mehr benötigt werden."
+msgstr ""
+
+#: includes/class-demo-import.php:55
+#: includes/class-demo-import.php:103
+msgid "Die Beispieldaten konnten nicht gelesen werden."
+msgstr ""
+
+#: includes/class-demo-import.php:230
+msgid "nach dem Import bearbeitet"
+msgstr ""
+
+#: includes/class-demo-import.php:242
+msgid "wird noch verwendet"
+msgstr ""
+
+#. translators: 1: Urheber, 2: Lizenz, 3: Quelle
+#: includes/class-demo-import.php:357
+#, php-format
+msgid "Beispielbild. Foto: %1$s, Lizenz: %2$s, Quelle: %3$s"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:45
+msgid "Seite"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:47
+#: includes/class-kurs-typ.php:34
+msgid "Kurs"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:48
+msgid "Beispielartikel"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:49
+#: includes/class-galerie-typ.php:35
+#: assets/js/ssr-bloecke.js:86
+msgid "Galerie"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:50
+msgid "Menü"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:84
+msgid "nicht vorhanden"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:85
+msgid "unverändert"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:86
+msgid "von Ihnen bearbeitet"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:105
+msgid "Beispielinhalte helfen beim Einstieg. Sie werden nie über Ihre eigenen Inhalte geschrieben. Von Ihnen bearbeitete Beispielinhalte bleiben beim Aktualisieren und Entfernen erhalten, sofern Sie nichts anderes wählen."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:108
+msgid "Art"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:108
+msgid "Titel"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:126
+msgid "Aktionen"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:137
+msgid "Wirkt auch, wenn alle Beispielinhalte schon vorhanden sind. Sonst zeigt die Startseite die neuesten Beiträge."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:138
+msgid "Es ist bereits eine Startseite festgelegt – sie bleibt unverändert (Einstellungen → Lesen)."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:143
+msgid "Fehlende Beispielinhalte anlegen"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:144
+msgid "Unveränderte auf den neuesten Stand bringen"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:147
+#: includes/class-demo-verwaltung.php:156
+msgid "Beispielinhalte entfernen"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:152
+msgid "Seiten, Angebote, Kurse und Artikel kommen in den Papierkorb, Menüs und Galerien werden gelöscht. Beispielbilder werden nur gelöscht, wenn sie nirgends mehr verwendet werden."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:153
+msgid "Auch von mir bearbeitete Beispielinhalte entfernen"
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:154
+msgid "Dazu zur Bestätigung unten „ENTFERNEN“ eingeben."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:155
+msgid "Bestätigung (nur für bearbeitete Inhalte nötig)"
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-demo-verwaltung.php:182
+#, php-format
+msgid "%d Beispielelemente angelegt."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-demo-verwaltung.php:187
+#, php-format
+msgid "%d Beispielelemente aktualisiert."
+msgstr ""
+
+#. translators: %d: Anzahl
+#: includes/class-demo-verwaltung.php:193
+#, php-format
+msgid "%d Beispielelemente entfernt."
+msgstr ""
+
+#: includes/class-demo-verwaltung.php:196
+msgid "Bearbeitete Inhalte wurden behalten, weil die Bestätigung fehlte."
+msgstr ""
+
+#: includes/class-galerie-typ.php:34
+#: includes/class-galerie-typ.php:36
+msgid "Galerien"
+msgstr ""
+
+#: includes/class-galerie-typ.php:37
+msgid "Neue Galerie"
+msgstr ""
+
+#: includes/class-galerie-typ.php:38
+msgid "Neue Galerie anlegen"
+msgstr ""
+
+#: includes/class-galerie-typ.php:39
+msgid "Galerie bearbeiten"
+msgstr ""
+
+#: includes/class-galerie-typ.php:40
+msgid "Alle Galerien"
+msgstr ""
+
+#: includes/class-galerie-typ.php:41
+msgid "Keine Galerien gefunden."
+msgstr ""
+
+#: includes/class-galerie-typ.php:42
+msgid "Keine Galerien im Papierkorb."
+msgstr ""
+
+#: includes/class-galerie-typ.php:66
+msgid "Bildkategorien"
+msgstr ""
+
+#: includes/class-galerie-typ.php:67
+msgid "Bildkategorie"
+msgstr ""
+
+#: includes/class-galerie-typ.php:68
+msgid "Neue Bildkategorie anlegen"
+msgstr ""
+
+#: includes/class-galerie-typ.php:69
+msgid "Alle Bildkategorien"
+msgstr ""
+
+#: includes/class-hinweise.php:55
+msgid "Rechtstexte fehlen:"
+msgstr ""
+
+#: includes/class-hinweise.php:56
+msgid "Diese veröffentlichten Seiten enthalten noch Platzhalter statt geprüfter Texte:"
+msgstr ""
+
+#: includes/class-kurs-typ.php:33
+#: includes/class-kurs-typ.php:35
+#: includes/class-vorlagen.php:91
+msgid "Kurse"
+msgstr ""
+
+#: includes/class-kurs-typ.php:36
+#: includes/class-kurs-typ.php:39
+msgid "Neuer Kurs"
+msgstr ""
+
+#: includes/class-kurs-typ.php:37
+msgid "Neuen Kurs anlegen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:38
+msgid "Kurs bearbeiten"
+msgstr ""
+
+#: includes/class-kurs-typ.php:40
+msgid "Kurs ansehen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:41
+msgid "Kurse ansehen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:42
+msgid "Kurse durchsuchen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:43
+msgid "Keine Kurse gefunden."
+msgstr ""
+
+#: includes/class-kurs-typ.php:44
+msgid "Keine Kurse im Papierkorb."
+msgstr ""
+
+#: includes/class-kurs-typ.php:45
+msgid "Alle Kurse"
+msgstr ""
+
+#: includes/class-kurs-typ.php:46
+#: includes/class-vorlagen.php:87
+msgid "Kursübersicht"
+msgstr ""
+
+#: includes/class-kurs-typ.php:47
+msgid "Kursbild"
+msgstr ""
+
+#: includes/class-kurs-typ.php:48
+msgid "Kursbild festlegen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:49
+msgid "Kursbild entfernen"
+msgstr ""
+
+#: includes/class-kurs-typ.php:51
+msgid "Kurse und Workshops mit festen Terminen."
+msgstr ""
+
+#: includes/class-kurs-typ.php:54
+#: includes/class-kurs-typ.php:56
+msgctxt "URL-Teil der Kursübersicht"
+msgid "kurse"
+msgstr ""
+
+#: includes/class-kurs-typ.php:71
+msgid "Kursarten"
+msgstr ""
+
+#: includes/class-kurs-typ.php:72
+msgid "Kursart"
+msgstr ""
+
+#: includes/class-kurs-typ.php:73
+msgid "Neue Kursart anlegen"
+msgstr ""
+
+#. translators: 1: Datum, 2: Beginn, 3: Ende
+#: includes/class-kurs-typ.php:343
+#, php-format
+msgid "%1$s, %2$s–%3$s Uhr"
+msgstr ""
+
+#. translators: 1: Beginn (Datum, Uhrzeit), 2: Ende (Datum, Uhrzeit)
+#: includes/class-kurs-typ.php:346
+#, php-format
+msgid "%1$s bis %2$s"
+msgstr ""
+
+#. translators: 1: Datum, 2: Uhrzeit
+#: includes/class-kurs-typ.php:349
+#, php-format
+msgid "%1$s, %2$s Uhr"
+msgstr ""
+
+#. translators: %s: Datum und Uhrzeit
+#: includes/class-kurs-typ.php:359
+#, php-format
+msgid "%s Uhr"
+msgstr ""
+
+#: includes/class-kurs-typ.php:369
+#: assets/js/kurs-panel.js:139
+msgid "Noch Plätze frei"
+msgstr ""
+
+#: includes/class-kurs-typ.php:370
+#: assets/js/kurs-panel.js:140
+msgid "Nur noch wenige Plätze"
+msgstr ""
+
+#: includes/class-kurs-typ.php:371
+#: assets/js/kurs-panel.js:141
+msgid "Ausgebucht"
+msgstr ""
+
+#: includes/class-kurs-typ.php:372
+#: assets/js/kurs-panel.js:142
+msgid "Fällt aus"
+msgstr ""
+
+#. translators: %d: freie Plätze
+#: includes/class-kurs-typ.php:377
+#, php-format
+msgid "(%d freier Platz)"
+msgid_plural "(%d freie Plätze)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Datum
+#: includes/class-kurs-typ.php:383
+#, php-format
+msgid "laut Stand vom %s"
+msgstr ""
+
+#. translators: 1: Kurs, 2: Termin
+#: includes/class-kurs-typ.php:447
+#, php-format
+msgid "Kurs: %1$s – %2$s"
+msgstr ""
+
+#: includes/class-termin-schnittstelle.php:40
+msgid "Nur Termine dieses Kurses (ID)."
+msgstr ""
+
+#: includes/class-vorlagen.php:38
+msgid "Einzelnes Angebot"
+msgstr ""
+
+#: includes/class-vorlagen.php:39
+msgid "Seite eines Angebots mit Details und Anfrage-Schaltfläche."
+msgstr ""
+
+#: includes/class-vorlagen.php:53
+msgid "Übersicht aller aktiven Angebote."
+msgstr ""
+
+#: includes/class-vorlagen.php:72
+msgid "Einzelner Kurs"
+msgstr ""
+
+#: includes/class-vorlagen.php:73
+msgid "Seite eines Kurses mit Terminen."
+msgstr ""
+
+#: includes/class-vorlagen.php:88
+msgid "Übersicht der Kurse mit kommenden Terminen."
+msgstr ""
+
+#: includes/class-vorlagen.php:93
+msgid "Derzeit sind keine Termine geplant."
+msgstr ""
+
+#: includes/class-wissen.php:219
+msgid "Erscheint erst, wenn ein eigener Artikel veröffentlicht ist."
+msgstr ""
+
+#: includes/class-wissen.php:247
+msgid "Noch nicht öffentlich:"
+msgstr ""
+
+#: includes/class-wissen.php:248
+msgid "Diese Seite erscheint für Besucher erst, sobald ein echter Artikel veröffentlicht ist. Beispielartikel zählen nicht."
+msgstr ""
+
+#: assets/js/angebot-panel.js:53
+msgid "Wie in den Einstellungen"
+msgstr ""
+
+#: assets/js/angebot-panel.js:63
+msgid "Angebotsdetails"
+msgstr ""
+
+#: assets/js/angebot-panel.js:71
+msgid "z. B. „60 Minuten“. Leer lassen, wenn keine Angabe passt."
+msgstr ""
+
+#: assets/js/angebot-panel.js:77
+msgid "Für wen ist das Angebot?"
+msgstr ""
+
+#: assets/js/angebot-panel.js:84
+msgid "Ablauf (ein Schritt pro Zeile)"
+msgstr ""
+
+#: assets/js/angebot-panel.js:91
+msgid "Leistungsumfang (ein Punkt pro Zeile)"
+msgstr ""
+
+#: assets/js/angebot-panel.js:99
+#: assets/js/kurs-panel.js:53
+msgid "Preisangabe"
+msgstr ""
+
+#: assets/js/angebot-panel.js:102
+#: assets/js/kurs-panel.js:56
+msgid "Keine Preisangabe"
+msgstr ""
+
+#: assets/js/angebot-panel.js:103
+#: assets/js/kurs-panel.js:57
+msgid "Fester Preis"
+msgstr ""
+
+#: assets/js/angebot-panel.js:104
+#: assets/js/kurs-panel.js:58
+msgid "Ab-Preis"
+msgstr ""
+
+#: assets/js/angebot-panel.js:116
+msgid "Betrag in Euro"
+msgstr ""
+
+#: assets/js/angebot-panel.js:117
+msgid "z. B. 45 oder 45,50"
+msgstr ""
+
+#: assets/js/angebot-panel.js:128
+#: assets/js/kurs-panel.js:68
+msgid "Einheit"
+msgstr ""
+
+#: assets/js/angebot-panel.js:129
+msgid "z. B. „je Termin“ oder „für 5 Termine“"
+msgstr ""
+
+#: assets/js/angebot-panel.js:134
+msgid "Ohne Betrag wird kein Preis angezeigt."
+msgstr ""
+
+#: assets/js/angebot-panel.js:140
+msgid "Arbeitsweise „Noch offen“: Bei diesem Angebot wird kein Ort angezeigt."
+msgstr ""
+
+#: assets/js/angebot-panel.js:142
+msgid "Einstellungen öffnen"
+msgstr ""
+
+#: assets/js/angebot-panel.js:159
+msgid "Der gespeicherte Ort passt nicht zur Arbeitsweise in den Einstellungen. Angezeigt wird der Ort aus den Einstellungen."
+msgstr ""
+
+#: assets/js/angebot-panel.js:164
+msgid "Hinweis zum Ort"
+msgstr ""
+
+#: assets/js/angebot-panel.js:165
+msgid "optional, z. B. „auch draußen möglich“"
+msgstr ""
+
+#: assets/js/angebot-panel.js:172
+#: assets/js/ssr-bloecke.js:56
+msgid "Schaltfläche „Anfrage stellen“ anzeigen"
+msgstr ""
+
+#: assets/js/angebot-panel.js:174
+msgid "Führt zur Kontaktseite; das Angebot ist im Formular vorausgewählt."
+msgstr ""
+
+#: assets/js/angebot-panel.js:175
+msgid "Es ist keine Kontaktseite festgelegt – die Schaltfläche wird erst angezeigt, wenn eine festgelegt ist."
+msgstr ""
+
+#: assets/js/angebot-panel.js:183
+#: assets/js/ssr-bloecke.js:150
+msgid "Beschriftung der Schaltfläche"
+msgstr ""
+
+#: assets/js/artikel-panel.js:39
+msgid "Es gibt noch keine aktiven Angebote."
+msgstr ""
+
+#: assets/js/artikel-panel.js:44
+#: assets/js/artikel-panel.js:60
+msgid "Passende Angebote"
+msgstr ""
+
+#: assets/js/artikel-panel.js:61
+msgid "Diese Angebote erscheinen unter dem Artikel. Der Artikel erscheint umgekehrt auf den Angebotsseiten."
+msgstr ""
+
+#: assets/js/galerie-panel.js:74
+msgid "Bild bearbeiten"
+msgstr ""
+
+#: assets/js/galerie-panel.js:80
+msgid "Fokuspunkt (bleibt beim Zuschneiden sichtbar)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:90
+msgid "Alternativtext (beschreibt das Bild für Menschen, die es nicht sehen)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:96
+msgid "Ohne Alternativtext ist das Bild für Screenreader nicht verständlich."
+msgstr ""
+
+#: assets/js/galerie-panel.js:100
+msgid "Bildunterschrift in dieser Galerie (optional)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:101
+msgid "Leer: die Bildunterschrift aus der Mediathek wird verwendet."
+msgstr ""
+
+#: assets/js/galerie-panel.js:110
+msgid "Bildkategorien (für den Filter)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:131
+msgid "Neue Kategorie"
+msgstr ""
+
+#: assets/js/galerie-panel.js:137
+msgid "Anlegen"
+msgstr ""
+
+#: assets/js/galerie-panel.js:143
+msgid "Abbrechen"
+msgstr ""
+
+#: assets/js/galerie-panel.js:213
+msgid "Bilder der Galerie"
+msgstr ""
+
+#: assets/js/galerie-panel.js:224
+msgid "Bilder auswählen und sortieren"
+msgstr ""
+
+#: assets/js/galerie-panel.js:224
+msgid "Bilder hinzufügen"
+msgstr ""
+
+#: assets/js/galerie-panel.js:227
+msgid "In der Mediathek können Sie die Reihenfolge per Ziehen ändern – oder hier mit den Pfeilen."
+msgstr ""
+
+#. translators: %d: Anzahl Bilder
+#: assets/js/galerie-panel.js:228
+#, js-format
+msgid "%d Bild(er) ohne Alternativtext."
+msgstr ""
+
+#. translators: %d: Nummer
+#: assets/js/galerie-panel.js:234
+#, js-format
+msgid "Bild %d"
+msgstr ""
+
+#. translators: %s: Bildname
+#: assets/js/galerie-panel.js:246
+#, js-format
+msgid "%s nach oben"
+msgstr ""
+
+#. translators: %s: Bildname
+#: assets/js/galerie-panel.js:249
+#, js-format
+msgid "%s nach unten"
+msgstr ""
+
+#: assets/js/galerie-panel.js:254
+msgid "Bearbeiten"
+msgstr ""
+
+#. translators: %s: Bildname
+#: assets/js/galerie-panel.js:255
+#, js-format
+msgid "%s entfernen"
+msgstr ""
+
+#: assets/js/galerie-panel.js:259
+msgid "Entfernen"
+msgstr ""
+
+#: assets/js/galerie-panel.js:269
+msgid "Darstellung"
+msgstr ""
+
+#: assets/js/galerie-panel.js:273
+msgid "Standard-Layout"
+msgstr ""
+
+#: assets/js/galerie-panel.js:274
+msgid "Kann im Block „Galerie“ je Seite abweichend gewählt werden."
+msgstr ""
+
+#: assets/js/galerie-panel.js:277
+#: assets/js/ssr-bloecke.js:102
+msgid "Natürlich (ohne Beschnitt)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:278
+msgid "Raster (gleich große Kacheln)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:279
+msgid "Reihe (seitlich blättern)"
+msgstr ""
+
+#: assets/js/galerie-panel.js:280
+#: assets/js/ssr-bloecke.js:105
+msgid "Hauptbild mit Vorschaubildern"
+msgstr ""
+
+#: assets/js/galerie-panel.js:281
+msgid "Mosaik (erstes Bild groß)"
+msgstr ""
+
+#: assets/js/kurs-panel.js:42
+msgid "Kursdetails"
+msgstr ""
+
+#: assets/js/kurs-panel.js:46
+msgid "z. B. „4 Termine à 60 Minuten“"
+msgstr ""
+
+#: assets/js/kurs-panel.js:47
+msgid "Für wen ist der Kurs?"
+msgstr ""
+
+#: assets/js/kurs-panel.js:49
+msgid "Gilt für alle Termine, wenn dort kein eigener Ort steht. Leer lassen, wenn noch offen."
+msgstr ""
+
+#: assets/js/kurs-panel.js:64
+msgid "Betrag in Cent"
+msgstr ""
+
+#: assets/js/kurs-panel.js:66
+msgid "z. B. 12000 für 120,00 €"
+msgstr ""
+
+#: assets/js/kurs-panel.js:68
+msgid "z. B. „für den ganzen Kurs“"
+msgstr ""
+
+#: assets/js/kurs-panel.js:71
+msgid "Schaltflächen „Anfrage zu diesem Termin“ anzeigen"
+msgstr ""
+
+#: assets/js/kurs-panel.js:114
+msgid "Kurstermine"
+msgstr ""
+
+#: assets/js/kurs-panel.js:118
+msgid "Noch keine Termine. Vergangene Termine werden auf der Website automatisch ausgeblendet."
+msgstr ""
+
+#: assets/js/kurs-panel.js:123
+msgid "Termin"
+msgstr ""
+
+#: assets/js/kurs-panel.js:124
+msgid "Beginn"
+msgstr ""
+
+#: assets/js/kurs-panel.js:127
+msgid "Ende (optional)"
+msgstr ""
+
+#: assets/js/kurs-panel.js:130
+msgid "Ort (optional)"
+msgstr ""
+
+#: assets/js/kurs-panel.js:136
+msgid "Verfügbarkeit"
+msgstr ""
+
+#: assets/js/kurs-panel.js:148
+msgid "Freie Plätze (optional)"
+msgstr ""
+
+#: assets/js/kurs-panel.js:150
+msgid "Stand:"
+msgstr ""
+
+#: assets/js/kurs-panel.js:151
+msgid "Hinweis (optional)"
+msgstr ""
+
+#: assets/js/kurs-panel.js:156
+msgid "Termin entfernen"
+msgstr ""
+
+#: assets/js/kurs-panel.js:159
+msgid "Termin hinzufügen"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:15
+msgid "Überschriftenebene"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:43
+msgid "Was anzeigen?"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:46
+msgid "Alles"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:47
+msgid "Nur Fakten (Dauer, Preis, Ort, Zielgruppe)"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:48
+msgid "Nur Ablauf und Leistungsumfang"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:49
+msgid "Nur Schaltfläche „Anfrage stellen“"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:60
+msgid "Praxisadresse anzeigen (falls vorhanden)"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:67
+msgid "Tabellenbeschriftung für Screenreader"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:88
+msgid "Erste veröffentlichte Galerie"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:98
+msgid "Layout"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:101
+msgid "Wie in der Galerie festgelegt"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:103
+msgid "Raster"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:104
+msgid "Reihe"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:106
+msgid "Mosaik"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:113
+msgid "Anzahl der Bilder (0 = alle)"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:121
+msgid "Filter nach Bildkategorien anzeigen"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:122
+msgid "Bildunterschriften anzeigen"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:134
+msgid "Anzahl der Kurse (0 = alle)"
+msgstr ""
+
+#: assets/js/ssr-bloecke.js:159
+msgid "Bestätigung nach dem Absenden"
+msgstr ""
+
+#: blocks/angebote/index.js:18
+msgid "Bilder anzeigen"
+msgstr ""
+
+#: blocks/angebote/index.js:19
+msgid "Bilder ausblenden"
+msgstr ""
+
+#: blocks/angebote/index.js:36
+#: blocks/angebote/index.js:85
+msgid "Bilder auf den Karten"
+msgstr ""
+
+#: blocks/angebote/index.js:54
+msgid "Anzeige"
+msgstr ""
+
+#: blocks/angebote/index.js:56
+msgid "Anzahl der Angebote (0 = alle)"
+msgstr ""
+
+#: blocks/angebote/index.js:65
+msgid "Welche Angebote?"
+msgstr ""
+
+#: blocks/angebote/index.js:68
+msgid "Alle aktiven Angebote"
+msgstr ""
+
+#: blocks/angebote/index.js:69
+msgid "Nur die zum Artikel passenden"
+msgstr ""
+
+#: blocks/angebote/index.js:76
+msgid "Aktuelles Angebot auslassen (für „Weitere Angebote“)"
+msgstr ""
+
+#: blocks/angebote/index.js:86
+msgid "Das Bild einer Karte ist das Beitragsbild des Angebots. Angebote ohne Beitragsbild erscheinen ohne Bild."
+msgstr ""
+
+#: blocks/angebote/index.js:96
+msgid "Überschriftenebene der Karten"
+msgstr ""
+
+#: blocks/demo-hinweis/index.js:10
+msgid "Hinweis für die Redaktion (für Besucher unsichtbar)"
+msgstr ""
+
+#: blocks/anfrageformular/block.json
+msgctxt "block title"
+msgid "Anfrageformular"
+msgstr ""
+
+#: blocks/anfrageformular/block.json
+msgctxt "block description"
+msgid "Formular für Anfragen. Funktioniert ohne JavaScript und mit Seiten-Cache. Anfragen finden Sie unter „Praxis → Anfragen“."
+msgstr ""
+
+#: blocks/anfrageformular/block.json
+msgctxt "block keyword"
+msgid "Kontakt"
+msgstr ""
+
+#: blocks/anfrageformular/block.json
+msgctxt "block keyword"
+msgid "Formular"
+msgstr ""
+
+#: blocks/anfrageformular/block.json
+msgctxt "block keyword"
+msgid "Anfrage"
+msgstr ""
+
+#: blocks/angebot-details/block.json
+msgctxt "block title"
+msgid "Angebotsdetails"
+msgstr ""
+
+#: blocks/angebot-details/block.json
+msgctxt "block description"
+msgid "Dauer, Preis, Ort, Zielgruppe, Ablauf und Leistungsumfang des Angebots sowie die Schaltfläche „Anfrage stellen“. Die Angaben pflegen Sie in der Seitenleiste des Angebots."
+msgstr ""
+
+#: blocks/angebot-details/block.json
+msgctxt "block keyword"
+msgid "Preis"
+msgstr ""
+
+#: blocks/angebot-details/block.json
+msgctxt "block keyword"
+msgid "Dauer"
+msgstr ""
+
+#: blocks/angebot-details/block.json
+msgctxt "block keyword"
+msgid "Ablauf"
+msgstr ""
+
+#: blocks/angebote/block.json
+msgctxt "block title"
+msgid "Angebote"
+msgstr ""
+
+#: blocks/angebote/block.json
+msgctxt "block description"
+msgid "Zeigt die aktiven Angebote als Karten. Reihenfolge und Inhalte pflegen Sie unter „Angebote“."
+msgstr ""
+
+#: blocks/angebote/block.json
+msgctxt "block keyword"
+msgid "Leistungen"
+msgstr ""
+
+#: blocks/angebote/block.json
+#: blocks/preisuebersicht/block.json
+msgctxt "block keyword"
+msgid "Preise"
+msgstr ""
+
+#: blocks/angebote/block.json
+msgctxt "block keyword"
+msgid "Karten"
+msgstr ""
+
+#: blocks/demo-hinweis/block.json
+msgctxt "block title"
+msgid "Hinweis für die Redaktion"
+msgstr ""
+
+#: blocks/demo-hinweis/block.json
+msgctxt "block description"
+msgid "Ein Hinweis, den nur angemeldete Redakteurinnen und Redakteure sehen – z. B. „Hier Ihre Ausbildung ergänzen“. Besucher sehen ihn nie."
+msgstr ""
+
+#: blocks/einsatzgebiet/block.json
+msgctxt "block title"
+msgid "Einsatzgebiet"
+msgstr ""
+
+#: blocks/einsatzgebiet/block.json
+msgctxt "block description"
+msgid "Einsatzgebiet und Fahrtkosten für Hausbesuche. Wird nur angezeigt, wenn die Arbeitsweise Hausbesuche umfasst."
+msgstr ""
+
+#: blocks/einsatzgebiet/block.json
+msgctxt "block keyword"
+msgid "Hausbesuch"
+msgstr ""
+
+#: blocks/einsatzgebiet/block.json
+msgctxt "block keyword"
+msgid "Region"
+msgstr ""
+
+#: blocks/einsatzgebiet/block.json
+msgctxt "block keyword"
+msgid "Fahrtkosten"
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block title"
+msgid "Galerie"
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block description"
+msgid "Bilder einer Galerie mit großer Bildansicht. Bilder, Unterschriften und Kategorien pflegen Sie unter „Galerien“."
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block keyword"
+msgid "Bilder"
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block keyword"
+msgid "Fotos"
+msgstr ""
+
+#: blocks/galerie/block.json
+msgctxt "block keyword"
+msgid "Lightbox"
+msgstr ""
+
+#: blocks/kontaktdaten/block.json
+msgctxt "block title"
+msgid "Kontaktdaten"
+msgstr ""
+
+#: blocks/kontaktdaten/block.json
+msgctxt "block description"
+msgid "Telefon, E-Mail und – nur bei entsprechender Arbeitsweise – die Praxisadresse. Gepflegt unter „Praxis → Einstellungen“."
+msgstr ""
+
+#: blocks/kontaktdaten/block.json
+msgctxt "block keyword"
+msgid "Telefon"
+msgstr ""
+
+#: blocks/kontaktdaten/block.json
+msgctxt "block keyword"
+msgid "E-Mail"
+msgstr ""
+
+#: blocks/kontaktdaten/block.json
+msgctxt "block keyword"
+msgid "Adresse"
+msgstr ""
+
+#: blocks/kurs-termine/block.json
+msgctxt "block title"
+msgid "Kurstermine"
+msgstr ""
+
+#: blocks/kurs-termine/block.json
+msgctxt "block description"
+msgid "Kommende Termine des Kurses mit Verfügbarkeit und Schaltfläche „Zu diesem Termin anfragen“. Vergangene Termine werden ausgeblendet."
+msgstr ""
+
+#: blocks/kurs-termine/block.json
+#: blocks/kurse/block.json
+msgctxt "block keyword"
+msgid "Termine"
+msgstr ""
+
+#: blocks/kurs-termine/block.json
+msgctxt "block keyword"
+msgid "Anmeldung"
+msgstr ""
+
+#: blocks/kurs-termine/block.json
+#: blocks/kurse/block.json
+msgctxt "block keyword"
+msgid "Kurs"
+msgstr ""
+
+#: blocks/kurse/block.json
+msgctxt "block title"
+msgid "Kurse"
+msgstr ""
+
+#: blocks/kurse/block.json
+msgctxt "block description"
+msgid "Kurse mit kommenden Terminen als Karten. Kurse ohne künftige Termine erscheinen nicht."
+msgstr ""
+
+#: blocks/kurse/block.json
+msgctxt "block keyword"
+msgid "Workshop"
+msgstr ""
+
+#: blocks/passende-artikel/block.json
+msgctxt "block title"
+msgid "Passende Artikel"
+msgstr ""
+
+#: blocks/passende-artikel/block.json
+msgctxt "block description"
+msgid "Veröffentlichte Artikel, die auf das aktuelle Angebot verweisen."
+msgstr ""
+
+#: blocks/passende-artikel/block.json
+msgctxt "block keyword"
+msgid "Wissen"
+msgstr ""
+
+#: blocks/passende-artikel/block.json
+msgctxt "block keyword"
+msgid "Artikel"
+msgstr ""
+
+#: blocks/passende-artikel/block.json
+msgctxt "block keyword"
+msgid "Ratgeber"
+msgstr ""
+
+#: blocks/preisuebersicht/block.json
+msgctxt "block title"
+msgid "Preisübersicht"
+msgstr ""
+
+#: blocks/preisuebersicht/block.json
+msgctxt "block description"
+msgid "Tabelle der aktiven Angebote mit Dauer und Preis."
+msgstr ""
+
+#: blocks/preisuebersicht/block.json
+msgctxt "block keyword"
+msgid "Tabelle"
+msgstr ""
+
+#: blocks/preisuebersicht/block.json
+msgctxt "block keyword"
+msgid "Kosten"
+msgstr ""
