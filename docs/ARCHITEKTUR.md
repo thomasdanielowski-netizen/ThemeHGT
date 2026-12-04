@@ -23,7 +23,7 @@ Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. 
 | Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
 | Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Angebotsbilder mit Abstand zum Kartenrand und runden Ecken (`karte.bild-abstand`, `karte.bild-radius`), Kopf ohne Schaltfläche, breiterer Seitenrand, Überschrift „riesig“ höchstens 3,125 rem |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
-| Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
+| Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten, Angebotsbilder mit Abstand zum Kartenrand |
 
 - Unterschiede entstehen nur über Paletten, Schriften, `settings.custom.radius`, `settings.custom.schrift` und
   Layout-Tokens unter `settings.custom.layout.*`. `komponenten.css` liest ausschließlich diese Tokens; deshalb

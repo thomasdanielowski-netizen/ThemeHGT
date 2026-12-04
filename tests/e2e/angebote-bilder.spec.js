@@ -21,8 +21,8 @@ test( 'Bilder auf den Karten: in allen Designs gleich; Wahl in der Werkzeugleist
 	const id = wp( 'option get page_on_front' ).trim();
 	const vorher = wpPhp( `echo get_post( ${ id } )->post_content;` );
 	try {
-		// Voreinstellung: jedes Design zeigt die Bilder. Klar Schlicht setzt das Bild mit Abstand und runden Ecken
-		// in die Karte, die übrigen Designs bündig.
+		// Voreinstellung: jedes Design zeigt die Bilder. Klar Schlicht und Warm setzen das Bild mit Abstand und runden
+		// Ecken in die Karte, die übrigen Designs bündig.
 		for ( const design of DESIGNS ) {
 			designSetzen( design );
 			await page.goto( BASIS + '/' );
@@ -31,10 +31,10 @@ test( 'Bilder auf den Karten: in allen Designs gleich; Wahl in der Werkzeugleist
 				const s = getComputedStyle( e );
 				return { oben: parseFloat( s.marginTop ), links: parseFloat( s.marginLeft ), ecke: parseFloat( s.borderBottomLeftRadius ) };
 			} );
-			if ( 'klar-schlicht' === design ) {
-				expect( form.oben ).toBeGreaterThan( 8 );
-				expect( form.links ).toBe( form.oben );
-				expect( form.ecke ).toBe( 8 );
+			if ( 'klar-schlicht' === design || 'warm' === design ) {
+				expect( form.oben, design ).toBeGreaterThan( 8 );
+				expect( form.links, design ).toBe( form.oben );
+				expect( form.ecke, design ).toBe( 'warm' === design ? 20 : 8 );
 			} else {
 				expect( form.oben, design ).toBe( 0 );
 			}

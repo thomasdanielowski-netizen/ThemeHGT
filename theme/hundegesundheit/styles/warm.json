@@ -248,6 +248,7 @@
           "anheben-hover": "-4px",
           "bild-verhaeltnis": "4 / 3",
           "bild-radius": "var(--wp--custom--radius--mittel)",
+          "bild-abstand": "var(--wp--preset--spacing--20)",
           "innenabstand": "var(--wp--preset--spacing--40)"
         },
         "ueber": {
