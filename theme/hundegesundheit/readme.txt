@@ -7,13 +7,13 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Block-Theme für Anbieter im Bereich Hundegesundheit mit vier Designs (Klar, Klar Panorama, Hell, Warm).
+Block-Theme für Anbieter im Bereich Hundegesundheit mit fünf Designs (Klar, Klar Panorama, Klar Schlicht, Hell, Warm).
 
 == Description ==
 
 Block-Theme für Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse rund um den Hund.
 
-* Vier Designs als Stilvariationen: Klar, Klar Panorama, Hell und Warm. Ein Wechsel ändert Farben, Schriften und die Anordnung von Bild und Text, aber keine Inhalte.
+* Fünf Designs als Stilvariationen: Klar, Klar Panorama, Klar Schlicht, Hell und Warm. Ein Wechsel ändert Farben, Schriften und die Anordnung von Bild und Text, aber keine Inhalte.
 * „Design → Design & Farben“: Design wählen, wichtigste Farben mit Lesbarkeitsprüfung, Textkarte im Einstieg. Es wird an derselben Stelle gespeichert wie im Website-Editor, mit Schutz vor dem Überschreiben fremder Änderungen.
 * Farbgedächtnis: Angepasste Farben werden je Design gemerkt und lassen sich nach einem Wechsel wiederherstellen.
 * Gesperrte Abschnittsmuster: Texte und Bilder sind bearbeitbar, das Layout bleibt geschützt.

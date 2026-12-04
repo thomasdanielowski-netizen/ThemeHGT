@@ -49,7 +49,7 @@ class Designs_Test extends WP_UnitTestCase {
 		$designs = array_column( apply_filters( 'hgt_designs', array() ), 'titel', 'slug' );
 		$slugs   = array_keys( $designs );
 		sort( $slugs );
-		$this->assertSame( array( 'hell', 'klar', 'klar-panorama', 'warm' ), $slugs );
+		$this->assertSame( array( 'hell', 'klar', 'klar-panorama', 'klar-schlicht', 'warm' ), $slugs );
 	}
 
 	public function test_wechsel_aendert_keine_inhalte() {
@@ -194,7 +194,7 @@ class Designs_Test extends WP_UnitTestCase {
 	public function test_alle_paletten_vollstaendig() {
 		$slugs = array_keys( Farbgedaechtnis::vorlage( 'klar' ) );
 		sort( $slugs );
-		foreach ( array( 'hell', 'warm', 'klar-panorama' ) as $design ) {
+		foreach ( array( 'hell', 'warm', 'klar-panorama', 'klar-schlicht' ) as $design ) {
 			$andere = array_keys( Farbgedaechtnis::vorlage( $design ) );
 			sort( $andere );
 			$this->assertSame( $slugs, $andere, $design );

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T22:36:30+00:00\n"
+"POT-Creation-Date: 2026-12-04T05:58:28+00:00\n"
 "Project-Id-Version: Hundegesundheit 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hundegesundheit\n"
 "X-Domain: hundegesundheit\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:5
-msgid "Block-Theme für Anbieter im Bereich Hundegesundheit, Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse. Vier Designvorlagen (Klar, Klar Panorama, Hell, Warm) mit zentral einstellbaren Farben. Angebote, Kurse, Galerien und Anfragen verwaltet das Zusatzplugin „Hundegesundheit Praxis“."
+msgid "Block-Theme für Anbieter im Bereich Hundegesundheit, Gesundheitstraining, Ernährungsberatung, Seniorenfitness, Physiotherapie und Kurse. Fünf Designvorlagen (Klar, Klar Panorama, Klar Schlicht, Hell, Warm) mit zentral einstellbaren Farben. Angebote, Kurse, Galerien und Anfragen verwaltet das Zusatzplugin „Hundegesundheit Praxis“."
 msgstr ""
 
 #. Author of the theme
@@ -1280,6 +1280,16 @@ msgstr ""
 #: styles/klar-panorama.json
 msgctxt "Style variation description"
 msgid "Wie Klar – Petrol, Salbeigrün und helle Karten –, aber mit einem großen Foto über die volle Breite im Einstieg."
+msgstr ""
+
+#: styles/klar-schlicht.json
+msgctxt "Style variation name"
+msgid "Klar Schlicht"
+msgstr ""
+
+#: styles/klar-schlicht.json
+msgctxt "Style variation description"
+msgid "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotskarten ohne Bilder, Kopfbereich ohne Schaltfläche."
 msgstr ""
 
 #: styles/klar.json

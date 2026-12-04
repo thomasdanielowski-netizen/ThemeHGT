@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "title": "Klar Schlicht",
+  "description": "Wie Klar, aber ohne Foto im Einstieg: weiße Textkarte links auf einer Salbeifläche mit sanftem Verlauf und weichen Kreisen, Angebotskarten ohne Bilder, Kopfbereich ohne Schaltfläche.",
+  "settings": {
+    "custom": {
+      "design": "klar-schlicht",
+      "layout": {
+        "kopf": {
+          "aktion-anzeige": "none"
+        },
+        "karte": {
+          "bild-anzeige": "none"
+        },
+        "hero": {
+          "bild-anzeige": "none",
+          "flaeche": "linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 85%, var(--wp--preset--color--hintergrund)) 0%, color-mix(in srgb, var(--wp--preset--color--flaeche-akzent) 25%, var(--wp--preset--color--akzent)) 100%)",
+          "deko": "radial-gradient(circle at 62% clamp(9rem, 25.2vw, 19rem), color-mix(in srgb, var(--wp--preset--color--hintergrund) 30%, transparent) 0 clamp(9rem, 18.4vw, 17rem), transparent calc(clamp(9rem, 18.4vw, 17rem) + 1px)), radial-gradient(ellipse 36% 55% at 30% 125%, color-mix(in srgb, var(--wp--preset--color--flaeche-kontrast) 32%, transparent) 0 99%, transparent 100%)",
+          "abstand-oben": "clamp(4rem, 10vw, 9rem)",
+          "abstand-unten": "clamp(1.5rem, 2.5vw, 2.5rem)",
+          "spalten": "minmax(0, 51.5%) minmax(0, 1fr)",
+          "text-spalte": "1",
+          "text-zeile": "1",
+          "ueberlappung": "0px",
+          "text-radius": "var(--wp--custom--radius--mittel)",
+          "text-innenabstand": "clamp(1.75rem, 3vw, 2.5rem)",
+          "mobil-abstand-oben": "var(--wp--preset--spacing--60)",
+          "mobil-ueberlappung": "0px"
+        }
+      }
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "left": "clamp(1.5rem, 6.25vw, 5rem)",
+        "right": "clamp(1.5rem, 6.25vw, 5rem)"
+      }
+    }
+  }
+}

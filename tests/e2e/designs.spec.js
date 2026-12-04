@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { BASIS, anmelden, wpPhp } from './hilfen.js';
 
-const DESIGNS = [ 'klar', 'klar-panorama', 'hell', 'warm' ];
+const DESIGNS = [ 'klar', 'klar-panorama', 'klar-schlicht', 'hell', 'warm' ];
 const SEITEN = [ '/', '/angebote/', '/ueber-mich/', '/kontakt/', '/galerie/' ];
 
 function designSetzen( slug ) {
@@ -166,7 +166,12 @@ test( 'Textkarte „Im Bild“: Text liegt im Foto, Fokus sichtbar, ohne axe-Bef
 				await page.setViewportSize( viewport );
 				await page.goto( BASIS + '/' );
 				const lage = await page.evaluate( () => {
-					const b = document.querySelector( '.hgt-hero__bild' ).getBoundingClientRect();
+					const bild = document.querySelector( '.hgt-hero__bild' );
+					if ( 'none' === getComputedStyle( bild ).display ) {
+						// Design ohne Foto im Einstieg: Text liegt auf der Fläche, nicht im Foto.
+						return { innen: true, h1: getComputedStyle( document.querySelector( '.hgt-hero__text h1' ) ).color };
+					}
+					const b = bild.getBoundingClientRect();
 					const t = document.querySelector( '.hgt-hero__text' ).getBoundingClientRect();
 					const h1 = getComputedStyle( document.querySelector( '.hgt-hero__text h1' ) ).color;
 					return { innen: t.top >= b.top - 1 && t.bottom <= b.bottom + 1 && t.left >= b.left - 1 && t.right <= b.right + 1, h1 };
@@ -183,6 +188,36 @@ test( 'Textkarte „Im Bild“: Text liegt im Foto, Fokus sichtbar, ohne axe-Bef
 				expect( axe.violations.map( ( v ) => v.id ), `${ design } ${ viewport.width }px` ).toEqual( [] );
 			}
 		}
+	} finally {
+		designSetzen( 'klar' );
+	}
+} );
+
+test( 'Klar Schlicht: kein Foto, Karte links wie im Beispiel, Angebotskarten ohne Bild, Kopf ohne Schaltfläche', async ( { page } ) => {
+	designSetzen( 'klar-schlicht' );
+	try {
+		// Maße aus dem Beispielbild (1197 px breit): Karte 75 px vom Rand, 120 px unter dem Kopf, 538 px breit, 30 px Abstand unten.
+		await page.setViewportSize( { width: 1197, height: 900 } );
+		await page.goto( BASIS + '/' );
+		const m = await page.evaluate( () => {
+			const h = document.querySelector( '.hgt-hero' ).getBoundingClientRect();
+			const k = document.querySelector( '.hgt-hero__text' ).getBoundingClientRect();
+			return {
+				links: k.left, oben: k.top - h.top, breite: k.width, unten: h.bottom - k.bottom,
+				bild: getComputedStyle( document.querySelector( '.hgt-hero__bild' ) ).display,
+				aktion: getComputedStyle( document.querySelector( '.hgt-kopfzeile__aktion' ) ).display,
+			};
+		} );
+		expect( Math.abs( m.links - 75 ) ).toBeLessThanOrEqual( 3 );
+		expect( Math.abs( m.oben - 120 ) ).toBeLessThanOrEqual( 3 );
+		expect( Math.abs( m.breite - 538 ) ).toBeLessThanOrEqual( 6 );
+		expect( Math.abs( m.unten - 30 ) ).toBeLessThanOrEqual( 3 );
+		expect( m.bild ).toBe( 'none' );
+		expect( m.aktion ).toBe( 'none' );
+
+		await page.goto( BASIS + '/angebote/' );
+		const bilder = await page.evaluate( () => [ ...document.querySelectorAll( '.hgp-angebot-karte__bild' ) ].filter( ( e ) => 'none' !== getComputedStyle( e ).display ).length );
+		expect( bilder ).toBe( 0 );
 	} finally {
 		designSetzen( 'klar' );
 	}

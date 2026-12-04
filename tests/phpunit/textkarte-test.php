@@ -64,7 +64,7 @@ class Textkarte_Test extends WP_UnitTestCase {
 	}
 
 	public function test_im_bild_in_allen_designs_lesbar() {
-		foreach ( array( 'klar', 'klar-panorama', 'hell', 'warm' ) as $design ) {
+		foreach ( array( 'klar', 'klar-panorama', 'klar-schlicht', 'hell', 'warm' ) as $design ) {
 			$this->assertTrue( apply_filters( 'hgt_design_anwenden', null, $design, Globale_Stile::kennung() ) );
 			$this->assertNotSame( '', Textkarte::feld_untergrund(), $design );
 			foreach ( Textkarte::kontraste( Textkarte::IM_BILD ) as $bezeichnung => $wert ) {

@@ -303,7 +303,8 @@
           "linie-hoehe": "3px",
           "linie-farbe": "var(--wp--preset--color--primaer)",
           "dachzeile-farbe": "var(--wp--preset--color--primaer)",
-          "ausrichtung": "start"
+          "ausrichtung": "start",
+          "aktion-anzeige": "flex"
         },
         "hero": {
           "flaeche": "var(--wp--preset--color--flaeche-akzent)",
@@ -337,7 +338,8 @@
           "text-abstand-oben": "0px",
           "text-max-breite": "none",
           "mobil-bild-bis-rand": "1",
-          "text-ueberlappung-oben": "0px"
+          "text-ueberlappung-oben": "0px",
+          "bild-anzeige": "flex"
         },
         "merkmale": {
           "flaeche": "var(--wp--preset--color--hintergrund)",
@@ -352,7 +354,8 @@
           "anheben-hover": "-3px",
           "bild-verhaeltnis": "3 / 2",
           "bild-radius": "0",
-          "innenabstand": "var(--wp--preset--spacing--40)"
+          "innenabstand": "var(--wp--preset--spacing--40)",
+          "bild-anzeige": "block"
         },
         "ueber": {
           "spalten": "minmax(0, 5fr) minmax(0, 6fr)",

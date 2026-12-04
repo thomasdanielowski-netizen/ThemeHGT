@@ -35,7 +35,7 @@ werden dann ausgeblendet. Umgekehrt funktioniert das Plugin auch mit anderen Blo
 
 Jeder Schritt lässt sich überspringen und später unter **Praxis → Einrichtung** wiederholen.
 
-1. **Design:** Klar, Klar Panorama, Hell oder Warm. Inhalte bleiben beim Wechsel unverändert.
+1. **Design:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. Inhalte bleiben beim Wechsel unverändert.
 2. **Name, Logo und Farben:** Name und Untertitel der Website, Logo (optional) und die fünf wichtigsten Farben.
    Bei zu wenig Kontrast warnt der Assistent und bleibt auf dem Schritt.
 3. **Kontakt und Arbeitsweise:** Telefon, öffentliche E-Mail-Adresse und Arbeitsweise. Voreingestellt ist
@@ -83,7 +83,9 @@ Ganze Abschnitte lassen sich verschieben oder entfernen.
 
 ## 5. Design & Farben (Menü „Design → Design & Farben“)
 
-- **Design wählen:** Klar, Klar Panorama, Hell oder Warm. Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
+- **Design wählen:** Klar, Klar Panorama, Klar Schlicht, Hell oder Warm. „Klar Schlicht“ zeigt im Einstieg kein Foto,
+  sondern die weiße Textkarte links auf einer Salbeifläche mit Verlauf und weichen Kreisen; Angebotskarten erscheinen
+  ohne Bild, der Kopfbereich ohne Schaltfläche „Anfrage stellen“. Beim Wechsel merkt sich das Theme Ihre angepassten Farben des bisherigen
   Designs. Mit dem Haken **„Meine gespeicherten Farben für dieses Design verwenden“** kommen sie bei einer Rückkehr wieder.
 - **Farben:** die fünf wichtigsten Farben. Daneben steht jeweils der Vorlagenwert. Hinweise warnen bei zu wenig Kontrast.
 - **Vorlagenfarben wiederherstellen:** setzt die Farben auf die Werte des aktiven Designs zurück.

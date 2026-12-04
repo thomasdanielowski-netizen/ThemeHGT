@@ -15,18 +15,21 @@ den der Website-Editor bearbeitet. Außerhalb des Website-Editors schreibt nur d
 ## Designs (Stilvariationen)
 
 Die Designs sind theme.json-Stilvariationen in `theme/hundegesundheit/styles/`. Jede setzt
-`settings.custom.design` (`klar`, `klar-panorama`, `hell`, `warm`); Klar ist zugleich das Grunddesign aus `theme.json`.
+`settings.custom.design` (`klar`, `klar-panorama`, `klar-schlicht`, `hell`, `warm`); Klar ist zugleich das Grunddesign aus `theme.json`.
 
 | Design | Schriften | Einstieg (Desktop) | Formen |
 |---|---|---|---|
 | Klar | Inter | Foto rechts bis zum Fensterrand, weiße Textkarte überlappt auf Salbeifläche | runde Schaltflächen, mittlere Radien |
 | Klar Panorama | Inter | Foto über die volle Breite (12 : 5), weiße Textkarte überlappt den unteren Fotorand | wie Klar |
+| Klar Schlicht | Inter | kein Foto: weiße Karte links (51,5 % der Inhaltsbreite) auf Salbeiverlauf mit Kreisen | wie Klar; Karten ohne Bild, Kopf ohne Schaltfläche, breiterer Seitenrand |
 | Hell | Fraunces (Überschriften), Source Sans 3 | Foto über die volle Breite (21 : 8), Text darunter ohne Karte | kleine Radien, eckige Schaltflächen |
 | Warm | Nunito (Überschriften), Nunito Sans | geteilt 1 : 1, Text links, Foto rechts mit organischer Form | große Radien, Kartenschatten |
 
 - Unterschiede entstehen nur über Paletten, Schriften, `settings.custom.radius`, `settings.custom.schrift` und
   Layout-Tokens unter `settings.custom.layout.*`. `komponenten.css` liest ausschließlich diese Tokens; deshalb
   sehen Editor und Frontend je Design gleich aus (E2E-Test `designs.spec.js` vergleicht berechnete Stile).
+- Sichtbarkeit per Token: `hero.bild-anzeige`, `karte.bild-anzeige` und `kopf.aktion-anzeige` (`none` blendet
+  Einstiegsfoto, Kartenbilder bzw. die Schaltfläche im Kopf aus; das Markup bleibt gleich).
 - Alle Paletten haben dieselben Slugs. `npm run kontraste` prüft jede Palette gegen die verwendeten
   Farbpaare (AA: 4,5 : 1 für Text, 3 : 1 für Linien und Fokusrahmen).
 - Ein Wechsel ändert nur den Global-Styles-Eintrag. Kein Beitrag, keine Seite, kein Bild wird verändert

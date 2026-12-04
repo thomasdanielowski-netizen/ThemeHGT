@@ -277,6 +277,11 @@ main.wp-block-group {
 	}
 }
 
+/* Schaltfläche im Kopf: je Design abschaltbar (Token kopf.aktion-anzeige). */
+.hgt-kopfzeile .hgt-kopfzeile__aktion {
+	display: var(--wp--custom--layout--kopf--aktion-anzeige, flex);
+}
+
 /* Auf schmalen Bildschirmen (bis Tablet hochkant) ist die Anfrage über Menü, Kontaktbereich und Fuß erreichbar. */
 @media (max-width: 781px) {
 	.hgt-kopfzeile .hgt-kopfzeile__aktion {
@@ -322,6 +327,8 @@ main.wp-block-group {
 }
 
 .wp-block-cover.hgt-hero__bild {
+	/* Designs ohne Foto im Einstieg (Token hero.bild-anzeige: none). */
+	display: var(--wp--custom--layout--hero--bild-anzeige, flex);
 	grid-column: 1;
 	grid-row: 1;
 	min-height: 0;
@@ -537,6 +544,8 @@ main.wp-block-group {
 }
 
 .hgp-angebot-karte__bild {
+	/* Designs mit Karten ohne Bild (Token karte.bild-anzeige: none). */
+	display: var(--wp--custom--layout--karte--bild-anzeige, block);
 	overflow: hidden;
 	border-radius: var(--wp--custom--layout--karte--bild-radius);
 }
