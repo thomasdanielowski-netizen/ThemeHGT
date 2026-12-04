@@ -71,7 +71,8 @@ function hgt_menue_beim_rendern( $block ) {
 	$klasse = (string) ( $block['attrs']['className'] ?? '' );
 	// Untermenüs des Hauptmenüs öffnen per Klick (auch in im Website-Editor gespeicherten Kopfbereichen ohne Angabe).
 	if ( str_contains( $klasse, 'hgt-nav-haupt' ) && ! isset( $block['attrs']['submenuVisibility'] ) && ! isset( $block['attrs']['openSubmenusOnClick'] ) ) {
-		$block['attrs']['submenuVisibility'] = 'click';
+		// Ältere Angabe: von 6.8 und neueren Versionen verstanden (submenuVisibility gibt es erst ab 6.9).
+		$block['attrs']['openSubmenusOnClick'] = true;
 	}
 	if ( ! empty( $block['attrs']['ref'] ) ) {
 		return $block;

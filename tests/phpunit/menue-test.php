@@ -277,16 +277,15 @@ class Menue_Test extends WP_UnitTestCase {
 			),
 			''
 		);
-		$klick = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","submenuVisibility":"click"} /-->' );
+		$klick = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","openSubmenusOnClick":true} /-->' );
 		$this->assertStringContainsString( 'wp-block-navigation-submenu__toggle', $klick );
 		$this->assertMatchesRegularExpression( '/<ul [^>]*wp-block-navigation__submenu-container[^>]*><li class="[^"]*hgt-untermenue-hauptseite[^"]*"><a [^>]*href="' . preg_quote( get_permalink( $this->seiten['Über mich'] ), '/' ) . '"/', $klick );
 		$this->assertMatchesRegularExpression( '/Über mich<\/span><\/a><\/li>.*Galerie/s', $klick );
 		// Beim Öffnen per Darüberfahren bleibt der Hauptpunkt ein Link; kein zusätzlicher Eintrag.
-		$hover = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","submenuVisibility":"hover"} /-->' );
+		$hover = do_blocks( '<!-- wp:navigation {"ref":' . $id . ',"overlayMenu":"never","openSubmenusOnClick":false} /-->' );
 		$this->assertStringNotContainsString( 'hgt-untermenue-hauptseite', $hover );
 		// Hauptmenü ohne Angabe öffnet per Klick.
-		$this->assertSame(
-			'click',
+		$this->assertTrue(
 			hgt_menue_beim_rendern(
 				array(
 					'blockName' => 'core/navigation',
@@ -295,7 +294,7 @@ class Menue_Test extends WP_UnitTestCase {
 						'ref'       => $id,
 					),
 				)
-			)['attrs']['submenuVisibility']
+			)['attrs']['openSubmenusOnClick']
 		);
 	}
 }

@@ -27,6 +27,9 @@ $WP config create --path="$PFAD" --dbname="$NAME" --dbuser=wp --dbpass=wp --dbho
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
+// Keine automatischen Updates: die Testmatrix braucht genau diese WordPress-Version.
+define( 'AUTOMATIC_UPDATER_DISABLED', true );
+define( 'WP_AUTO_UPDATE_CORE', false );
 PHP
 $WP core install --path="$PFAD" --url="http://localhost:$PORT" --title="Meine Website" \
 	--admin_user=admin --admin_password=admin --admin_email=admin@example.org --skip-email --quiet

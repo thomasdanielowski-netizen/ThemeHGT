@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"hgt-kopfzeile__rechts","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
-<div class="wp-block-group hgt-kopfzeile__rechts"><!-- wp:navigation {<?php echo hgt_menue_ref_attribut( 'hauptmenue' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- nur Ziffern aus absint. ?>"className":"hgt-nav-haupt","submenuVisibility":"click","overlayBackgroundColor":"hintergrund","overlayTextColor":"ueberschrift","layout":{"type":"flex","justifyContent":"right"}} /-->
+<div class="wp-block-group hgt-kopfzeile__rechts"><!-- wp:navigation {<?php echo hgt_menue_ref_attribut( 'hauptmenue' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- nur Ziffern aus absint. ?>"className":"hgt-nav-haupt","openSubmenusOnClick":true,"overlayBackgroundColor":"hintergrund","overlayTextColor":"ueberschrift","layout":{"type":"flex","justifyContent":"right"}} /-->
 
 <!-- wp:buttons {"className":"hgt-kopfzeile__aktion"} -->
 <div class="wp-block-buttons hgt-kopfzeile__aktion"><!-- wp:button {"className":"hgt-schaltflaeche-klein","metadata":{"bindings":{"url":{"source":"hgp/seiten","args":{"key":"kontakt_url"}}}}} -->

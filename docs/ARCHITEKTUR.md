@@ -106,7 +106,7 @@ die Kopf- und Fußbereich über `navigation.php` finden. Fehlt ein Menü, legt d
 - Untermenüs: Einträge haben eine Ebene (0/1); beim Speichern werden Unterpunkte dem vorhergehenden Hauptpunkt
   zugeordnet. Ein Hauptpunkt mit Unterpunkten wird `core/navigation-submenu`, ohne wieder `core/navigation-link`;
   eine Überschrift ohne Ziel (`navigation-submenu` ohne `url`) entfällt ohne Unterpunkte.
-- Das Hauptmenü öffnet Untermenüs per Klick (`submenuVisibility: click`, für gespeicherte Kopfbereiche ohne Angabe
+- Das Hauptmenü öffnet Untermenüs per Klick (`openSubmenusOnClick`, das 6.8 und neuere Versionen verstehen; für gespeicherte Kopfbereiche ohne Angabe
   über `render_block_data`). Weil der Hauptpunkt dabei nur Schaltfläche ist, fügt `hgt_untermenue_mit_hauptseite()`
   seine Seite als ersten Eintrag ins Untermenü ein.
 - Filter `hgt_menue_eintrag_hinweis` ergänzt Hinweise je Eintrag (das Plugin nutzt ihn für die Wissensseite).
@@ -115,7 +115,8 @@ die Kopf- und Fußbereich über `navigation.php` finden. Fehlt ein Menü, legt d
 
 `Hundegesundheit\Theme\Startseite` arbeitet auf der unter Einstellungen → Lesen gewählten Startseite. Abschnitte
 sind ihre obersten Blöcke. Ausgeblendet wird über die Blocksichtbarkeit des Kerns (`metadata.blockVisibility =
-false`; ohne Kernunterstützung entfernt `render-schutz.php` solche Blöcke); Viewport-Angaben aus dem Editor
+false`, ab WordPress 6.9; in 6.8 entfernt `render-schutz.php` solche Blöcke, der Editor zeigt sie dort aber
+weiter an); Viewport-Angaben aus dem Editor
 bleiben erhalten. Neue Abschnitte stammen aus den Mustern der Kategorie „Hundegesundheit – Abschnitte“
 (verschachtelte Muster werden selbst aufgelöst, damit die kurzen Abschnittsnamen erhalten bleiben).
 „Startseite anlegen“ erzeugt eine Seite aus `hundegesundheit/seite-startseite` (Vorlage `page-ohne-titel`) und
